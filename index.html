@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHSCT Health and Safety Assessments</title>
-<meta name="claude:search" content="A demo health and safety assessment tool for a health trust. Managers pick their area, pull down a gold standard template and complete a general risk assessment, a COSHH assessment, a ligature assessment or a workplace audit, with hazards rated on the corporate risk matrix. Actions go to named owners and a dashboard tracks completion against an 85% target. It works like a simple risk register and audit app.">
+<meta name="claude:search" content="A demo health and safety assessment tool for a health trust. Managers pick their area, pull down a gold standard template and complete a general risk assessment, a COSHH assessment, a ligature assessment or a workplace audit, with hazards rated on the corporate risk matrix. Actions go to named owners, every dashboard number clicks through to the matching records, and reports download as PDF. It works like a simple risk register and audit app.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F8F7FC,#14101c);--card:light-dark(#fff,#1f1929);--ink:light-dark(#111827,#ece9f3);--mut:light-dark(#6B7280,#a39db0);--bd:light-dark(#E5E7EB,#352d43);--pu:light-dark(#6B3FA0,#b48ee6);--pud:#3D1A6B;--br:#6B3FA0;--pul:light-dark(#EDE7F6,#2c2140);--mg:#C0006A;
+:root{color-scheme:light dark;--bg:light-dark(#F8F7FC,#14101c);--card:light-dark(#fff,#1f1929);--ink:light-dark(#111827,#ece9f3);--mut:light-dark(#6B7280,#a39db0);--bd:light-dark(#E5E7EB,#352d43);--pu:light-dark(#6B3FA0,#b48ee6);--br:#6B3FA0;--pud:#3D1A6B;--pul:light-dark(#EDE7F6,#2c2140);--mg:#C0006A;
 --lo:light-dark(#DCFCE7,#163a24);--lot:light-dark(#166534,#8be0a8);--me:light-dark(#FEF9C3,#3d3714);--met:light-dark(#854D0E,#f1d36b);--hi:light-dark(#FFEDD5,#45260f);--hit:light-dark(#B45309,#f6ad6a);--ex:light-dark(#FEE2E2,#4a1717);--ext:light-dark(#B91C1C,#ff9a9a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,7 @@ header{background:var(--pud);color:#fff}
 .top p{margin:2px 0 0;color:#d9cdf0;font-size:14px}
 .top .demo{margin-left:auto;background:var(--mg);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px}
 nav{display:flex;gap:4px;overflow-x:auto;padding:14px 16px 0}
-nav a{flex:none;color:#e9e0f8;text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
+nav a{flex:none;color:#e9e0f8;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
 nav a[aria-current=page]{background:var(--bg);color:var(--pu)}
 </style>
 <header>
@@ -45,9 +45,10 @@ nav a[aria-current=page]{background:var(--bg);color:var(--pu)}
   <nav class="wrap" id="nav" aria-label="Sections">
     <a href="#dashboard">Dashboard</a>
     <a href="#assessments">Assessments</a>
-    <a href="#templates">Template library</a>
     <a href="#actions">Actions</a>
+    <a href="#templates">Templates</a>
     <a href="ligature.html">Ligature tool</a>
+    <a href="#how">How it works</a>
   </nav>
 </header>
 
@@ -57,7 +58,7 @@ main.wrap{padding:24px 16px 60px}
 .card h2{font-size:20px;margin-bottom:12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
-.btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--pu)}
 .pri{background:var(--br);border-color:var(--br);color:#fff}
 .dan{color:var(--ext)}
@@ -68,30 +69,38 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-botto
 input,select,textarea{width:100%;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;background:var(--card);font-size:16px;min-height:44px}
 textarea{min-height:70px;resize:vertical}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .wide{grid-column:1/-1}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd)}
 td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--pul)}
 .scroll{overflow-x:auto}
+.ph{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.ph h2{font-size:clamp(24px,3vw,34px)}
+.ph p{margin:6px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px}
+.fchip{background:var(--pul);color:var(--pu);border:0;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;min-height:36px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
-.stat b{display:block;font-size:40px;line-height:1.05;color:var(--pu)}
-.stat span{font-size:14px;color:var(--mut)}
-.stat.big{background:var(--br);border-color:var(--br);color:#fff}
-.stat.big b{color:#fff}.stat.big span{color:#efe6ff}
-.bar{height:12px;border-radius:99px;background:var(--pul);overflow:hidden;margin-top:10px;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;text-align:left;min-height:120px;display:flex;flex-direction:column;gap:4px}
+.tile:hover{border-color:var(--pu);box-shadow:0 2px 10px rgba(61,26,107,.12)}
+.tile b{font-size:clamp(30px,6vw,40px);line-height:1.05;color:var(--pu)}
+.tile span{font-size:14px;color:var(--mut)}
+.tile em{font-style:normal;font-size:13px;font-weight:600;color:var(--pu);margin-top:auto}
+.tile.big{background:var(--br);border-color:var(--br);color:#fff}
+.tile.big b,.tile.big em{color:#fff}.tile.big span{color:#efe6ff}
+.tile.warn b{color:var(--ext)}
+.bar{height:12px;border-radius:99px;background:var(--pul);overflow:hidden;margin-top:8px;position:relative}
 .bar i{display:block;height:100%;background:var(--mg)}
-.stat.big .bar{background:rgba(255,255,255,.25)}.stat.big .bar i{background:#fff}
-.tgt{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
-.stat.big .tgt{background:#ffd1ea}
-.hbar{display:grid;grid-template-columns:7em 1fr 3em;gap:10px;align-items:center;margin:8px 0}
+.tile.big .bar{background:rgba(255,255,255,.25)}.tile.big .bar i{background:#fff}
+.tgt{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd1ea}
+.hbar{display:grid;grid-template-columns:6.5em 1fr 2.5em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:6px 4px;border-radius:8px;text-align:left;min-height:40px}
+.hbar:hover{background:var(--pul)}
 .hbar .t{height:22px;border-radius:6px;background:var(--pul)}
 .hbar .t i{display:block;height:100%;border-radius:6px}
 .list{list-style:none;margin:0;padding:0}
@@ -99,12 +108,13 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--pul)}
 .list li:last-child{border:0}
 .list a{color:var(--pu);font-weight:600}
 .list .chip{flex:none}
-a.btn{color:var(--ink);display:inline-flex;align-items:center}a.btn.pri{color:#fff}
+.mini{height:8px;border-radius:99px;background:var(--pul);overflow:hidden;min-width:60px}
+.mini i{display:block;height:100%;background:var(--br)}
 </style>
 
 <style>
 .blk{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--bg)}
-.blk .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.blk .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;flex-wrap:wrap}
 .num{background:var(--br);color:#fff;border-radius:8px;padding:2px 9px;font-size:14px}
 .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:22px;width:44px;height:44px;border-radius:8px}
 .x:hover{background:var(--ex);color:var(--ext)}
@@ -112,19 +122,23 @@ a.btn{color:var(--ink);display:inline-flex;align-items:center}a.btn.pri{color:#f
 .rr{display:flex;align-items:center;min-height:44px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:99px;padding:6px 14px;margin:0;font-size:15px;color:var(--ink);font-weight:400;min-height:40px;cursor:pointer;background:var(--card)}
-.checks input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--pu)}
+.checks input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--br)}
 .checks label:has(input:checked){border-color:var(--pu);background:var(--pul)}
-.steps{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
-.steps span{font-size:13px;padding:4px 12px;border-radius:99px;background:var(--pul);color:var(--pu);font-weight:600}
 .alert{border-left:4px solid var(--ext);background:var(--ex);color:var(--ext);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:600}
 .saved{font-size:13px;color:var(--lot)}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--pu);min-height:40px;display:flex;align-items:center}
 .tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .tpl .card{display:flex;flex-direction:column;gap:8px;margin:0}
 .tpl .card h3{font-size:17px}
-.tpl .card .sp{flex:1}
-.tag{font-size:12px;font-weight:700;color:var(--mg);text-transform:none}
+.tag{font-size:12px;font-weight:700;color:var(--mg)}
 .matrix{border-collapse:separate;border-spacing:3px;font-size:13px}
 .matrix td,.matrix th{border:0;text-align:center;padding:6px;border-radius:6px}
+.link{background:light-dark(#E0F2FE,#0c2a3d);color:light-dark(#075985,#8fd3ff);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--pul);border-radius:12px;padding:14px;font-size:15px}
+.flow div b{display:block;color:var(--pu);margin-bottom:4px}
+.how h3{margin:4px 0 6px;font-size:18px}
+.how p{margin:0 0 10px;max-width:70ch}
 </style>
 
 <style>
@@ -141,13 +155,14 @@ a.btn{color:var(--ink);display:inline-flex;align-items:center}a.btn.pri{color:#f
 .sop h2{font-size:24px;margin-bottom:4px}
 .sop ol{padding-left:22px}.sop li{margin-bottom:10px}
 .sop ul{margin:4px 0 0;padding-left:18px}
-@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card,.blk{border-color:#ccc;break-inside:avoid}main{padding:0}input,select,textarea{border:0;padding:0;min-height:0}}
+@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card,.blk{border-color:#ccc;break-inside:avoid}main.wrap{padding:0}}
 </style>
 <div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 {
+/* ================= Risk matrix (Trust corporate matrix) ================= */
 const LK=['Rare','Unlikely','Possible','Likely','Almost certain'];
 const CS=['Insignificant','Minor','Moderate','Major','Catastrophic'];
 const MX={'Almost certain':['Medium','Medium','High','Extreme','Extreme'],'Likely':['Low','Medium','Medium','High','Extreme'],'Possible':['Low','Low','Medium','High','Extreme'],'Unlikely':['Low','Low','Medium','High','High'],'Rare':['Low','Low','Medium','High','High']};
@@ -158,44 +173,67 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const TODAY=iso(new Date());
+const MONTH=TODAY.slice(0,7);
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
-const addYear=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return iso(new Date(y+1,m-1,d))};
-const fd=s=>{if(!s)return '';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const addMonths=(s,n)=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1+Number(n||12),d))};
+const fd=s=>{if(!s)return '';const [y,m,d]=String(s).split('-');return d+'/'+m+'/'+y};
 const chip=r=>r?`<span class="chip r-${r}">${r}</span>`:'<span class="chip r-none">Not rated</span>';
 const uid=()=>Math.random().toString(36).slice(2,9);
+const pct=(a,b)=>b?Math.round(a/b*100):100;
 
-/* ---------- The engine: each assessment type is just configuration ---------- */
+/* ================= People directory (sample) ================= */
+const PEOPLE=[
+ {n:'Estates helpdesk',e:'estates.helpdesk@example.net',r:'Estates'},
+ {n:'Ward Manager, 4 North',e:'4north.wardmanager@example.net',r:'Acute Services'},
+ {n:'ED Nurse Manager',e:'ed.nursemanager@example.net',r:'Acute Services'},
+ {n:'ED Clinical Educator',e:'ed.educator@example.net',r:'Acute Services'},
+ {n:'Decontamination Lead, DHH',e:'decon.lead@example.net',r:'Acute Services'},
+ {n:'Catering Manager, DHH',e:'catering.dhh@example.net',r:'Support Services'},
+ {n:'Estates Officer, St Luke\'s',e:'estates.stlukes@example.net',r:'Estates'},
+ {n:'District Nursing Team Lead',e:'dn.armagh@example.net',r:'Older People and Primary Care'},
+ {n:'Physiotherapy Lead, Lurgan',e:'physio.lurgan@example.net',r:'Older People and Primary Care'},
+ {n:'Outpatients Manager, STH',e:'opd.sth@example.net',r:'Acute Services'},
+ {n:'Health and Safety Officer',e:'health.safety@example.net',r:'Health and Safety Dept.'},
+ {n:'Office Manager, H&S',e:'hs.office@example.net',r:'Health and Safety Dept.'}
+];
+
+/* ================= The engine: each assessment type is configuration ================= */
 const COSHH_CHECKS=[
  {k:'state',l:'Physical state (SDS section 9)',o:['Liquid','Solid','Powder','Gas','Vapour','Mist','Dust','Fume']},
  {k:'practice',l:'How it is used',o:['Spray','Wipe','Pour','Dilute or mix','Immerse','Brush or roll','Automated machine']},
  {k:'persons',l:'Persons at risk',o:['Staff','Patients','Visitors','Contractors','New and expectant mothers','Young persons']},
- {k:'loc',l:'Where it is used',o:['Ward','Clinical room','Sluice','Kitchen','Laboratory','Plant room','Outdoors','Office']},
+ {k:'loc',l:'Where it is used',o:['Ward','Clinical room','Sluice','Kitchen','Laboratory','Plant room','Workshop','Outdoors','Office']},
  {k:'class',l:'Hazard classification (SDS section 2)',o:['Explosive','Flammable','Oxidising','Gas under pressure','Corrosive','Acute toxicity','Health hazard','Serious health hazard','Hazardous to the environment']},
  {k:'stmt',l:'Hazard statements (SDS section 2)',o:['Irritant','Harmful','Toxic','Skin sensitiser','Respiratory sensitiser','Carcinogenic','Mutagenic','Toxic for reproduction']},
  {k:'routes',l:'Routes of entry (SDS section 11)',o:['Inhalation','Ingestion','Skin contact','Eye contact','Injection']},
  {k:'ppe',l:'PPE required (SDS section 8)',o:['Gloves','Eye protection','Face shield','Respirator','Apron','Gown','Safety footwear']}
 ];
 const TYPES={
- ra:{name:'General risk assessment',form:'FM707',pre:'RA',blurb:'One work activity broken into steps, each with its hazard, existing controls and risk rating.',
-   rowName:'step',rowsTitle:'Step 2: Hazards and existing controls',
-   cols:[{k:'desc',l:'Step or task within the activity'},{k:'hazard',l:'Hazard'},{k:'who',l:'Who might be harmed and how'},{k:'controls',l:'What are you already doing? (existing controls)',ta:1}]},
- coshh:{name:'COSHH assessment',form:'FM714',pre:'CO',blurb:'One substance and how it is used, taken from the safety data sheet, with controls, PPE and an overall rating.',coshh:1},
- lig:{name:'Ligature risk assessment',form:'SGN-125',pre:'LR',ext:1,blurb:'Ligature points room by room, environment checks, cutters and post-incident actions. Opens the full ligature form.'},
- audit:{name:'Workplace audit',form:'Audit',pre:'AU',blurb:'Same engine, audit questions in place of steps. Each finding is rated and any gaps become actions.',
-   rowName:'question',rowsTitle:'Audit questions and findings',outcome:1,
+ ra:{name:'General risk assessment',short:'Risk assessment',form:'FM707',pre:'RA',blurb:'One work activity broken into steps, each with its hazard, existing controls and risk rating.',rowName:'step',rowsTitle:'Hazards and existing controls',
+   cols:[{k:'desc',l:'Step or task'},{k:'hazard',l:'Hazard'},{k:'who',l:'Who might be harmed and how'},{k:'controls',l:'What are you already doing? (existing controls)',ta:1}]},
+ coshh:{name:'COSHH assessment',short:'COSHH',form:'FM714',pre:'CO',blurb:'One substance and how it is used, taken from the safety data sheet, with controls, PPE and an overall rating.',coshh:1},
+ lig:{name:'Ligature risk assessment',short:'Ligature',form:'SGN-125',pre:'LR',ext:1,blurb:'Ligature points room by room, environment checks, cutters and post-incident actions. Opens the full ligature form.'},
+ audit:{name:'Workplace audit',short:'Audit',form:'Audit',pre:'AU',blurb:'Same engine with audit questions in place of steps. Each finding is rated and any gaps become actions.',rowName:'question',rowsTitle:'Audit questions and findings',outcome:1,
    cols:[{k:'desc',l:'Audit question'},{k:'controls',l:'Evidence or finding',ta:1}]}
 };
 
-/* ---------- Sample data (demo only) ---------- */
-const AREAS=[
- {area:'Health and Safety Office',site:"Hill Building, St Luke's Hospital",service:'Health and Safety Dept.',dir:'Finance, Procurement and Estates',hos:'Malcolm Sloane'},
- {area:'4 North (Respiratory)',site:'Craigavon Area Hospital',service:'Respiratory Medicine',dir:'Acute Services',hos:'Head of Service'},
- {area:'Emergency Department',site:'Craigavon Area Hospital',service:'Emergency Medicine',dir:'Acute Services',hos:'Head of Service'},
- {area:'Endoscopy Unit',site:'Daisy Hill Hospital',service:'Surgery and Elective Care',dir:'Acute Services',hos:'Head of Service'}
-];
-const R=(desc,hazard,who,controls,l,c)=>({id:uid(),desc,hazard,who,controls,l,c});
-const A=(step,action,owner,email,target,o={})=>Object.assign({id:uid(),step,action,owner,email,target,comments:'',l:'',c:'',done:''},o);
-const base=(type,ref,i,o)=>Object.assign({id:uid(),type,ref,...AREAS[i],activity:'',desc:'',assessor:'',assisted:'',date:'',shared:'',sop:'',rows:[],actions:[],reviews:[],coshh:{checks:{}},l:'',c:''},o);
+/* ================= Sample data ================= */
+const AREAS={
+ hso:{area:'Health and Safety Office',site:"Hill Building, St Luke's Hospital",service:'Health and Safety Dept.',dir:'Finance, Procurement & Estates',hos:'Malcolm Sloane'},
+ n4:{area:'4 North (Respiratory)',site:'Craigavon Area Hospital',service:'Respiratory Medicine',dir:'Medicine & Unscheduled Care',hos:'Head of Respiratory'},
+ ed:{area:'Emergency Department',site:'Craigavon Area Hospital (CAH)',service:'Emergency Medicine',dir:'Medicine & Unscheduled Care',hos:'Head of Emergency Medicine'},
+ endo:{area:'Endoscopy Unit',site:'Daisy Hill Hospital',service:'Endoscopy',dir:'Surgery & Clinical Services',hos:'Head of Surgery'},
+ cat:{area:'Catering Department',site:'Daisy Hill Hospital',service:'Support Services',dir:'Finance, Procurement & Estates',hos:'Head of Support Services'},
+ est:{area:'Estates Workshop',site:"St Luke's Hospital",service:'Estates Services',dir:'Finance, Procurement & Estates',hos:'Head of Estates Services'},
+ dn:{area:'District Nursing, Armagh',site:'Armagh Community Services',service:'District Nursing',dir:'Adult Community Services',hos:'Head of District Nursing'},
+ phy:{area:'Physiotherapy',site:'Lurgan Hospital',service:'Allied Health Professions',dir:'Adult Community Services',hos:'Head of AHP'},
+ opd:{area:'Outpatients',site:'South Tyrone Hospital',service:'Outpatient Services',dir:'Surgery & Clinical Services',hos:'Head of Outpatients'}
+};
+const P=n=>PEOPLE.find(p=>p.n===n)||{n,e:''};
+const R=(desc,hazard,who,controls,l,c,o={})=>Object.assign({id:uid(),desc,hazard,who,controls,l,c},o);
+const A=(step,action,owner,target,o={})=>Object.assign({id:uid(),step,action,owner,email:P(owner).e,target,comments:'',l:'',c:'',done:'',micad:''},o);
+const V=(date,name,comments,freq=12)=>({id:uid(),date,name,comments,next:addMonths(date,freq)});
+const base=(type,ref,k,o)=>Object.assign({id:uid(),type,ref,...AREAS[k],activity:'',desc:'',assessor:'',assisted:'',date:'',shared:'',freq:12,asset:'',rows:[],actions:[],reviews:[],coshh:{checks:{}},l:'',c:''},o);
 
 const CONSTRUCTION_ROWS=()=>[
  R('Use of private car','Car breakdown, road traffic incident, competent driver, theft','Staff member','See risk assessment #02 "Travelling to other sites from base"','Rare','Minor'),
@@ -207,58 +245,120 @@ const CONSTRUCTION_ROWS=()=>[
  R('Emergency situation','Fire, collapse, explosion','Staff','Follow all local instruction\nGo to assembly point\nIndicate your presence (from signing in)\nReport any incident to line manager','Rare','Minor')];
 
 function seed(){
+ const d=n=>addDays(TODAY,n);
  const out=[
-  base('ra','RA03',0,{activity:'Attending construction site (inc. meetings, inspections, incidents)',desc:'Attending planned construction site meetings and/or inspections.',assessor:'Nigel McClelland',date:'2023-12-11',shared:'2023-12-18',rows:CONSTRUCTION_ROWS(),
-   reviews:[{id:uid(),date:'2025-05-13',name:'N. McClelland',comments:'None',next:'2026-05-13'},{id:uid(),date:'2026-05-05',name:'N. McClelland',comments:'S02 updated to include CSR training. S03 to show CSR card on entry. S07 consequence downgraded to minor and risk to low as hazards are well controlled with no history of serious incidents.',next:'2027-05-05'}]}),
-  base('ra','RA01',0,{activity:'Office based work activities',desc:'General office work including display screen equipment, filing and moving boxes.',assessor:'Nigel McClelland',date:'2026-01-14',shared:'2026-01-20',
+  base('ra','RA01','hso',{activity:'Office based work activities',desc:'General office work including display screen equipment, filing and moving boxes.',assessor:'Nigel McClelland',date:'2026-01-14',shared:'2026-01-20',
    rows:[R('Using a computer workstation','Display screen equipment (posture, eye strain)','Staff','DSE self-assessment completed\nAdjustable chair and monitor\nEye tests available','Possible','Minor'),R('Moving boxes of files','Manual handling','Staff','Trolley available\nManual handling training','Unlikely','Minor'),R('Trailing cables','Slips, trips and falls','Staff and visitors','Cable management in place\nGood housekeeping','Unlikely','Minor')],
-   actions:[A('S01','Complete DSE self-assessment for new starter','Office manager','office.manager@example.net','2026-11-30',{done:'2026-11-21',l:'Unlikely',c:'Minor'})],
-   reviews:[{id:uid(),date:'2026-01-14',name:'N. McClelland',comments:'Initial assessment',next:'2027-01-14'}]}),
-  base('ra','RA02',1,{activity:'Hot water in patient bathrooms (scald risk)',desc:'Walk-round of three patient bathrooms and the ward kitchen to check hot water outlets on a frailty ward.',assessor:'Ward Manager',assisted:'Estates officer',date:'2026-11-12',
+   actions:[A('S01','Complete DSE self-assessment for new starter','Office Manager, H&S','2026-11-30',{done:'2026-11-21',l:'Unlikely',c:'Minor'})],
+   reviews:[V('2026-01-14','N. McClelland','Initial assessment')]}),
+  base('ra','RA02','hso',{activity:'Travelling to other sites from base',desc:'Driving between Trust sites for inspections and meetings.',assessor:'Nigel McClelland',date:'2025-11-03',shared:'2025-11-10',
+   rows:[R('Driving own car on business','Road traffic incident, breakdown','Staff member','Business insurance and MOT checked annually\nPlan route and breaks\nNo phone use while driving','Unlikely','Moderate'),R('Arriving at an unfamiliar site','Lone working, getting lost','Staff member','Diary shared with office\nCall in at end of visit','Unlikely','Minor')],
+   reviews:[V('2025-11-03','N. McClelland','Initial assessment')]}),
+  base('ra','RA03','hso',{activity:'Attending construction site (inc. meetings, inspections, incidents)',desc:'Attending planned construction site meetings and/or inspections.',assessor:'Nigel McClelland',date:'2023-12-11',shared:'2023-12-18',rows:CONSTRUCTION_ROWS(),
+   reviews:[V('2025-05-13','N. McClelland','None'),{id:uid(),date:'2026-05-05',name:'N. McClelland',comments:'S02 updated to include CSR training. S03 to show CSR card on entry. S07 consequence downgraded to minor and risk to low as hazards are well controlled with no history of serious incidents.',next:'2027-05-05'}]}),
+  base('ra','RA04','n4',{activity:'Hot water in patient bathrooms (scald risk)',desc:'Walk-round of three patient bathrooms and the ward kitchen to check hot water outlets on a frailty ward.',assessor:'Ward Manager, 4 North',assisted:'Estates Officer',date:'2026-11-12',asset:'MiCAD asset CAH-4N-BTH1-WHB · ZetaSafe outlet 4N-017',
    rows:[R('Bathroom 1 wash hand basin','Separate hot and cold taps, unregulated water around 65°C (scalding)','Frail patients, burns from hot water','Staff supervise bathing\nWater temperature checked before use','Likely','Major'),
          R('Bathroom 2 shower','Shower outlet','Patients','Thermostatic mixing valve fitted and tested','Rare','Moderate'),
          R('Ward kitchen hot water boiler','Scalds from boiling water','Staff and patients','Kitchen is staff only\nKeypad on door','Unlikely','Moderate')],
-   actions:[A('S01','Estates to replace taps and fit a thermostatic mixing valve to bathroom 1 basin','Estates helpdesk','estates.helpdesk@example.net','2026-12-05',{comments:'Works request raised 12/11. Awaiting parts.',l:'Rare',c:'Major'}),
-            A('S01','Display "hot water" warning sign until the valve is fitted','Ward Manager','ward.manager@example.net','2026-11-14',{done:'2026-11-13',l:'Possible',c:'Major'})]}),
-  base('ra','RA04',2,{activity:'Violence and aggression (patient presenting with physical harm)',desc:'Managing patients and visitors who become aggressive in the ED waiting area and cubicles.',assessor:'ED Nurse Manager',date:'2026-06-02',shared:'2026-06-10',
+   actions:[A('S01','Replace taps and fit a thermostatic mixing valve to bathroom 1 basin','Estates helpdesk','2026-12-05',{comments:'Works request raised 12/11. Awaiting parts.',l:'Rare',c:'Major',micad:'WR-2026-18842'}),
+            A('S01','Display "hot water" warning sign until the valve is fitted','Ward Manager, 4 North','2026-11-14',{done:'2026-11-13',l:'Possible',c:'Major'})]}),
+  base('coshh','CO01','n4',{activity:'Chlorine-releasing disinfectant tablets',desc:'Tablets dissolved in water for cleaning commodes and sluice surfaces. Used several times a day.',assessor:'Ward Manager, 4 North',date:'2026-02-10',shared:'2026-02-17',l:'Unlikely',c:'Minor',
+   coshh:{substance:'Chlorine-releasing tablets (sample)',catRef:'See SDS section 1',supplier:'Supplier named on SDS',sds:'2025-09-01',wel:'Check SDS section 8',controls:'Dilute to manufacturer instructions\nUse in ventilated sluice\nStored in locked COSHH cupboard',ppeNote:'Nitrile gloves, eye protection when dissolving',disposal:'Follow SDS section 13',emergency:'Eye wash in sluice. Follow SDS section 4 first aid.',checks:{state:['Solid','Liquid'],practice:['Dilute or mix','Wipe'],persons:['Staff'],loc:['Sluice','Ward'],class:['Corrosive','Health hazard'],stmt:['Irritant'],routes:['Skin contact','Eye contact','Inhalation'],ppe:['Gloves','Eye protection','Apron']}},
+   reviews:[V('2026-02-10','Ward Manager','Initial assessment')]}),
+  base('audit','AU01','n4',{activity:'Workplace health and safety audit',desc:'Annual walk-round audit of the ward with the ward manager.',assessor:'Health and Safety Officer',assisted:'Ward Manager, 4 North',date:'2026-10-15',
+   rows:[R('Is the Trust health and safety policy available, and do staff know where it is kept?','','','Yes. Ward manager showed it on SharePoint and staff knew where to find it.','Rare','Minor',{outcome:'Yes'}),
+         R('Is the health and safety law poster displayed?','','','Displayed in the staff room.','Rare','Insignificant',{outcome:'Yes'}),
+         R('Are all ward risk assessments in date and shared with staff?','','','Hot water assessment still has an open action. Two older assessments not yet shared with new staff.','Possible','Moderate',{outcome:'Partly'}),
+         R('Are fire exits and corridors kept clear?','','','Equipment stored in the corridor outside bay 3.','Likely','Moderate',{outcome:'No'})],
+   actions:[A('Q4','Clear corridor outside bay 3 and agree a storage area for equipment','Ward Manager, 4 North','2026-10-22',{l:'Unlikely',c:'Moderate'}),
+            A('Q3','Share all ward risk assessments with staff at the next safety huddle','Ward Manager, 4 North','2026-11-30',{done:'2026-11-26',l:'Rare',c:'Minor'})]}),
+  base('ra','RA05','ed',{activity:'Violence and aggression (patient presenting with physical harm)',desc:'Managing patients and visitors who become aggressive in the ED waiting area and cubicles.',assessor:'ED Nurse Manager',date:'2026-06-02',shared:'2026-06-10',
    rows:[R('Triage and waiting area','Verbal and physical aggression','Staff, other patients','Security on site 24/7\nPersonal alarms\nClear sight lines from reception','Possible','Moderate'),
          R('Treating a patient in a cubicle','Assault','Staff','De-escalation training\nTwo staff for known aggressive patients\nCubicle exit kept clear','Possible','Major')],
-   actions:[A('S02','Refresh de-escalation training for all band 5 nurses','Clinical educator','ed.educator@example.net','2026-09-30',{done:'2026-09-24',l:'Unlikely',c:'Major'}),
-            A('S01','Repair faulty personal alarm receiver at reception','Estates helpdesk','estates.helpdesk@example.net','2026-10-31',{l:'Unlikely',c:'Moderate'})],
-   reviews:[{id:uid(),date:'2026-06-02',name:'ED Nurse Manager',comments:'Initial assessment',next:'2027-06-02'}]}),
-  base('ra','RA05',2,{activity:'Transporting bed linen to the linen store',desc:'Moving clean and used linen between cubicles and the linen store using cages.',assessor:'ED Nurse Manager',date:'2025-12-01',shared:'2025-12-08',
+   actions:[A('S02','Refresh de-escalation training for all band 5 nurses','ED Clinical Educator','2026-09-30',{done:'2026-09-24',l:'Unlikely',c:'Major'}),
+            A('S01','Repair faulty personal alarm receiver at reception','Estates helpdesk','2026-10-31',{l:'Unlikely',c:'Moderate',micad:'WR-2026-17310'}),
+            A('S02','Fit a second exit door to resus cubicle 3','Estates helpdesk',d(40),{l:'Unlikely',c:'Major'})],
+   reviews:[V('2026-06-02','ED Nurse Manager','Initial assessment')]}),
+  base('ra','RA06','ed',{activity:'Transporting bed linen to the linen store',desc:'Moving clean and used linen between cubicles and the linen store using cages.',assessor:'ED Nurse Manager',date:'2025-12-01',shared:'2025-12-08',
    rows:[R('Loading the linen cage','Manual handling, bending and lifting','Staff','Cage not overfilled\nManual handling training','Possible','Minor'),R('Pushing the cage along the corridor','Collision, trapped fingers','Staff and visitors','Push not pull\nCage wheels checked','Unlikely','Minor')],
-   reviews:[{id:uid(),date:'2025-12-01',name:'ED Nurse Manager',comments:'Initial assessment',next:'2026-12-01'}]}),
-  base('coshh','CO01',3,{activity:'High-level disinfectant for endoscope decontamination',desc:'Used daily in the automated endoscope washer disinfector. Containers changed by trained staff about twice a week.',assessor:'Endoscopy decontamination lead',date:'2026-03-09',shared:'2026-03-16',l:'Unlikely',c:'Major',
-   coshh:{substance:'Peracetic acid based high-level disinfectant (sample)',catRef:'See SDS section 1',supplier:'Supplier named on SDS',sds:'2025-10-01',wel:'Check SDS section 8 for any workplace exposure limits',controls:'Automated washer disinfector with enclosed dosing\nLocal exhaust ventilation in the decontamination room\nContainer change procedure and training\nSpill kit in room',ppeNote:'Nitrile gloves, goggles or face shield, fluid-resistant apron when changing containers',disposal:'Empty containers returned to supplier. Follow SDS section 13 and waste management advice.',emergency:'Eye wash station in room. Spill kit. Follow SDS section 4 first aid and section 6 spill instructions. Report via Datix.',
+   reviews:[V('2025-12-01','ED Nurse Manager','Initial assessment')]}),
+  base('coshh','CO02','endo',{activity:'High-level disinfectant for endoscope decontamination',desc:'Used daily in the automated endoscope washer disinfector. Containers changed by trained staff about twice a week.',assessor:'Decontamination Lead, DHH',date:'2026-03-09',shared:'2026-03-16',l:'Unlikely',c:'Major',freq:6,asset:'MiCAD asset DHH-ENDO-AER-02 (washer disinfector)',
+   coshh:{substance:'Peracetic acid based high-level disinfectant (sample)',catRef:'See SDS section 1',supplier:'Supplier named on SDS',sds:'2025-10-01',wel:'Check SDS section 8 for any workplace exposure limits',controls:'Automated washer disinfector with enclosed dosing\nLocal exhaust ventilation in the decontamination room\nContainer change procedure and training\nSpill kit in room',ppeNote:'Nitrile gloves, goggles or face shield, fluid-resistant apron when changing containers',disposal:'Empty containers returned to supplier. Follow SDS section 13.',emergency:'Eye wash station in room. Spill kit. Follow SDS sections 4 and 6. Report on Datix.',
     checks:{state:['Liquid','Vapour'],practice:['Automated machine','Pour'],persons:['Staff'],loc:['Clinical room'],class:['Corrosive','Oxidising','Health hazard'],stmt:['Irritant','Harmful','Respiratory sensitiser'],routes:['Inhalation','Skin contact','Eye contact'],ppe:['Gloves','Eye protection','Face shield','Apron']}},
-   actions:[A('','Annual LEV test of the decontamination room extract','Estates helpdesk','estates.helpdesk@example.net','2026-12-31',{l:'Rare',c:'Major'})],
-   reviews:[{id:uid(),date:'2026-03-09',name:'Decontamination lead',comments:'Initial assessment',next:'2027-03-09'}]}),
-  base('audit','AU01',1,{activity:'Workplace health and safety audit',desc:'Annual walk-round audit of the ward with the ward manager.',assessor:'Health and Safety Officer',assisted:'Ward Manager',date:'2026-10-15',
-   rows:[Object.assign(R('Is the Trust health and safety policy available, and do staff know where it is kept?','','','Yes. Ward manager showed it on SharePoint and staff knew where to find it.','Rare','Minor'),{outcome:'Yes'}),
-         Object.assign(R('Is the health and safety law poster displayed?','','','Displayed in the staff room.','Rare','Insignificant'),{outcome:'Yes'}),
-         Object.assign(R('Are all ward risk assessments in date and shared with staff?','','','Hot water assessment still has an open action. Two older assessments not yet shared with new staff.','Possible','Moderate'),{outcome:'Partly'}),
-         Object.assign(R('Are fire exits and corridors kept clear?','','','Equipment stored in the corridor outside bay 3.','Likely','Moderate'),{outcome:'No'})],
-   actions:[A('Q4','Clear corridor outside bay 3 and agree a storage area for equipment','Ward Manager','ward.manager@example.net','2026-10-22',{l:'Unlikely',c:'Moderate'}),
-            A('Q3','Share all ward risk assessments with staff at the next safety huddle','Ward Manager','ward.manager@example.net','2026-11-30',{done:'2026-11-26',l:'Rare',c:'Minor'})]})
+   actions:[A('','Annual LEV test of the decontamination room extract','Estates helpdesk','2026-12-31',{l:'Rare',c:'Major',micad:'PPM-LEV-0412'})],
+   reviews:[{id:uid(),date:'2026-03-09',name:'Decontamination Lead',comments:'Initial assessment. Six-monthly review as high hazard substance.',next:'2026-09-09'}]}),
+  base('ra','RA07','endo',{activity:'Changing disinfectant containers on the washer',desc:'Lifting and connecting 5 litre containers to the washer disinfector.',assessor:'Decontamination Lead, DHH',date:'2026-03-09',shared:'2026-03-16',
+   rows:[R('Lifting container from store','Manual handling','Staff','Containers stored at waist height\nTrolley used','Unlikely','Minor'),R('Connecting the container','Splash to eyes and skin','Staff','Face shield and gloves\nSpill kit nearby','Possible','Moderate')],
+   actions:[A('S02','Fit a container dock so staff no longer pour by hand','Estates helpdesk',d(-20),{l:'Rare',c:'Moderate'})],
+   reviews:[V('2026-03-09','Decontamination Lead','Initial assessment')]}),
+  base('ra','RA08','cat',{activity:'Food preparation in the main kitchen',desc:'Preparing patient and staff meals, including knives, slicers and hot surfaces.',assessor:'Catering Manager, DHH',date:'2026-04-20',shared:'2026-04-27',
+   rows:[R('Using knives and the meat slicer','Cuts','Catering staff','Slicer guard fitted\nOnly trained staff use the slicer\nCut-resistant glove','Possible','Moderate'),R('Working near ovens and the fryer','Burns and scalds','Catering staff','Oven gloves\nFryer oil changed when cool','Possible','Moderate'),R('Wet floors','Slips','Catering staff','Non-slip footwear\nSpills cleaned at once','Possible','Minor')],
+   actions:[A('S01','Retrain new staff on safe use of the meat slicer','Catering Manager, DHH','2026-12-10',{done:'2026-12-08',l:'Unlikely',c:'Moderate'}),A('S03','Replace worn anti-slip matting at the pot wash','Estates helpdesk',d(-5),{l:'Unlikely',c:'Minor',micad:'WR-2026-19105'})],
+   reviews:[V('2026-04-20','Catering Manager','Initial assessment')]}),
+  base('coshh','CO03','cat',{activity:'Dishwasher detergent',desc:'Automatically dosed into the pot wash and dishwasher. Drums changed weekly.',assessor:'Catering Manager, DHH',date:'2026-04-20',shared:'2026-04-27',l:'Possible',c:'Moderate',
+   coshh:{substance:'Alkaline dishwasher detergent (sample)',supplier:'Supplier named on SDS',sds:'2025-06-01',wel:'Check SDS section 8',controls:'Automatic dosing\nDrums changed with drum pump',ppeNote:'Gloves and goggles when changing drums',disposal:'Empty drums returned to supplier',emergency:'Eye wash station at pot wash',checks:{state:['Liquid'],practice:['Automated machine'],persons:['Staff'],loc:['Kitchen'],class:['Corrosive'],stmt:['Irritant'],routes:['Skin contact','Eye contact'],ppe:['Gloves','Eye protection']}},
+   actions:[A('','Fit eye wash station next to the dishwasher dosing unit','Estates helpdesk','2026-12-12',{done:'2026-12-11',l:'Unlikely',c:'Moderate'})],
+   reviews:[V('2026-04-20','Catering Manager','Initial assessment')]}),
+  base('ra','RA09','est',{activity:'Work at height using ladders and steps',desc:'Estates staff changing light fittings and inspecting ceiling voids.',assessor:"Estates Officer, St Luke's",date:'2026-07-01',shared:'2026-07-08',
+   rows:[R('Choosing the right access equipment','Falls from height','Estates staff','Ladder used only for short tasks\nPodium steps available','Possible','Major'),R('Using a ladder','Falls, falling objects','Estates staff and passers-by','Ladder inspected before use\nArea coned off\nSecond person footing the ladder','Unlikely','Major')],
+   actions:[A('S01','Buy two more podium steps for the electrical team','Estates Officer, St Luke\'s','2026-11-15',{done:'2026-11-12',l:'Unlikely',c:'Major'}),A('S02','Ladder inspection register to go on MiCAD','Estates Officer, St Luke\'s',d(20),{l:'Rare',c:'Major'})],
+   reviews:[V('2026-07-01','Estates Officer','Initial assessment')]}),
+  base('coshh','CO04','est',{activity:'Solvent-based paint and thinners',desc:'Used for small redecoration jobs in the workshop and plant rooms.',assessor:"Estates Officer, St Luke's",date:'2025-10-02',shared:'2025-10-09',l:'Possible',c:'Moderate',
+   coshh:{substance:'Solvent-based gloss and thinners (sample)',supplier:'Supplier named on SDS',sds:'2024-11-01',wel:'Check SDS section 8',controls:'Use in well ventilated areas\nFlammables cabinet',ppeNote:'Nitrile gloves, eye protection, respirator for spraying',disposal:'Hazardous waste stream',emergency:'Fire extinguisher in workshop',checks:{state:['Liquid','Vapour'],practice:['Brush or roll','Spray'],persons:['Staff','Contractors'],loc:['Workshop','Plant room'],class:['Flammable','Health hazard'],stmt:['Harmful','Irritant'],routes:['Inhalation','Skin contact'],ppe:['Gloves','Respirator','Eye protection']}},
+   actions:[A('','Switch to water-based paint where possible','Estates Officer, St Luke\'s','2026-09-30',{l:'Unlikely',c:'Minor'})],
+   reviews:[V('2025-10-02','Estates Officer','Initial assessment')]}),
+  base('ra','RA10','dn',{activity:'Lone working on home visits',desc:'District nurses visiting patients in their own homes, including evenings.',assessor:'District Nursing Team Lead',date:'2026-08-14',shared:'2026-08-21',
+   rows:[R('Visiting a patient at home alone','Verbal or physical aggression, dogs','District nurses','Lone worker device\nVisits logged with base\nWarning markers on records','Possible','Moderate'),R('Driving between visits','Road traffic incident','District nurses','Business insurance\nNo phone use while driving','Unlikely','Major')],
+   actions:[A('S01','Issue lone worker devices to the two new starters','District Nursing Team Lead','2026-12-15',{done:'2026-12-09',l:'Unlikely',c:'Moderate'}),A('S01','Agree evening call-in process with out-of-hours team','District Nursing Team Lead',d(10),{l:'Unlikely',c:'Moderate'})],
+   reviews:[V('2026-08-14','DN Team Lead','Initial assessment')]}),
+  base('ra','RA11','phy',{activity:'Moving and handling patients with a hoist',desc:'Physiotherapists transferring patients using ceiling and mobile hoists.',assessor:'Physiotherapy Lead, Lurgan',date:'2026-05-05',shared:'2026-05-12',freq:6,asset:'MiCAD assets LGN-PHY-HOIST-01 to 04 (LOLER six-monthly)',
+   rows:[R('Fitting the sling','Wrong sling size, patient falls','Patients','Sling sizing chart\nTwo staff for all hoist transfers','Unlikely','Major'),R('Using the hoist','Equipment failure','Patients and staff','LOLER thorough examination every six months\nPre-use check','Rare','Major')],
+   actions:[A('S02','Book overdue LOLER examination for mobile hoist 3','Estates helpdesk',d(-12),{l:'Rare',c:'Major',micad:'PPM-LOLER-2291'}),A('S01','Replace frayed slings found during audit','Physiotherapy Lead, Lurgan','2026-12-01',{done:'2026-11-28',l:'Unlikely',c:'Major'})],
+   reviews:[{id:uid(),date:'2026-05-05',name:'Physio Lead',comments:'Initial assessment. Six-monthly review to match LOLER.',next:'2026-11-05'}]}),
+  base('audit','AU02','opd',{activity:'Workplace health and safety audit',desc:'Annual audit of the outpatients department.',assessor:'Health and Safety Officer',assisted:'Outpatients Manager, STH',date:'2026-12-03',
+   rows:[R('Is the Trust health and safety policy available?','','','Yes, on SharePoint.','Rare','Minor',{outcome:'Yes'}),R('Is there an up-to-date COSHH register?','','','Register last updated 2024.','Possible','Minor',{outcome:'Partly'}),R('Are first aid arrangements displayed?','','','Yes, at reception.','Rare','Minor',{outcome:'Yes'}),R('Are display screen assessments complete for reception staff?','','','Three of eight completed.','Likely','Minor',{outcome:'No'})],
+   actions:[A('Q2','Update the COSHH register for outpatients','Outpatients Manager, STH',d(25),{l:'Rare',c:'Minor'}),A('Q4','Complete DSE assessments for all reception staff','Outpatients Manager, STH',d(30),{l:'Unlikely',c:'Minor'})]})
  ];
- out.forEach(a=>{a.nextReview=a.reviews.length?a.reviews[a.reviews.length-1].next:addYear(a.date)});
+ const EXTRA={
+  RA01:[['S01','Replace broken office chair','Office Manager, H&S','2026-12-05','2026-12-02']],
+  RA02:[['S01','Check business insurance for all team drivers','Office Manager, H&S','2026-11-30','2026-11-20']],
+  RA03:[['S02','Renew CSR cards for two officers','Health and Safety Officer','2026-12-31','2026-12-04']],
+  RA04:[['S01','Check all other ward basins for unregulated outlets','Estates helpdesk','2026-12-12','2026-12-10','WR-2026-18843']],
+  CO01:[['','Move COSHH cupboard key to the nurse in charge','Ward Manager, 4 North','2026-10-01','2026-09-29']],
+  AU01:[['Q4','Replace damaged fire exit sign at bay 3','Estates helpdesk','2026-11-05','2026-11-02','WR-2026-17955']],
+  RA05:[['S01','Fit a panic button at triage','Estates helpdesk','2026-11-30','2026-11-18','WR-2026-17402']],
+  RA06:[['S02','Replace linen cage with a sticking wheel','ED Nurse Manager','2026-12-20','2026-12-14']],
+  CO02:[['','Refresh container change training for all decontamination staff','Decontamination Lead, DHH','2026-11-15','2026-11-10']],
+  RA07:[['S02','Buy a second spill kit for the decontamination room','Decontamination Lead, DHH','2026-12-05','2026-12-03']],
+  RA08:[['S02','Service the fryer and replace the thermostat','Estates helpdesk','2026-12-05','2026-12-01','WR-2026-18990']],
+  RA09:[['S02','Fit inspection tags to all ladders','Estates Officer, St Luke\'s','2026-10-31','2026-10-20']],
+  CO04:[['','Move thinners into the flammables cabinet','Estates Officer, St Luke\'s','2026-11-30','2026-11-25']],
+  RA10:[['S01','Personal safety training for the whole team','District Nursing Team Lead','2026-11-30','2026-11-28']],
+  RA11:[['S01','Sling refresher training for new staff','Physiotherapy Lead, Lurgan','2026-12-10','2026-12-05']],
+  AU02:[['Q3','Restock first aid box at reception','Outpatients Manager, STH','2026-12-12','2026-12-10']]
+ };
+ out.forEach(a=>{(EXTRA[a.ref]||[]).forEach(([st,ac,ow,tg,dn,mc])=>a.actions.push(A(st,ac,ow,tg,{done:dn,micad:mc||''})))});
+ const DONE={'Clear corridor outside bay 3 and agree a storage area for equipment':'2026-10-21','Switch to water-based paint where possible':'2026-10-15','Repair faulty personal alarm receiver at reception':'2026-11-04'};
+ out.forEach(a=>a.actions.forEach(x=>{if(DONE[x.action])x.done=DONE[x.action]}));
+ out.forEach(a=>{a.nextReview=a.reviews.length?a.reviews[a.reviews.length-1].next:addMonths(a.date,a.freq)});
  return out;
 }
 
-/* ---------- Gold standard template library ---------- */
+/* ================= Gold standard templates ================= */
 const T=(id,type,title,by,desc,rows,o={})=>Object.assign({id,type,title,by,desc,rows},o);
 const TEMPLATES=[
  T('t-con','ra','Attending construction site (meetings, inspections, incidents)','Health and Safety Dept.','For staff visiting live construction sites. Built from the Health and Safety Dept. FM707.',CONSTRUCTION_ROWS()),
  T('t-off','ra','Office based work activities','Health and Safety Dept.','Display screen equipment, filing, moving boxes and housekeeping.',[R('Using a computer workstation','Display screen equipment (posture, eye strain)','Staff','DSE self-assessment completed\nAdjustable chair and monitor','Possible','Minor'),R('Moving boxes of files','Manual handling','Staff','Trolley available\nManual handling training','Unlikely','Minor'),R('Trailing cables','Slips, trips and falls','Staff and visitors','Cable management\nGood housekeeping','Unlikely','Minor')]),
  T('t-va','ra','Violence and aggression','Health and Safety Dept.','Gold standard for inpatient and outpatient areas. Adapt the controls to your setting.',[R('Patient or visitor becomes verbally aggressive','Verbal abuse, distress','Staff','De-escalation training\nPersonal alarms\nSupport from nurse in charge','Possible','Minor'),R('Physical aggression towards staff','Assault','Staff','Security or police called\nTwo staff for known risk\nExit route kept clear\nIncident reported on Datix','Possible','Major')]),
  T('t-hw','ra','Hot water and scalding','Health and Safety Dept.','Walk-round of bathrooms and kitchens. Involve Estates for outlet checks.',[R('Wash hand basin','Unregulated hot water (scalding)','Vulnerable patients','Thermostatic mixing valve fitted and tested','',''),R('Shower','Unregulated hot water (scalding)','Vulnerable patients','Thermostatic mixing valve fitted and tested','',''),R('Kitchen water boiler','Scalds from boiling water','Staff and patients','Staff only area','','')]),
+ T('t-lw','ra','Lone working','Health and Safety Dept.','Community visits and out-of-hours working.',[R('Working alone at a patient\'s home','Aggression, dogs, illness','Staff','Lone worker device\nVisits logged with base','Possible','Moderate'),R('Travelling between visits','Road traffic incident','Staff','Business insurance\nNo phone while driving','Unlikely','Major')]),
+ T('t-wah','ra','Work at height (ladders and steps)','Health and Safety Dept.','For Estates and anyone using steps to reach shelves or fittings.',[R('Choosing access equipment','Falls from height','Staff','Ladder only for short tasks\nPodium steps available','Possible','Major'),R('Using the ladder','Falls, falling objects','Staff and others','Pre-use check\nArea coned off','Unlikely','Major')]),
  T('t-lin','ra','Transporting bed linen','Health and Safety Dept.','Moving clean and used linen using cages.',[R('Loading the linen cage','Manual handling','Staff','Cage not overfilled\nManual handling training','Possible','Minor'),R('Pushing the cage','Collision, trapped fingers','Staff and visitors','Push not pull\nWheels checked','Unlikely','Minor')]),
- T('t-cl','coshh','General cleaning product','Health and Safety Dept.','Starting point for a COSHH assessment of a chlorine-releasing cleaning product. Always check the product SDS.',[],{l:'Unlikely',c:'Minor',coshh:{substance:'',controls:'Dilute to manufacturer instructions\nUse in a ventilated area\nStore in locked COSHH cupboard',ppeNote:'Nitrile gloves, eye protection when diluting',disposal:'Follow SDS section 13',emergency:'Follow SDS section 4 first aid. Eye wash available.',checks:{state:['Liquid'],practice:['Dilute or mix','Wipe'],persons:['Staff'],class:['Corrosive'],stmt:['Irritant'],routes:['Skin contact','Eye contact'],ppe:['Gloves','Eye protection']}}}),
+ T('t-cl','coshh','General cleaning product','Health and Safety Dept.','Starting point for a chlorine-releasing cleaning product. Always check the product SDS.',[],{l:'Unlikely',c:'Minor',coshh:{substance:'',controls:'Dilute to manufacturer instructions\nUse in a ventilated area\nStore in locked COSHH cupboard',ppeNote:'Nitrile gloves, eye protection when diluting',disposal:'Follow SDS section 13',emergency:'Follow SDS section 4 first aid. Eye wash available.',checks:{state:['Liquid'],practice:['Dilute or mix','Wipe'],persons:['Staff'],class:['Corrosive'],stmt:['Irritant'],routes:['Skin contact','Eye contact'],ppe:['Gloves','Eye protection']}}}),
  T('t-aud','audit','Workplace health and safety audit','Health and Safety Dept.','Annual walk-round audit questions. Add or remove questions to suit your area.',['Is the Trust health and safety policy available, and do staff know where it is kept?','Is the health and safety law poster displayed?','Are all risk assessments in date and shared with staff?','Is there an up-to-date COSHH register for this area?','Are fire exits and corridors kept clear?','Are first aid arrangements displayed?'].map(q=>R(q,'','','','','')))
 ];
 
-/* ---------- Ligature module (shares storage with ligature.html) ---------- */
+/* ================= Ligature module (shares browser storage with ligature.html) ================= */
 const LIG_SEED=()=>[
     {id:1700000001,date:'2026-05-12',dir:'Mental Health & Disability',div:'Bluestone Unit (CAH)',ward:'Bluestone Acute Ward',assessor:"J. O'Hare, Ward Manager",email:'j.ohare@southerntrust.hscni.net',submitted:'Monday, 12 May 2026 at 09:34',reason:'Annual review',svc:'20-bed acute mental health inpatient ward. Mixed sex. 24hr nursing cover. Side rooms with solid doors and vision panels. 1:1 observation capacity available.',persons:['Patient','Employee'],datix:'Yes',datixDetail:'1 ligature attempt using belt over door handle. No injury. Learning: anti-ligature handles required.',env:{vision:'Yes - most patient areas',solid:'Yes - en-suites / toilets only',thumb:'Yes - bathrooms / toilets only',keys:'Yes - all rooms',cctv:'Yes - partial coverage',floorplan:'Yes - current version on file',access:'Yes - fully controlled',alarm:'Yes - personal alarms & fixed points',comms:'Yes - radios and mobile phones',door:'Yes',cutters:'Yes - on resuscitation trolley, weekly checked',notes:'En-suite thumb locks remain a concern. Doors without vision panels in en-suites need ongoing risk management.'},lps:[
       {rag:'red',lpR:2,lpN:'Doors: handles, hinges, door closers',room:'En-suite',wb:'Yes',obs:'Unsupervised',desc:'En-suite bathroom door handle - solid door, no vision panel. Standard lever type, weight bearing.',ctrl:'Door handle reviewed - standard, not anti-ligature.',l:4,i:5,rr:20,act:'Replace with anti-ligature lever handle. Estates work order raised.',ace:'R. Kerr, Estates',tgt:'2026-07-01',done:'',pal:2,pai:5,par:10},
@@ -282,239 +382,406 @@ let LIG=lst('sa');
 if(!LIG||!LIG.length){LIG=LIG_SEED();lsv('sa',LIG)}
 const RAGR={red:'High',amb:'Medium',grn:'Low'};
 const parR=n=>n==null||n===''?'':(n>=15?'High':n>=8?'Medium':'Low');
-const realAct=lp=>lp.act&&!/^none required/i.test(lp.act.trim());
+const realAct=lp=>lp.act&&!/^none required/i.test(String(lp.act).trim());
 function ligNorm(){
  const sorted=[...LIG].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- return LIG.map(a=>{const n=sorted.indexOf(a)+1;const rows=(a.lps||[]);
-  return {id:'lig-'+a.id,lid:a.id,type:'lig',ref:'LR'+pad(n),area:a.ward||'Unnamed ward',site:a.div||'',activity:'Ligature risk assessment'+(a.reason?' ('+String(a.reason).toLowerCase()+')':''),
-   date:a.date,shared:a.shared==='Yes'?a.date:'',nextReview:a.date?addYear(a.date):'',overall:RAGR[a.overallRag]||'',
+ return LIG.map(a=>{const rows=a.lps||[];
+  return {id:'lig-'+a.id,lid:a.id,type:'lig',ref:'LR'+pad(sorted.indexOf(a)+1),area:a.ward||'Unnamed ward',site:a.div||'',dir:a.dir||'',service:'',assessor:a.assessor||'',
+   activity:'Ligature risk assessment'+(a.reason?' ('+String(a.reason).toLowerCase()+')':''),date:a.date,shared:a.shared==='Yes'?a.date:'',nextReview:a.date?addMonths(a.date,12):'',overall:RAGR[a.overallRag]||'',
    ligRows:rows.map(lp=>RAGR[lp.rag]||parR(lp.rr)),
    actions:rows.map((lp,i)=>({lp,i})).filter(o=>realAct(o.lp)).map(({lp,i})=>({id:'lp'+i,lig:1,action:lp.act,owner:lp.ace||'',email:'',target:lp.tgt||'',done:lp.done||'',rating:parR(lp.par)||RAGR[lp.rag]||'',step:'LP'+pad(i+1)}))}});
 }
-/* ---------- State ---------- */
-const KEY='shsct_hs_demo_v1';
+
+/* ================= State ================= */
+const KEY='shsct_hs_demo_v2';
 let db=null;
 try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(!db||!Array.isArray(db.items))db={items:seed(),templates:[]};
 if(!Array.isArray(db.templates))db.templates=[];
-let filterArea='', actFilter='open', saveT;
+const BLANK={area:'',dir:'',type:'',risk:'',review:'',shared:''};
+let F={...BLANK}, AF={status:'open',owner:''}, saveT;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}const s=document.getElementById('saved');if(s){s.textContent='Saved';setTimeout(()=>{if(s)s.textContent=''},1500)}},300)}
-window.claude?.hot?.snapshot?.(()=>({db}));
-const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
+window.claude?.hot?.snapshot?.(()=>({db,F,AF}));
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)};
 const $app=document.getElementById('app');
 const find=id=>db.items.find(a=>a.id===id);
 const allTemplates=()=>[...TEMPLATES,...db.templates];
 const ALL=()=>[...db.items,...ligNorm()];
+const href=a=>a.type==='lig'?'ligature.html#view-'+a.lid:'#edit-'+a.id;
 
-/* ---------- Calculations ---------- */
+/* ================= Calculations ================= */
 const rowRatings=a=>a.type==='lig'?a.ligRows:TYPES[a.type].coshh?[rr(a.l,a.c)]:a.rows.map(r=>rr(r.l,r.c));
 const current=a=>a.type==='lig'?(a.overall||worst(a.ligRows)):worst(rowRatings(a));
-const openActs=a=>a.actions.filter(x=>!x.done);
-const areas=()=>[...new Set(ALL().map(a=>a.area))];
-const inArea=a=>!filterArea||a.area===filterArea;
+const isOverdue=x=>!x.done&&x.target&&x.target<TODAY;
+const revState=a=>!a.nextReview?'':a.nextReview<TODAY?'overdue':a.nextReview<=addDays(TODAY,60)?'due':'indate';
+const areaList=()=>[...new Set(ALL().map(a=>a.area))].sort();
+const dirList=()=>[...new Set(ALL().map(a=>a.dir).filter(Boolean))].sort();
+const ownerList=()=>[...new Set(ALL().flatMap(a=>a.actions.map(x=>x.owner)).filter(Boolean))].sort();
 const nextRef=type=>{const p=TYPES[type].pre;const n=db.items.filter(a=>a.ref.startsWith(p)).map(a=>parseInt(a.ref.slice(2))||0);return p+pad((n.length?Math.max(...n):0)+1)};
+function match(a){
+ if(F.area&&a.area!==F.area)return false;
+ if(F.dir&&a.dir!==F.dir)return false;
+ if(F.type&&a.type!==F.type)return false;
+ const c=current(a);
+ if(F.risk==='highplus'&&!['High','Extreme'].includes(c))return false;
+ if(F.risk&&F.risk!=='highplus'&&c!==F.risk)return false;
+ if(F.review&&revState(a)!==F.review&&!(F.review==='attention'&&['due','overdue'].includes(revState(a))))return false;
+ if(F.shared==='no'&&a.shared)return false;
+ return true;
+}
+function stats(items){
+ const acts=items.flatMap(a=>a.actions.map(x=>({...x,a})));
+ const done=acts.filter(x=>x.done);
+ return {n:items.length,acts,done:done.length,open:acts.length-done.length,overdue:acts.filter(isOverdue),
+  pct:pct(done.length,acts.length),doneMonth:done.filter(x=>String(x.done).startsWith(MONTH)).length,
+  hi:items.filter(a=>['High','Extreme'].includes(current(a))),revOver:items.filter(a=>revState(a)==='overdue'),
+  inDate:pct(items.filter(a=>revState(a)!=='overdue').length,items.length),shared:pct(items.filter(a=>a.shared).length,items.length),
+  notShared:items.filter(a=>!a.shared).length};
+}
+const FLABEL={area:v=>v,dir:v=>v,type:v=>TYPES[v].name,risk:v=>v==='highplus'?'High or extreme risk':v+' risk',review:v=>({overdue:'Review overdue',due:'Review due in 60 days',indate:'In date',attention:'Review due or overdue'}[v]),shared:()=>'Not yet shared with staff'};
+function filterBar(){const on=Object.keys(F).filter(k=>F[k]);if(!on.length)return '';return `<div class="filters"><span class="note">Showing:</span>${on.map(k=>`<button class="fchip" data-unf="${k}" aria-label="Remove filter">${esc(FLABEL[k](F[k]))} ×</button>`).join('')}<button class="btn sm" data-clear="1">Show all</button></div>`}
+function go(view,f,af){F={...BLANK,area:F.area,...(f||{})};if(af)AF={...AF,...af};if(location.hash==='#'+view)render();else location.hash=view}
 
-/* ---------- Views ---------- */
-const href=a=>a.type==='lig'?'ligature.html#view-'+a.lid:'#edit-'+a.id;
-function areaSelect(){return `<div style="min-width:220px"><label for="areaF">Area</label><select id="areaF"><option value="">All areas</option>${areas().map(x=>`<option ${x===filterArea?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`}
+/* ================= Views ================= */
+function areaSelect(){return `<div style="min-width:220px"><label for="areaF">Area</label><select id="areaF"><option value="">All areas</option>${areaList().map(x=>`<option ${x===F.area?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`}
+const tile=(go,val,label,more,cls='')=>`<button class="tile ${cls}" data-go='${esc(JSON.stringify(go))}'><b>${val}</b><span>${label}</span><em>${more} →</em></button>`;
 
 function vDashboard(){
- const items=ALL().filter(inArea);
- const acts=items.flatMap(a=>a.actions.map(x=>({...x,a})));
- const done=acts.filter(x=>x.done).length, open=acts.length-done;
- const overdue=acts.filter(x=>!x.done&&x.target&&x.target<TODAY);
- const pct=acts.length?Math.round(done/acts.length*100):100;
- const hz=items.flatMap(rowRatings).filter(Boolean);
+ const items=ALL().filter(a=>!F.area||a.area===F.area);
+ const s=stats(items);
+ const hz=items.flatMap(a=>{const c=current(a);return c?[c]:[]});
  const cnt=ORD.map(r=>hz.filter(x=>x===r).length), mx=Math.max(1,...cnt);
  const col={Low:'var(--lot)',Medium:'var(--met)',High:'var(--hit)',Extreme:'var(--ext)'};
- const notify=items.filter(a=>['High','Extreme'].includes(current(a)));
- const reviews=items.filter(a=>a.nextReview&&a.nextReview<=addDays(TODAY,60)).sort((x,y)=>x.nextReview.localeCompare(y.nextReview));
- const byArea=areas().map(ar=>{const it=ALL().filter(a=>a.area===ar);const ac=it.flatMap(a=>a.actions);const d=ac.filter(x=>x.done).length;return {ar,n:it.length,t:ac.length,d,p:ac.length?Math.round(d/ac.length*100):100}});
+ const byDir=dirList().map(d=>{const it=ALL().filter(a=>a.dir===d);const t=stats(it);return {d,...t}});
+ const byArea=areaList().map(ar=>{const it=ALL().filter(a=>a.area===ar);const t=stats(it);return {ar,dir:it[0]?.dir||'',...t}});
+ const byType=Object.keys(TYPES).map(k=>({k,n:items.filter(a=>a.type===k).length}));
  return `
- <div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">${pct>=85?'Action completion is on target':'Action completion is below the 85% target'}</h2><p class="mut" style="margin:6px 0 0">${filterArea?esc(filterArea):'All areas'} · ${items.length} assessments · as at ${fd(TODAY)}</p></div><span class="sp"></span>${areaSelect()}</div>
- <p class="note" style="margin-top:-6px">Sample data for the demo.</p>
- <div class="stats">
-  <div class="stat big"><b>${pct}%</b><span>of actions complete (target 85%)</span><div class="bar"><i style="width:${pct}%"></i><span class="tgt" style="left:85%"></span></div></div>
-  <div class="stat"><b>${items.length}</b><span>assessments</span></div>
-  <div class="stat"><b>${open}</b><span>open actions</span></div>
-  <div class="stat"><b style="color:${overdue.length?'var(--ext)':'var(--lot)'}">${overdue.length}</b><span>overdue actions</span></div>
+ <div class="ph"><div><h2>${s.pct>=85?'Action completion is on target':'Action completion is below the 85% target'}</h2><p class="mut">${F.area?esc(F.area):'Whole Trust'} · ${s.n} assessments · as at ${fd(TODAY)} · <span class="note">sample data</span></p></div><span class="sp"></span>${areaSelect()}<button class="btn" data-report="1">Download monthly report (PDF)</button><button class="btn pri" data-new="1">New assessment</button></div>
+ <div class="tiles">
+  <button class="tile big" data-go='${esc(JSON.stringify({v:'actions',af:{status:'all'}}))}'><b>${s.pct}%</b><span>of ${s.acts.length} actions complete (target 85%)</span><div class="bar"><i style="width:${s.pct}%"></i><span class="tgt" style="left:85%"></span></div><em>See all actions →</em></button>
+  ${tile({v:'actions',af:{status:'open'}},s.open,'open actions','See open actions')}
+  ${tile({v:'actions',af:{status:'overdue'}},s.overdue.length,'overdue actions','See overdue',s.overdue.length?'warn':'')}
+  ${tile({v:'actions',af:{status:'month'}},s.doneMonth,'actions closed this month','See what was closed')}
+ </div>
+ <div class="tiles">
+  ${tile({v:'assessments'},s.n,'assessments','See all assessments')}
+  ${tile({v:'assessments',f:{risk:'highplus'}},s.hi.length,'high or extreme risk assessments','See which ones',s.hi.length?'warn':'')}
+  ${tile({v:'assessments',f:{review:'overdue'}},s.revOver.length,'reviews overdue','See which ones',s.revOver.length?'warn':'')}
+  ${tile({v:'assessments',f:{shared:'no'}},s.shared+'%','shared with staff','See those not shared')}
  </div>
  <div class="g2">
-  <div class="card"><h2>Hazards by risk rating</h2>${ORD.map((r,i)=>`<div class="hbar"><span>${r}</span><div class="t"><i style="width:${cnt[i]/mx*100}%;background:${col[r]}"></i></div><b>${cnt[i]}</b></div>`).join('')}<p class="note">Current rating with existing controls, across every step, substance and ligature point.</p></div>
+  <div class="card"><h2>Assessments by risk rating</h2>${ORD.map((r,i)=>`<button class="hbar" data-go='${esc(JSON.stringify({v:'assessments',f:{risk:r}}))}'><span>${r}</span><span class="t"><i style="width:${cnt[i]/mx*100}%;background:${col[r]}"></i></span><b>${cnt[i]}</b></button>`).join('')}
+   <h3 style="margin:16px 0 8px;font-size:16px">By type</h3><div class="row">${byType.map(t=>`<button class="btn sm" data-go='${esc(JSON.stringify({v:'assessments',f:{type:t.k}}))}'>${TYPES[t.k].short} <b>${t.n}</b></button>`).join('')}</div>
+   <p class="note">Highest rating in each assessment with existing controls. Click any bar or type to open the list.</p></div>
   <div class="card"><h2>Needs attention</h2><ul class="list">
-   ${notify.map(a=>`<li>${chip(current(a))}<div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · high or extreme risks must be reported to the Health and Safety Dept.</span></div></li>`).join('')}
-   ${overdue.map(x=>`<li><span class="chip r-Extreme">Overdue</span><div><a href="${href(x.a)}">${esc(x.action)}</a><br><span class="note">${esc(x.owner)} · due ${fd(x.target)} · ${esc(x.a.ref)}</span></div></li>`).join('')}
-   ${reviews.map(a=>`<li><span class="chip ${a.nextReview<TODAY?'r-Extreme':'r-Medium'}">${a.nextReview<TODAY?'Review overdue':'Review due'}</span><div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · ${fd(a.nextReview)}</span></div></li>`).join('')}
-   ${!notify.length&&!overdue.length&&!reviews.length?'<li>Nothing needs attention.</li>':''}
+   ${s.hi.slice(0,4).map(a=>`<li>${chip(current(a))}<div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · report to the Health and Safety Dept.</span></div></li>`).join('')}
+   ${s.overdue.slice(0,4).map(x=>`<li><span class="chip r-Extreme">Overdue</span><div><a href="${href(x.a)}">${esc(x.action)}</a><br><span class="note">${esc(x.owner)} · due ${fd(x.target)} · ${esc(x.a.ref)}</span></div></li>`).join('')}
+   ${s.revOver.slice(0,3).map(a=>`<li><span class="chip r-Extreme">Review overdue</span><div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · was due ${fd(a.nextReview)}</span></div></li>`).join('')}
+   ${!s.hi.length&&!s.overdue.length&&!s.revOver.length?'<li>Nothing needs attention.</li>':''}
   </ul></div>
  </div>
- <div class="card"><h2>Monthly action report by area</h2><div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Assessments</th><th>Actions done</th><th>Completion</th><th>Status</th></tr></thead><tbody>
-  ${byArea.map(r=>`<tr class="click" data-area="${esc(r.ar)}"><td>${esc(r.ar)}</td><td>${r.n}</td><td>${r.d} of ${r.t}</td><td>${r.p}%</td><td>${r.p>=85?'<span class="chip r-Low">Compliant</span>':'<span class="chip r-High">Below target</span>'}</td></tr>`).join('')}
- </tbody></table></div><p class="note">A department with 85% or more of its actions complete counts as compliant. Click an area to filter.</p></div>`;
+ ${F.area?'':`<div class="card"><h2>Trust overview by directorate</h2><div class="scroll"><table class="stack"><thead><tr><th>Directorate</th><th>Assessments</th><th>High or extreme</th><th>Reviews in date</th><th>Actions complete</th><th>Status</th></tr></thead><tbody>
+  ${byDir.map(r=>`<tr class="click" data-go='${esc(JSON.stringify({v:'assessments',f:{dir:r.d}}))}'><td><b>${esc(r.d)}</b></td><td>${r.n}</td><td>${r.hi.length?`<span style="color:var(--ext);font-weight:700">${r.hi.length}</span>`:'0'}</td><td>${r.inDate}%</td><td><div class="row" style="flex-wrap:nowrap"><span class="mini" style="flex:1"><i style="width:${r.pct}%"></i></span>${r.pct}%</div></td><td>${r.pct>=85?'<span class="chip r-Low">Compliant</span>':'<span class="chip r-High">Below target</span>'}</td></tr>`).join('')}
+ </tbody></table></div><p class="note">Click a directorate to see its assessments.</p></div>`}
+ <div class="card"><h2>Monthly action report by area</h2><div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Site</th><th>Assessments</th><th>Actions done</th><th>Overdue</th><th>Completion</th><th>Status</th></tr></thead><tbody>
+  ${byArea.filter(r=>!F.area||r.ar===F.area).map(r=>`<tr class="click" data-area="${esc(r.ar)}"><td><b>${esc(r.ar)}</b></td><td>${esc(ALL().find(a=>a.area===r.ar)?.site)}</td><td>${r.n}</td><td>${r.done} of ${r.acts.length}</td><td>${r.overdue.length||''}</td><td>${r.pct}%</td><td>${r.pct>=85?'<span class="chip r-Low">Compliant</span>':'<span class="chip r-High">Below target</span>'}</td></tr>`).join('')}
+ </tbody></table></div><p class="note">An area with 85% or more of its actions complete counts as compliant. Click an area to focus the dashboard on it.</p></div>`;
 }
 
 function vAssessments(){
- const items=ALL().filter(inArea);
+ const items=ALL().filter(match);
  const groups=[...new Set(items.map(a=>a.area))];
  return `
- <div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">Activity list</h2><p class="mut" style="margin:6px 0 0">Step 1: every work activity in the area, each with its own assessment.</p></div><span class="sp"></span>${areaSelect()}<button class="btn pri" data-new="1">New assessment</button></div>
- ${groups.map(g=>{const it=items.filter(a=>a.area===g).sort((x,y)=>x.ref.localeCompare(y.ref));return `<div class="card"><h2>${esc(g)} <span class="note" style="font-weight:400">${esc(it[0].site)}</span></h2><div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Work activity</th><th>Type</th><th>Risk now</th><th>Open actions</th><th>Shared with staff</th><th>Next review</th></tr></thead><tbody>
-  ${it.map(a=>`<tr class="click" data-open="${esc(href(a))}"><td><b>${esc(a.ref)}</b></td><td>${esc(a.activity)||'<span class="mut">Untitled</span>'}</td><td>${TYPES[a.type].name}</td><td>${chip(current(a))}</td><td>${a.actions.filter(x=>!x.done).length}</td><td>${a.shared?fd(a.shared):'<span class="mut">Not yet</span>'}</td><td>${a.nextReview?`<span style="color:${a.nextReview<TODAY?'var(--ext)':'inherit'}">${fd(a.nextReview)}</span>`:''}</td></tr>`).join('')}
- </tbody></table></div></div>`}).join('')||'<div class="card">No assessments yet. Start one from the template library.</div>'}`;
+ <div class="ph"><div><h2>Assessments</h2><p class="mut">Every work activity by area, each with its own assessment. Click one to open it.</p></div><span class="sp"></span>${areaSelect()}<button class="btn pri" data-new="1">New assessment</button></div>
+ ${filterBar()}
+ <p class="note" style="margin-top:-6px">${items.length} assessment${items.length===1?'':'s'}</p>
+ ${groups.map(g=>{const it=items.filter(a=>a.area===g).sort((x,y)=>x.ref.localeCompare(y.ref));return `<div class="card"><h2>${esc(g)} <span class="note" style="font-weight:400">${esc(it[0].site)}</span></h2><div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Work activity</th><th>Type</th><th>Risk now</th><th>Open actions</th><th>Next review</th><th></th></tr></thead><tbody>
+  ${it.map(a=>{const rs=revState(a);return `<tr class="click" data-open="${esc(href(a))}"><td><b>${esc(a.ref)}</b></td><td>${esc(a.activity)||'<span class="mut">Untitled</span>'}${a.shared?'':' <span class="note">· not shared with staff</span>'}</td><td>${TYPES[a.type].short}</td><td>${chip(current(a))}</td><td>${a.actions.filter(x=>!x.done).length}</td><td><span style="color:${rs==='overdue'?'var(--ext)':rs==='due'?'var(--hit)':'inherit'}">${fd(a.nextReview)}</span></td><td><button class="btn sm" data-pdf="${a.id}">PDF</button></td></tr>`}).join('')}
+ </tbody></table></div></div>`}).join('')||'<div class="card">No assessments match. <button class="btn sm" data-clear="1">Show all</button></div>'}`;
+}
+
+function vActions(){
+ const all=ALL().filter(match).flatMap(a=>a.actions.map(x=>({x,a})));
+ const FS={open:v=>!v.x.done,overdue:v=>isOverdue(v.x),month:v=>String(v.x.done).startsWith(MONTH),done:v=>!!v.x.done,all:()=>true};
+ const byOwner=v=>!AF.owner||v.x.owner===AF.owner;
+ const list=all.filter(FS[AF.status]||FS.open).filter(byOwner).sort((p,q)=>(p.x.target||'9').localeCompare(q.x.target||'9'));
+ const tabs=[['open','Open'],['overdue','Overdue'],['month','Closed this month'],['done','Complete'],['all','All']];
+ return `<div class="ph"><div><h2>Actions</h2><p class="mut">Every action from every assessment, with its owner.</p></div><span class="sp"></span>${areaSelect()}<div style="min-width:220px"><label for="ownF">Owner</label><select id="ownF"><option value="">Everyone</option>${ownerList().map(o=>`<option ${o===AF.owner?'selected':''}>${esc(o)}</option>`).join('')}</select></div></div>
+ ${filterBar()}
+ <div class="row" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="btn sm ${AF.status===k?'pri':''}" data-af="${k}">${l} (${all.filter(FS[k]).filter(byOwner).length})</button>`).join('')}</div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Assessment</th><th>Owner</th><th>Target</th><th>Residual risk</th><th>Status</th><th></th></tr></thead><tbody>
+ ${list.map(({x,a})=>`<tr><td>${esc(x.action)}${x.micad?`<br><span class="note">MiCAD ${esc(x.micad)}</span>`:''}</td><td><a href="${href(a)}" style="color:var(--pu)">${esc(a.ref)}</a> <span class="note">${esc(a.area)}</span></td><td>${esc(x.owner)}</td><td style="color:${isOverdue(x)?'var(--ext)':'inherit'}">${fd(x.target)}</td><td>${chip(x.rating??rr(x.l,x.c))}</td><td>${x.done?`<span class="chip r-Low">Done ${fd(x.done)}</span>`:`<button class="btn sm" data-done="${a.id}|${x.id}">Mark complete</button>`}</td><td>${x.done?'':`<div class="row" style="flex-wrap:nowrap">${x.lig?'':`<button class="btn sm" data-assign="${a.id}|${x.id}">Reassign</button>`}<button class="btn sm" data-mail="${a.id}|${x.id}">Email</button></div>`}</td></tr>`).join('')||'<tr><td colspan="7">No actions here.</td></tr>'}
+ </tbody></table></div><p class="note">In the live version the owner gets an email as soon as an action is assigned, a reminder a week before the target date, and their manager is copied in once it is overdue.</p></div>`;
 }
 
 function vTemplates(){
  const list=allTemplates();
- return `<div class="row" style="margin-bottom:6px"><div><h2 style="font-size:clamp(24px,3vw,34px)">Gold standard templates</h2><p class="mut" style="margin:6px 0 16px">Pull one down, fill in your own area details and adapt the steps to how your team actually works.</p></div></div>
- ${Object.keys(TYPES).map(k=>{const t=list.filter(x=>x.type===k);return `<h3 style="margin:18px 0 10px">${TYPES[k].name} <span class="note">(${TYPES[k].form})</span></h3><div class="tpl">${TYPES[k].ext?`<div class="card"><span class="tag">Health and Safety Dept.</span><h3>Ligature risk assessment form</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb} Built from the Trust's SGN-125 guidance.</p><span class="sp"></span><div class="row"><a class="btn pri sm" style="text-decoration:none" href="ligature.html#new">Open the ligature form</a><a class="btn sm" style="text-decoration:none" href="ligature.html">Ligature dashboard</a></div></div>`:''}${t.map(x=>`<div class="card"><span class="tag">${esc(x.by)}</span><h3>${esc(x.title)}</h3><p class="mut" style="margin:0;font-size:15px">${esc(x.desc)}</p><span class="sp"></span><span class="note">${TYPES[k].coshh?'Substance template':x.rows.length+' '+TYPES[k].rowName+'s'}</span><div class="row"><button class="btn pri sm" data-use="${x.id}">Use this template</button>${x.mine?`<button class="btn sm dan" data-deltpl="${x.id}">Remove</button>`:''}</div></div>`).join('')}${TYPES[k].ext?'':`<div class="card" style="border-style:dashed"><h3>Blank ${TYPES[k].name.toLowerCase()}</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb}</p><span class="sp"></span><div class="row"><button class="btn sm" data-blank="${k}">Start blank</button></div></div>`}</div>`}).join('')}`;
+ return `<div class="ph"><div><h2>Gold standard templates</h2><p class="mut">Pull one down, fill in your own area details and adapt the steps to how your team works.</p></div></div>
+ ${Object.keys(TYPES).map(k=>{const t=list.filter(x=>x.type===k);return `<h3 style="margin:18px 0 10px">${TYPES[k].name} <span class="note">(${TYPES[k].form})</span></h3><div class="tpl">
+  ${TYPES[k].ext?`<div class="card"><span class="tag">Health and Safety Dept.</span><h3>Ligature risk assessment form</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb} Built from the Trust's SGN-125 guidance.</p><span class="sp"></span><div class="row"><a class="btn pri sm" href="ligature.html#new">Open the ligature form</a><a class="btn sm" href="ligature.html">Ligature dashboard</a></div></div>`:''}
+  ${t.map(x=>`<div class="card"><span class="tag">${esc(x.by)}</span><h3>${esc(x.title)}</h3><p class="mut" style="margin:0;font-size:15px">${esc(x.desc)}</p><span class="sp"></span><span class="note">${TYPES[k].coshh?'Substance template':x.rows.length+' '+TYPES[k].rowName+'s'}</span><div class="row"><button class="btn pri sm" data-use="${x.id}">Use this template</button>${x.mine?`<button class="btn sm dan" data-deltpl="${x.id}">Remove</button>`:''}</div></div>`).join('')}
+  ${TYPES[k].ext?'':`<div class="card" style="border-style:dashed"><h3>Blank ${TYPES[k].name.toLowerCase()}</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb}</p><span class="sp"></span><div class="row"><button class="btn sm" data-blank="${k}">Start blank</button></div></div>`}
+ </div>`}).join('')}`;
 }
 
-function vActions(){
- const all=ALL().filter(inArea).flatMap(a=>a.actions.map(x=>({x,a})));
- const f={open:v=>!v.x.done,overdue:v=>!v.x.done&&v.x.target&&v.x.target<TODAY,done:v=>!!v.x.done,all:()=>true}[actFilter];
- const list=all.filter(f).sort((p,q)=>(p.x.target||'9').localeCompare(q.x.target||'9'));
- const tabs=[['open','Open'],['overdue','Overdue'],['done','Complete'],['all','All']];
- return `<div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">Action log</h2><p class="mut" style="margin:6px 0 0">Every action from every assessment, with its owner.</p></div><span class="sp"></span>${areaSelect()}</div>
- <div class="row" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="btn sm ${actFilter===k?'pri':''}" data-af="${k}">${l} (${all.filter({open:v=>!v.x.done,overdue:v=>!v.x.done&&v.x.target&&v.x.target<TODAY,done:v=>!!v.x.done,all:()=>true}[k]).length})</button>`).join('')}</div>
- <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Assessment</th><th>Owner</th><th>Target</th><th>Residual risk</th><th>Status</th><th></th></tr></thead><tbody>
- ${list.map(({x,a})=>`<tr><td>${esc(x.action)}</td><td><a href="${href(a)}" style="color:var(--pu)">${esc(a.ref)}</a> <span class="note">${esc(a.area)}</span></td><td>${esc(x.owner)}</td><td style="color:${!x.done&&x.target<TODAY?'var(--ext)':'inherit'}">${fd(x.target)}</td><td>${chip(x.rating??rr(x.l,x.c))}</td><td>${x.done?`<span class="chip r-Low">Done ${fd(x.done)}</span>`:`<button class="btn sm" data-done="${a.id}|${x.id}">Mark complete</button>`}</td><td>${x.done?'':`<button class="btn sm" data-mail="${a.id}|${x.id}">Email owner</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No actions here.</td></tr>'}
- </tbody></table></div><p class="note">In the live version an email goes to the owner automatically when an action is assigned, with a reminder before the target date.</p></div>`;
+function vHow(){
+ return `<div class="ph"><div><h2>How it works</h2><p class="mut">What the live version does behind the scenes. This page is for the Trust's review and can be hidden for everyday users.</p></div></div>
+ <div class="card how"><h2>From assessment to closed action</h2><div class="flow">
+  <div><b>1. Pick your area</b>The manager opens the tool and picks their ward, team or department.</div>
+  <div><b>2. Pull down a template</b>Start from a gold standard assessment and adapt it.</div>
+  <div><b>3. Rate the risks</b>Each step is scored on the Trust corporate matrix automatically.</div>
+  <div><b>4. Assign actions</b>Each action goes to a named owner, who gets an email straight away.</div>
+  <div><b>5. Track and report</b>The dashboard shows completion against the 85% target, by area and directorate.</div>
+ </div></div>
+ <div class="g2">
+  <div class="card how"><h2>Assigning actions</h2>
+   <p>Owners are picked from the Trust directory, so the email address fills itself in. An action can be handed to someone else at any time with Reassign, and the new owner is emailed.</p>
+   <p>Owners get a reminder a week before the target date. Once overdue, their line manager is copied in. Estates actions can be raised as a MiCAD works request in one click, and the reference is stored against the action.</p>
+   <p>A monthly report is generated for each area and directorate and can be downloaded as a PDF or emailed out automatically.</p></div>
+  <div class="card how"><h2>Where the data lives</h2>
+   <p>Everything is stored inside the Trust's own Microsoft 365 tenancy, in SharePoint lists, which work as a proper relational database rather than Word files or Access. Protects Plus has no access to the data.</p>
+   <p>Staff sign in with their normal Trust account. What each person sees can follow their role: a ward manager sees their area, a head of service sees their service, and the Health and Safety Dept. sees the whole Trust.</p>
+   <p>Because it sits inside the Trust's environment, IT can run their usual penetration testing and security review before go-live.</p></div>
+  <div class="card how"><h2>Linking with MiCAD and ZetaSafe</h2>
+   <p>This tool does not replace MiCAD or ZetaSafe. It sits alongside them. Each assessment can be linked to MiCAD asset references, and actions can be sent to MiCAD as works requests, with the status coming back once Estates close the job.</p>
+   <p>ZetaSafe water outlet records can be linked to hot water assessments, so the latest temperature check shows on the assessment. Both links use the systems' APIs where the supplier contracts allow it, otherwise a scheduled export.</p>
+   <p class="note">In this demo the MiCAD button creates a sample reference only.</p></div>
+  <div class="card how"><h2>Copilot and reporting</h2>
+   <p>Because the data sits in SharePoint, staff with Copilot can ask questions such as "which wards have overdue actions?" and get answers from live data.</p>
+   <p>Every assessment, SOP and monthly report downloads as a PDF. The same records can feed Power BI if the Trust wants Board-level reporting.</p></div>
+ </div>`;
 }
 
-const inp=(path,val,o={})=>{const id='f-'+path.replace(/\./g,'-');return `<div class="${o.wide?'wide':''}"><label for="${id}">${o.l}</label>${o.ta?`<textarea id="${id}" data-p="${path}" rows="${o.rows||3}">${esc(val)}</textarea>`:`<input id="${id}" data-p="${path}" type="${o.t||'text'}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>`}</div>`};
-const sel=(path,val,opts,l,blank='Choose')=>{const id='f-'+path.replace(/\./g,'-');return `<div><label for="${id}">${l}</label><select id="${id}" data-p="${path}"><option value="">${blank}</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></div>`};
+const inp=(path,val,o={})=>{const id='f-'+path.replace(/\./g,'-');return `<div class="${o.wide?'wide':''}"><label for="${id}">${o.l}</label>${o.ta?`<textarea id="${id}" data-p="${path}" rows="${o.rows||3}">${esc(val)}</textarea>`:`<input id="${id}" data-p="${path}" type="${o.t||'text'}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.list?`list="${o.list}"`:''}>`}</div>`};
+const sel=(path,val,opts,l,blank='Choose')=>{const id='f-'+path.replace(/\./g,'-');return `<div><label for="${id}">${l}</label><select id="${id}" data-p="${path}"><option value="">${blank}</option>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`}).join('')}</select></div>`};
 
 function vEdit(a){
  const ty=TYPES[a.type];
  const cur=current(a);
  const head=`
- <div class="row noprint" style="margin-bottom:14px"><a href="#assessments" class="btn sm" style="text-decoration:none">Back to activity list</a><span class="sp"></span><span id="saved" class="saved"></span>${ty.coshh?'':`<button class="btn sm" data-sop="${a.id}">Create SOP</button>`}<button class="btn sm" data-savetpl="${a.id}">Save as template</button><button class="btn sm" data-print="1">Print or PDF</button><button class="btn sm dan" data-del="${a.id}">Delete</button></div>
- <div class="row" style="align-items:flex-start;margin-bottom:6px"><div><span class="tag">${ty.name} · ${ty.form}</span><h2 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(a.ref)} ${esc(a.activity)||'New assessment'}</h2></div><span class="sp"></span><div style="text-align:right"><div class="note">Risk now</div>${chip(cur)}</div></div>
- <div class="steps">${(ty.coshh?['Details','Substance and SDS','Controls','Action plan','Review']:['1 Identify','2 Assess','3 Control','4 Record','5 Review']).map(s=>`<span>${s}</span>`).join('')}</div>
+ <div class="row noprint" style="margin-bottom:14px"><a href="#assessments" class="btn sm">Back to assessments</a><span class="sp"></span><span id="saved" class="saved"></span><button class="btn sm pri" data-pdf="${a.id}">Download PDF</button>${ty.coshh?'':`<button class="btn sm" data-sop="${a.id}">Create SOP</button>`}<button class="btn sm" data-savetpl="${a.id}">Save as template</button><button class="btn sm dan" data-del="${a.id}">Delete</button></div>
+ <div class="row" style="align-items:flex-start;margin-bottom:12px"><div><span class="tag">${ty.name} · ${ty.form}</span><h2 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(a.ref)} ${esc(a.activity)||'New assessment'}</h2><p class="note" style="margin:4px 0 0">${esc(a.area)}${a.site?', '+esc(a.site):''}</p></div><span class="sp"></span><div style="text-align:right"><div class="note">Risk now</div>${chip(cur)}</div></div>
  ${['High','Extreme'].includes(cur)?`<div class="alert">This assessment has a ${cur.toLowerCase()} risk. The Health and Safety Dept. must be notified, and it should go on the local risk register.</div>`:''}`;
- const top=`<div class="card"><h2>Top sheet</h2><div class="grid">
-  ${inp('activity',a.activity,{l:ty.coshh?'Substance or activity title':'Workplace activity',wide:1})}
-  ${inp('area',a.area,{l:'Ward, location or team'})}${inp('site',a.site,{l:'Site'})}${inp('service',a.service,{l:'Service or department'})}${inp('dir',a.dir,{l:'Directorate'})}
-  ${inp('assessor',a.assessor,{l:'Line manager carrying out the assessment'})}${inp('assisted',a.assisted,{l:'Assisted by'})}${inp('hos',a.hos,{l:'Head of Service'})}
-  ${inp('date',a.date,{l:'Date of assessment',t:'date'})}${inp('shared',a.shared,{l:'Date shared with staff',t:'date'})}${inp('nextReview',a.nextReview,{l:'Next review due',t:'date'})}
-  ${inp('desc',a.desc,{l:ty.coshh?'Brief description of the process (equipment, quantity, how long, how often)':'Describe the work activity being assessed',ta:1,wide:1,rows:2})}
- </div></div>`;
+ const top=`<div class="card"><h2>1. About this assessment</h2><div class="grid">
+  ${inp('activity',a.activity,{l:ty.coshh?'Substance or activity':'Work activity',wide:1})}
+  ${inp('area',a.area,{l:'Ward, location or team',list:'areas-dl'})}${inp('assessor',a.assessor,{l:'Assessed by'})}${inp('date',a.date,{l:'Date of assessment',t:'date'})}
+  ${sel('freq',a.freq,[[6,'Every 6 months'],[12,'Every 12 months'],[18,'Every 18 months'],[24,'Every 24 months']],'Review','Choose')}
+ </div><details class="more"><summary>More details</summary><div class="grid">
+  ${inp('site',a.site,{l:'Site'})}${inp('service',a.service,{l:'Service or department'})}${inp('dir',a.dir,{l:'Directorate',list:'dirs-dl'})}${inp('hos',a.hos,{l:'Head of Service'})}${inp('assisted',a.assisted,{l:'Assisted by'})}
+  ${inp('shared',a.shared,{l:'Date shared with staff',t:'date'})}${inp('nextReview',a.nextReview,{l:'Next review due',t:'date'})}
+  ${inp('asset',a.asset,{l:'Linked MiCAD or ZetaSafe asset (optional)',wide:1,ph:'e.g. MiCAD asset CAH-4N-BTH1-WHB'})}
+  ${inp('desc',a.desc,{l:ty.coshh?'Brief description of the process (equipment, quantity, how long, how often)':'Describe the work activity',ta:1,wide:1,rows:2})}
+ </div></details>${a.asset?`<div class="link" style="margin-top:10px">Linked asset: ${esc(a.asset)}</div>`:''}</div>
+ <datalist id="areas-dl">${areaList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dirs-dl">${dirList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
  let body='';
  if(ty.coshh){
   const c=a.coshh;
-  body=`<div class="card"><h2>Substance and safety data sheet</h2><div class="grid">
-   ${inp('coshh.substance',c.substance,{l:'Substance used (SDS section 1)',wide:1})}${inp('coshh.catRef',c.catRef,{l:'Catalogue order ref'})}${inp('coshh.supplier',c.supplier,{l:'Supplier name and address'})}${inp('coshh.sds',c.sds,{l:'SDS date',t:'date'})}
-  </div></div>
-  <div class="card"><h2>Hazards and exposure</h2>${COSHH_CHECKS.map(g=>`<fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:700;margin-bottom:8px">${g.l}</legend><div class="checks">${g.o.map(o=>`<label><input type="checkbox" data-chk="${g.k}" value="${esc(o)}" ${(c.checks?.[g.k]||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}
+  body=`<div class="card"><h2>2. The substance</h2><div class="grid">
+   ${inp('coshh.substance',c.substance,{l:'Substance used (SDS section 1)',wide:1})}${inp('coshh.supplier',c.supplier,{l:'Supplier'})}${inp('coshh.catRef',c.catRef,{l:'Catalogue order ref'})}${inp('coshh.sds',c.sds,{l:'SDS date',t:'date'})}
+  </div><p class="note">Tick everything that applies, using the safety data sheet.</p>${COSHH_CHECKS.map(g=>`<fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:700;margin-bottom:8px">${g.l}</legend><div class="checks">${g.o.map(o=>`<label><input type="checkbox" data-chk="${g.k}" value="${esc(o)}" ${(c.checks?.[g.k]||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}
    <div class="grid">${inp('coshh.wel',c.wel,{l:'Workplace exposure limits (SDS section 8)',wide:1})}${inp('coshh.ppeNote',c.ppeNote,{l:'PPE specifics (e.g. nitrile gloves, FFP3)',wide:1})}</div></div>
-  <div class="card"><h2>Controls, disposal and emergency</h2><div class="grid">
+  <div class="card"><h2>3. Controls and rating</h2><div class="grid">
    ${inp('coshh.controls',c.controls,{l:'Control measures in place',ta:1,wide:1,rows:4})}${inp('coshh.disposal',c.disposal,{l:'Disposal (SDS section 13)',ta:1,rows:2})}${inp('coshh.emergency',c.emergency,{l:'Emergency arrangements',ta:1,rows:2})}
-  </div><h3 style="margin:16px 0 8px">Overall risk with these controls</h3><div class="rate">${sel('l',a.l,LK,'Likelihood')}${sel('c',a.c,CS,'Consequence')}<div class="rr"><span data-rrchip="main">${chip(rr(a.l,a.c))}</span></div></div></div>`;
+  </div><h3 style="margin:16px 0 8px">Overall risk with these controls</h3><div class="rate">${sel('l',a.l,LK,'Likelihood')}${sel('c',a.c,CS,'Consequence')}<div class="rr">${chip(rr(a.l,a.c))}</div></div></div>`;
  } else {
-  body=`<div class="card"><h2>${ty.rowsTitle}</h2>${a.rows.map((r,i)=>`<div class="blk"><div class="hd"><span class="num">${ty.outcome?'Q':'S'}${pad(i+1)}</span><span class="note">${ty.outcome?'Question':'Step'} ${i+1}</span><button class="x noprint" data-delrow="${r.id}" aria-label="Remove">×</button></div>
+  body=`<div class="card"><h2>2. ${ty.rowsTitle}</h2>${a.rows.map((r,i)=>`<div class="blk"><div class="hd"><span class="num">${ty.outcome?'Q':'S'}${pad(i+1)}</span><span class="sp"></span>${chip(rr(r.l,r.c))}<button class="x noprint" data-delrow="${r.id}" aria-label="Remove">×</button></div>
    <div class="grid">${ty.cols.map(c=>inp(`rows.${i}.${c.k}`,r[c.k],{l:c.l,ta:c.ta,wide:c.ta||ty.outcome})).join('')}</div>
-   <div class="rate" style="margin-top:10px">${ty.outcome?sel(`rows.${i}.outcome`,r.outcome,['Yes','Partly','No'],'Outcome'):''}${sel(`rows.${i}.l`,r.l,LK,'Likelihood')}${sel(`rows.${i}.c`,r.c,CS,'Consequence')}<div class="rr"><span data-rrchip="r${i}">${chip(rr(r.l,r.c))}</span></div></div></div>`).join('')}
+   <div class="rate" style="margin-top:10px">${ty.outcome?sel(`rows.${i}.outcome`,r.outcome,['Yes','Partly','No'],'Outcome'):''}${sel(`rows.${i}.l`,r.l,LK,'Likelihood')}${sel(`rows.${i}.c`,r.c,CS,'Consequence')}</div></div>`).join('')}
    <button class="btn noprint" data-addrow="1">Add ${ty.rowName}</button><p class="note">Low risks need no further action. Anything else gets an action below.</p></div>`;
  }
- const acts=`<div class="card"><h2>${ty.coshh?'Action plan':'Step 3: Action log'}</h2><p class="note" style="margin-top:-6px">Additional controls needed to reduce the risk further. The owner is emailed when an action is added.</p>
-  ${a.actions.map((x,i)=>`<div class="blk"><div class="hd"><span class="num">A${i+1}</span>${x.done?`<span class="chip r-Low">Complete ${fd(x.done)}</span>`:(x.target&&x.target<TODAY?'<span class="chip r-Extreme">Overdue</span>':'<span class="chip r-none">Open</span>')}<button class="x noprint" data-delact="${x.id}" aria-label="Remove">×</button></div>
-   <div class="grid">${ty.coshh?'':inp(`actions.${i}.step`,x.step,{l:'Step no.',ph:'e.g. S01'})}${inp(`actions.${i}.action`,x.action,{l:'Required action',wide:1})}${inp(`actions.${i}.owner`,x.owner,{l:'Action owner'})}${inp(`actions.${i}.email`,x.email,{l:'Owner email',t:'email'})}${inp(`actions.${i}.target`,x.target,{l:'Target date',t:'date'})}${inp(`actions.${i}.done`,x.done,{l:'Completion date',t:'date'})}${inp(`actions.${i}.comments`,x.comments,{l:'Comments and updates',wide:1})}</div>
-   <div class="rate" style="margin-top:10px">${sel(`actions.${i}.l`,x.l,LK,'Residual likelihood')}${sel(`actions.${i}.c`,x.c,CS,'Residual consequence')}<div class="rr"><span data-rrchip="a${i}">${chip(rr(x.l,x.c))}</span></div></div></div>`).join('')}
+ const n=ty.coshh?4:3;
+ const acts=`<div class="card"><h2>${n}. Actions</h2><p class="note" style="margin-top:-6px">Extra controls needed to bring the risk down. The owner is emailed as soon as you add them.</p>
+  ${a.actions.map((x,i)=>`<div class="blk"><div class="hd"><span class="num">A${i+1}</span>${x.done?`<span class="chip r-Low">Complete ${fd(x.done)}</span>`:(isOverdue(x)?'<span class="chip r-Extreme">Overdue</span>':'<span class="chip r-none">Open</span>')}${x.micad?`<span class="link">MiCAD ${esc(x.micad)}</span>`:''}<button class="x noprint" data-delact="${x.id}" aria-label="Remove">×</button></div>
+   <div class="grid">${inp(`actions.${i}.action`,x.action,{l:'What needs doing',wide:1})}
+   <div><label for="ow-${i}">Owner</label><select id="ow-${i}" data-owner="${i}"><option value="">Choose a person</option>${PEOPLE.map(p=>`<option ${p.n===x.owner?'selected':''}>${esc(p.n)}</option>`).join('')}${x.owner&&!PEOPLE.some(p=>p.n===x.owner)?`<option selected>${esc(x.owner)}</option>`:''}</select></div>
+   ${inp(`actions.${i}.target`,x.target,{l:'Target date',t:'date'})}${inp(`actions.${i}.done`,x.done,{l:'Completed on',t:'date'})}</div>
+   <details class="more"><summary>More</summary><div class="grid">${ty.coshh?'':inp(`actions.${i}.step`,x.step,{l:'Step no.',ph:'e.g. S01'})}${inp(`actions.${i}.email`,x.email,{l:'Owner email',t:'email'})}${inp(`actions.${i}.comments`,x.comments,{l:'Comments and updates',wide:1})}${sel(`actions.${i}.l`,x.l,LK,'Likelihood once done')}${sel(`actions.${i}.c`,x.c,CS,'Consequence once done')}<div class="rr">${chip(rr(x.l,x.c))}</div></div></details>
+   ${x.done?'':`<div class="row noprint" style="margin-top:8px"><button class="btn sm" data-mail="${a.id}|${x.id}">Email owner</button>${x.micad?'':`<button class="btn sm" data-micad="${x.id}">Raise MiCAD works request</button>`}</div>`}</div>`).join('')}
   <button class="btn noprint" data-addact="1">Add action</button></div>`;
- const rev=`<div class="card"><h2>${ty.coshh?'Review record':'Step 4: Assessment review record'}</h2><p class="note" style="margin-top:-6px">Review at least once a year, after any incident or near miss, or when staff, process or equipment change.</p>
-  ${a.reviews.map((v,i)=>`<div class="blk"><div class="hd"><span class="num">R${i+1}</span><button class="x noprint" data-delrev="${v.id}" aria-label="Remove">×</button></div><div class="grid">${inp(`reviews.${i}.date`,v.date,{l:'Date of review',t:'date'})}${inp(`reviews.${i}.name`,v.name,{l:'Reviewer'})}${inp(`reviews.${i}.next`,v.next,{l:'Next review due',t:'date'})}${inp(`reviews.${i}.comments`,v.comments,{l:'Comments',wide:1})}</div></div>`).join('')}
-  <button class="btn noprint" data-addrev="1">Record a review</button></div>`;
- const matrix=`<details class="card"><summary style="font-weight:700;cursor:pointer;min-height:32px">Corporate risk matrix</summary><div class="scroll" style="margin-top:12px"><table class="matrix"><tr><th></th>${CS.map(c=>`<th>${c}</th>`).join('')}</tr>${[...LK].reverse().map(l=>`<tr><th style="text-align:right">${l}</th>${CS.map(c=>`<td class="r-${MX[l][CS.indexOf(c)]}">${MX[l][CS.indexOf(c)]}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Likelihood × consequence = risk rating. High and extreme risks are reported to the Health and Safety Dept.</p></details>`;
+ const rev=`<div class="card"><h2>${n+1}. Reviews</h2><p class="note" style="margin-top:-6px">Review ${a.freq?'every '+a.freq+' months':'at least once a year'}, after any incident or near miss, or when staff, process or equipment change. Next review due <b>${fd(a.nextReview)}</b>.</p>
+  ${a.reviews.map((v,i)=>`<div class="blk"><div class="hd"><span class="num">R${i+1}</span><button class="x noprint" data-delrev="${v.id}" aria-label="Remove">×</button></div><div class="grid">${inp(`reviews.${i}.date`,v.date,{l:'Date of review',t:'date'})}${inp(`reviews.${i}.name`,v.name,{l:'Reviewer'})}${inp(`reviews.${i}.comments`,v.comments,{l:'Comments',wide:1})}</div></div>`).join('')}
+  <button class="btn noprint" data-addrev="1">Record a review today</button></div>`;
+ const matrix=`<details class="card"><summary style="font-weight:700;cursor:pointer;min-height:32px">Trust risk matrix</summary><div class="scroll" style="margin-top:12px"><table class="matrix"><tr><th></th>${CS.map(c=>`<th>${c}</th>`).join('')}</tr>${[...LK].reverse().map(l=>`<tr><th style="text-align:right">${l}</th>${CS.map(c=>`<td class="r-${MX[l][CS.indexOf(c)]}">${MX[l][CS.indexOf(c)]}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Likelihood × consequence = risk rating. High and extreme risks are reported to the Health and Safety Dept.</p></details>`;
  return head+top+body+acts+rev+matrix;
 }
 
 function vSop(a){
  const ctrl=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
- return `<div class="row noprint" style="margin-bottom:14px"><a href="#edit-${a.id}" class="btn sm" style="text-decoration:none">Back to assessment</a><span class="sp"></span><button class="btn sm" data-copysop="${a.id}">Copy text</button><button class="btn sm pri" data-print="1">Print or PDF</button></div>
+ return `<div class="row noprint" style="margin-bottom:14px"><a href="#edit-${a.id}" class="btn sm">Back to assessment</a><span class="sp"></span><button class="btn sm" data-copysop="${a.id}">Copy text</button><button class="btn sm pri" data-soppdf="${a.id}">Download PDF</button></div>
  <div class="sop" id="sopbox"><p style="margin:0;color:#6B3FA0;font-weight:700;font-size:13px">Safe operating procedure · generated from ${esc(a.ref)}</p><h2>${esc(a.activity)}</h2><p style="color:#555;margin:0 0 18px">${esc(a.area)}, ${esc(a.site)} · issued ${fd(TODAY)} · owner ${esc(a.assessor)}</p>
  <p>${esc(a.desc)}</p><ol>${a.rows.map(r=>`<li><b>${esc(r.desc)}</b>${ctrl(r.controls).length?`<ul>${ctrl(r.controls).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol>
- <p style="font-size:13px;color:#555;border-top:1px solid #ddd;padding-top:10px">Built from the controls in risk assessment ${esc(a.ref)}. If you change the assessment, create the SOP again. Report any incident or near miss to your line manager and on Datix.</p></div>`;
+ <p style="font-size:13px;color:#555;border-top:1px solid #ddd;padding-top:10px">Built from the controls in risk assessment ${esc(a.ref)}. If the assessment changes, create the SOP again. Report any incident or near miss to your line manager and on Datix.</p></div>`;
 }
 
-/* ---------- Router ---------- */
+/* ================= PDF ================= */
+let pdfLoading=null;
+function loadPdf(){
+ if(window.jspdf?.jsPDF&&window.jspdf.jsPDF.API.autoTable)return Promise.resolve();
+ if(pdfLoading)return pdfLoading;
+ const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+src));document.head.appendChild(s)});
+ pdfLoading=add('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>add('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).catch(e=>{pdfLoading=null;throw e});
+ return pdfLoading;
+}
+const FILL={Low:[220,252,231],Medium:[254,249,195],High:[255,237,213],Extreme:[254,226,226]};
+const TXT={Low:[22,101,52],Medium:[133,77,14],High:[180,83,9],Extreme:[185,28,28]};
+const fname=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,80)+'.pdf';
+function pdfDoc(title,sub){
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+ doc.setFillColor(61,26,107);doc.rect(0,0,210,24,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(title,12,11);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(sub,12,18);
+ doc.setTextColor(17,24,39);doc.y=32;return doc;
+}
+function rateCell(d){const v=d.cell.raw;if(d.section==='body'&&FILL[v]){d.cell.styles.fillColor=FILL[v];d.cell.styles.textColor=TXT[v];d.cell.styles.fontStyle='bold'}}
+function tbl(doc,title,head,body,opts={}){
+ if(doc.y>260){doc.addPage();doc.y=16}
+ if(title){doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(title,12,doc.y);doc.y+=3}
+ doc.autoTable({startY:doc.y,head:head?[head]:undefined,body:body.length?body:[[{content:'None',colSpan:(head||[1]).length}]],theme:'grid',margin:{left:12,right:12},styles:{fontSize:8.5,cellPadding:2,valign:'top',lineColor:[229,231,235]},headStyles:{fillColor:[237,231,246],textColor:[61,26,107],fontStyle:'bold'},didParseCell:rateCell,...opts});
+ doc.y=doc.lastAutoTable.finalY+8;
+}
+function footer(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(107,114,128);doc.text('Southern Health and Social Care Trust · Health and safety assessments · demo · page '+i+' of '+n,12,290)}}
+function savePdf(doc,name){
+ footer(doc);
+ try{doc.save(name)}catch(e){}
+ if(self!==top)toast('If the download does not start, open the tool in its own browser tab.');else toast('PDF downloaded.');
+}
+async function withPdf(fn){try{toast('Preparing PDF…');await loadPdf();fn()}catch(e){console.error(e);toast('Could not create the PDF. Check your internet connection and try again.')}}
+
+function pdfAssessment(a){
+ const ty=TYPES[a.type];
+ const doc=pdfDoc(`${a.ref} ${a.activity}`.slice(0,70),`${ty.name} (${ty.form}) · ${a.area}${a.site?', '+a.site:''} · printed ${fd(TODAY)}`);
+ tbl(doc,'',null,[['Work activity',a.activity,'Risk now',current(a)||'Not rated'],['Ward or team',a.area,'Site',a.site],['Directorate',a.dir,'Service',a.service],['Assessed by',a.assessor,'Assisted by',a.assisted],['Date of assessment',fd(a.date),'Shared with staff',fd(a.shared)||'Not yet'],['Review frequency',(a.freq||12)+' months','Next review due',fd(a.nextReview)],['Head of Service',a.hos,'Linked asset',a.asset||'']],{columnStyles:{0:{fontStyle:'bold',cellWidth:34},2:{fontStyle:'bold',cellWidth:32}}});
+ if(a.desc){doc.setFontSize(9);doc.setFont('helvetica','normal');const t=doc.splitTextToSize(a.desc,186);doc.text(t,12,doc.y);doc.y+=t.length*4+6}
+ if(ty.coshh){
+  const c=a.coshh;
+  tbl(doc,'Substance',null,[['Substance',c.substance||''],['Supplier',c.supplier||''],['Catalogue ref',c.catRef||''],['SDS date',fd(c.sds)]],{columnStyles:{0:{fontStyle:'bold',cellWidth:40}}});
+  tbl(doc,'Hazards and exposure',null,COSHH_CHECKS.map(g=>[g.l,(c.checks?.[g.k]||[]).join(', ')||'None ticked']).concat([['Exposure limits',c.wel||''],['PPE specifics',c.ppeNote||'']]),{columnStyles:{0:{fontStyle:'bold',cellWidth:60}}});
+  tbl(doc,'Controls',null,[['Control measures',c.controls||''],['Disposal',c.disposal||''],['Emergency arrangements',c.emergency||''],['Overall rating',`${a.l||'-'} x ${a.c||'-'}`,rr(a.l,a.c)||'Not rated']],{columnStyles:{0:{fontStyle:'bold',cellWidth:45}}});
+ } else if(ty.outcome){
+  tbl(doc,'Audit questions and findings',['No.','Question','Evidence or finding','Outcome','Likelihood','Consequence','Rating'],a.rows.map((r,i)=>['Q'+pad(i+1),r.desc,r.controls,r.outcome||'',r.l,r.c,rr(r.l,r.c)]),{columnStyles:{1:{cellWidth:50},2:{cellWidth:55}}});
+ } else {
+  tbl(doc,'Hazards and existing controls',['Step','Task','Hazard','Who might be harmed','Existing controls','L','C','Rating'],a.rows.map((r,i)=>['S'+pad(i+1),r.desc,r.hazard,r.who,r.controls,r.l,r.c,rr(r.l,r.c)]),{columnStyles:{4:{cellWidth:52}}});
+ }
+ tbl(doc,'Actions',['No.','Action','Owner','Target','Completed','MiCAD ref','Residual'],a.actions.map((x,i)=>['A'+(i+1),x.action,x.owner,fd(x.target),fd(x.done)||(isOverdue(x)?'Overdue':'Open'),x.micad||'',rr(x.l,x.c)]));
+ tbl(doc,'Review record',['Date','Reviewer','Comments'],a.reviews.map(v=>[fd(v.date),v.name,v.comments]));
+ doc.setFontSize(8);doc.setTextColor(107,114,128);doc.text(doc.splitTextToSize('Risk rating uses the Trust corporate risk matrix (likelihood x consequence). High and extreme risks must be reported to the Health and Safety Dept. and entered on the appropriate risk register.',186),12,doc.y);
+ savePdf(doc,fname(`${a.ref} ${a.activity}`));
+}
+function pdfReport(){
+ const items=ALL().filter(a=>!F.area||a.area===F.area);const s=stats(items);
+ const month=new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const doc=pdfDoc(`Health and safety monthly report, ${month}`,`${F.area||'Whole Trust'} · generated ${fd(TODAY)} · sample data`);
+ tbl(doc,'Headline figures',null,[['Action completion',s.pct+'% of '+s.acts.length+' actions (target 85%)','Status',s.pct>=85?'Compliant':'Below target'],['Open actions',String(s.open),'Overdue actions',String(s.overdue.length)],['Closed this month',String(s.doneMonth),'Assessments',String(s.n)],['High or extreme risk',String(s.hi.length),'Reviews overdue',String(s.revOver.length)],['Reviews in date',s.inDate+'%','Shared with staff',s.shared+'%']],{columnStyles:{0:{fontStyle:'bold',cellWidth:40},2:{fontStyle:'bold',cellWidth:36}}});
+ if(!F.area)tbl(doc,'By directorate',['Directorate','Assessments','High or extreme','Reviews in date','Actions complete','Status'],dirList().map(d=>{const t=stats(ALL().filter(a=>a.dir===d));return [d,t.n,t.hi.length,t.inDate+'%',t.pct+'%',t.pct>=85?'Compliant':'Below target']}));
+ tbl(doc,'By area',['Area','Assessments','Actions done','Overdue','Completion','Status'],areaList().filter(ar=>!F.area||ar===F.area).map(ar=>{const t=stats(ALL().filter(a=>a.area===ar));return [ar,t.n,t.done+' of '+t.acts.length,t.overdue.length,t.pct+'%',t.pct>=85?'Compliant':'Below target']}));
+ tbl(doc,'Overdue actions',['Action','Assessment','Area','Owner','Due'],s.overdue.map(x=>[x.action,x.a.ref,x.a.area,x.owner,fd(x.target)]));
+ tbl(doc,'High or extreme risk assessments',['Ref','Activity','Area','Rating','Open actions'],s.hi.map(a=>[a.ref,a.activity,a.area,current(a),a.actions.filter(x=>!x.done).length]));
+ tbl(doc,'Reviews overdue',['Ref','Activity','Area','Was due'],s.revOver.map(a=>[a.ref,a.activity,a.area,fd(a.nextReview)]));
+ savePdf(doc,fname(`Health and safety report ${month}${F.area?' '+F.area:''}`));
+}
+function pdfSop(a){
+ const doc=pdfDoc(`Safe operating procedure: ${a.activity}`.slice(0,70),`${a.area}, ${a.site} · from ${a.ref} · issued ${fd(TODAY)}`);
+ if(a.desc){doc.setFontSize(10);const t=doc.splitTextToSize(a.desc,186);doc.text(t,12,doc.y);doc.y+=t.length*4.5+6}
+ tbl(doc,'',['Step','What to do and how to stay safe'],a.rows.map((r,i)=>[String(i+1),r.desc+'\n'+String(r.controls||'').split('\n').filter(Boolean).map(c=>'• '+c).join('\n')]),{columnStyles:{0:{cellWidth:14,fontStyle:'bold'}},styles:{fontSize:10,cellPadding:3}});
+ doc.setFontSize(8);doc.setTextColor(107,114,128);doc.text('Built from the controls in risk assessment '+a.ref+'. Report any incident or near miss to your line manager and on Datix.',12,doc.y);
+ savePdf(doc,fname('SOP '+a.activity));
+}
+
+/* ================= Router ================= */
 function render(){
  const h=(location.hash||'#dashboard').slice(1);
  let v=h, html='';
  if(h.startsWith('edit-')){const a=find(h.slice(5));html=a?vEdit(a):vAssessments();v='assessments'}
  else if(h.startsWith('sop-')){const a=find(h.slice(4));html=a?vSop(a):vAssessments();v='assessments'}
- else html=({dashboard:vDashboard,assessments:vAssessments,templates:vTemplates,actions:vActions}[h]||vDashboard)();
- $app.innerHTML=html+`<p class="note noprint" style="margin-top:24px">Demo version. Data is saved in this browser only. In the live version it is stored in the Trust's own Microsoft 365 environment. <button class="btn sm" data-reset="1" style="margin-left:6px">Reset demo data</button></p>`;
+ else html=({dashboard:vDashboard,assessments:vAssessments,templates:vTemplates,actions:vActions,how:vHow}[h]||vDashboard)();
+ $app.innerHTML=html+`<p class="note noprint" style="margin-top:24px">Demo version with sample data, saved in this browser only. In the live version it is stored in the Trust's own Microsoft 365 environment. <button class="btn sm" data-reset="1" style="margin-left:6px">Reset demo data</button></p>`;
  document.querySelectorAll('#nav a').forEach(x=>{if(x.getAttribute('href')==='#'+v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#')){F={...BLANK};AF={status:'open',owner:''};if(a.getAttribute('href')===location.hash)render()}});
 
-/* ---------- Editing ---------- */
+/* ================= Editing ================= */
 const curItem=()=>{const h=location.hash.slice(1);return h.startsWith('edit-')?find(h.slice(5)):null};
 function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v}
+function rerender(focusId){const y=scrollY;const open=[...document.querySelectorAll('details[open]')].map(d=>[...document.querySelectorAll('details')].indexOf(d));render();scrollTo(0,y);const all=[...document.querySelectorAll('details')];open.forEach(i=>all[i]&&(all[i].open=true));if(focusId){const n=document.getElementById(focusId);if(n)n.focus({preventScroll:true})}}
 function onField(e){
  const el=e.target, a=curItem(); if(!a)return;
- if(el.dataset.p){setPath(a,el.dataset.p,el.value);
-  if(el.tagName==='SELECT'||el.type==='date'){const y=scrollY;render();scrollTo(0,y);const n=document.getElementById(el.id);if(n)n.focus({preventScroll:true})}
+ if(el.dataset.p){setPath(a,el.dataset.p,el.dataset.p==='freq'?Number(el.value)||12:el.value);
+  if(el.dataset.p==='freq'||el.dataset.p==='date'){const last=a.reviews.length?a.reviews[a.reviews.length-1].date:a.date;a.nextReview=addMonths(last||a.date,a.freq)}
+  if(/^reviews\.\d+\.date$/.test(el.dataset.p)){const last=a.reviews[a.reviews.length-1];if(last)a.nextReview=addMonths(last.date,a.freq)}
+  if(el.tagName==='SELECT'||el.type==='date')rerender(el.id);
   save()}
+ if(el.dataset.owner!==undefined){const x=a.actions[+el.dataset.owner];const p=P(el.value);const changed=x.owner!==el.value;x.owner=el.value;x.email=p.e||x.email;save();rerender(el.id);if(changed&&el.value)toast(`Assigned to ${el.value}. In the live version they are emailed now.`)}
  if(el.dataset.chk){const g=el.dataset.chk;a.coshh.checks=a.coshh.checks||{};const s=new Set(a.coshh.checks[g]||[]);el.checked?s.add(el.value):s.delete(el.value);a.coshh.checks[g]=[...s];save()}
 }
 $app.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='date'&&e.target.type!=='checkbox')onField(e)});
-$app.addEventListener('change',e=>{if(e.target.id==='areaF'){filterArea=e.target.value;render();return}if(e.target.tagName==='SELECT'||e.target.type==='date'||e.target.type==='checkbox')onField(e)});
+$app.addEventListener('change',e=>{
+ if(e.target.id==='areaF'){F.area=e.target.value;render();return}
+ if(e.target.id==='ownF'){AF.owner=e.target.value;render();return}
+ if(e.target.tagName==='SELECT'||e.target.type==='date'||e.target.type==='checkbox')onField(e)});
 
-function modal(html){const m=document.getElementById('modal');document.getElementById('mbox').innerHTML=html;m.classList.add('on');const f=m.querySelector('button,input');if(f)f.focus()}
-function closeModal(){document.getElementById('modal').classList.remove('on')}
+function modal(html){const m=document.getElementById('modal');document.getElementById('mbox').innerHTML=html;m.classList.add('on');const f=m.querySelector('button,input,select');if(f)f.focus()}
+function closeModal(){document.getElementById('modal').classList.remove('on');document.getElementById('mbox').onclick=null}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close)closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 function create(type,tpl){
- const ar=filterArea?AREAS.find(x=>x.area===filterArea)||{area:filterArea}:{};
- const a={id:uid(),type,ref:nextRef(type),area:ar.area||'',site:ar.site||'',service:ar.service||'',dir:ar.dir||'',hos:ar.hos||'',activity:tpl?tpl.title:'',desc:'',assessor:'',assisted:'',date:TODAY,shared:'',nextReview:addYear(TODAY),
+ const src=ALL().find(x=>x.area===F.area)||{};
+ const a={id:uid(),type,ref:nextRef(type),area:F.area||'',site:src.site||'',service:src.service||'',dir:src.dir||'',hos:src.hos||'',activity:tpl?tpl.title:'',desc:'',assessor:'',assisted:'',date:TODAY,shared:'',freq:12,asset:'',nextReview:addMonths(TODAY,12),
   rows:tpl?tpl.rows.map(r=>({...r,id:uid()})):(TYPES[type].coshh?[]:[{id:uid(),desc:'',hazard:'',who:'',controls:'',l:'',c:''}]),actions:[],reviews:[],
   coshh:tpl&&tpl.coshh?JSON.parse(JSON.stringify(tpl.coshh)):{checks:{}},l:tpl?.l||'',c:tpl?.c||''};
  db.items.push(a);save();location.hash='edit-'+a.id;
- toast(tpl?'Template copied. Fill in your area details and adapt the steps.':'New assessment started.');
+ toast(tpl?'Template copied. Fill in your area and adapt the steps.':'New assessment started.');
 }
 function newDialog(){
  let t='ra';
  const draw=()=>modal(`<h2>New assessment</h2><p class="mut" style="margin-top:-4px">What are you assessing?</p><div class="pick">${Object.entries(TYPES).map(([k,v])=>`<button data-pt="${k}" aria-pressed="${k===t}"><b>${v.name}</b><small>${v.blurb}</small></button>`).join('')}</div>
-  <label>Start from</label><div class="pick"><button data-go="">Blank form</button>${allTemplates().filter(x=>x.type===t).map(x=>`<button data-go="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.by)}</small></button>`).join('')}</div><button class="btn" data-close="1">Cancel</button>`);
+  <label>Start from</label><div class="pick">${allTemplates().filter(x=>x.type===t).map(x=>`<button data-go2="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.by)}</small></button>`).join('')}<button data-go2="">Blank form</button></div><button class="btn" data-close="1">Cancel</button>`);
  draw();
- document.getElementById('mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pt){t=b.dataset.pt;if(TYPES[t].ext){closeModal();location.href='ligature.html#new';return}draw()}else if('go' in b.dataset){closeModal();create(t,allTemplates().find(x=>x.id===b.dataset.go))}};
+ document.getElementById('mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pt){t=b.dataset.pt;if(TYPES[t].ext){closeModal();location.href='ligature.html#new';return}draw()}else if('go2' in b.dataset){closeModal();create(t,allTemplates().find(x=>x.id===b.dataset.go2))}};
 }
 function confirmBox(msg,yes,ok){modal(`<h2>${esc(msg)}</h2><div class="row" style="margin-top:16px"><button class="btn pri" id="cy">${esc(yes)}</button><button class="btn" data-close="1">Cancel</button></div>`);document.getElementById('cy').onclick=()=>{closeModal();ok()}}
-
-function mailText(a,x){return {to:x.email,subject:`Health and safety action: ${a.ref} ${a.activity}`,body:`Good morning ${String(x.owner).split(' ')[0]},\n\nYou have been assigned an action from health and safety assessment ${a.ref} (${a.activity}) for ${a.area}, ${a.site}.\n\nAction: ${x.action}\nTarget date: ${fd(x.target)}\n\nPlease update the action log when it is complete.\n\n${a.assessor||'Health and Safety Dept.'}`}}
+function mailText(a,x){const first=String(x.owner).split(/[ ,]/)[0];return {to:x.email,subject:`Health and safety action: ${a.ref} ${a.activity}`,body:`Good morning ${first},\n\nYou have been given an action from health and safety assessment ${a.ref} (${a.activity}) for ${a.area}${a.site?', '+a.site:''}.\n\nAction: ${x.action}\nTarget date: ${fd(x.target)||'not set'}\n\nPlease mark it complete in the tool when it is done.\n\n${a.assessor||'Health and Safety Dept.'}`}}
+function findAct(key){const [ai,xi]=key.split('|');const it=ALL().find(z=>z.id===ai);return {it,x:it&&it.actions.find(y=>y.id===xi),ai,xi}}
 
 $app.addEventListener('click',e=>{
  const b=e.target.closest('button,tr.click'); if(!b)return; const d=b.dataset, a=curItem();
+ if(d.pdf){e.stopPropagation();const it=ALL().find(z=>z.id===d.pdf);if(it.type==='lig'){location.href=href(it);toast('Use Export PDF in the ligature record.');return}withPdf(()=>pdfAssessment(it));return}
+ if(d.go){const g=JSON.parse(d.go);go(g.v,g.f,g.af);return}
  if(d.open){if(d.open.startsWith('#'))location.hash=d.open.slice(1);else location.href=d.open;return}
- if(d.area!==undefined){filterArea=d.area;render();return}
+ if(d.area!==undefined){F.area=d.area;render();scrollTo(0,0);return}
+ if(d.unf){F[d.unf]='';render();return}
+ if(d.clear){F={...BLANK};render();return}
+ if(d.report){withPdf(pdfReport);return}
+ if(d.soppdf){withPdf(()=>pdfSop(find(d.soppdf)));return}
  if(d.new){newDialog();return}
  if(d.use){const t=allTemplates().find(x=>x.id===d.use);create(t.type,t);return}
  if(d.blank){create(d.blank,null);return}
- if(d.af){actFilter=d.af;render();return}
- if(d.reset){confirmBox('Reset all demo data, including ligature assessments, back to the samples?','Reset',()=>{db={items:seed(),templates:[]};save();LIG=LIG_SEED();lsv('sa',LIG);lsv('sw',[]);filterArea='';render();toast('Demo data reset.')});return}
+ if(d.af){AF.status=d.af;render();return}
+ if(d.reset){confirmBox('Reset all demo data, including ligature assessments, back to the samples?','Reset',()=>{db={items:seed(),templates:[]};save();LIG=LIG_SEED();lsv('sa',LIG);lsv('sw',[]);F={...BLANK};render();toast('Demo data reset.')});return}
  if(d.deltpl){db.templates=db.templates.filter(x=>x.id!==d.deltpl);save();render();return}
- if(d.done){const [ai,xi]=d.done.split('|');if(ai.startsWith('lig-')){const la=LIG.find(z=>'lig-'+z.id===ai);const lp=la&&la.lps[+xi.slice(2)];if(lp){lp.done=TODAY;lsv('sa',LIG)}}else{const x=find(ai).actions.find(y=>y.id===xi);x.done=TODAY;save()}render();toast('Action marked complete.');return}
- if(d.mail){const [ai,xi]=d.mail.split('|');const it=ALL().find(z=>z.id===ai),x=it.actions.find(y=>y.id===xi),m=mailText(it,x);
-  modal(`<h2>Email to ${esc(x.owner)}</h2><p class="note">To: ${esc(m.to)||'no email address entered'}</p><p class="note">Subject: ${esc(m.subject)}</p><textarea id="mt" rows="10" readonly>${esc(m.body)}</textarea><div class="row" style="margin-top:12px"><a class="btn pri" style="text-decoration:none" href="mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">Open in Outlook</a><button class="btn" id="cpm">Copy text</button><button class="btn" data-close="1">Close</button></div><p class="note">In the live version this is sent automatically through the Trust's Outlook.</p>`);
+ if(d.done){const {ai,xi,x}=findAct(d.done);if(ai.startsWith('lig-')){const la=LIG.find(z=>'lig-'+z.id===ai);const lp=la&&la.lps[+xi.slice(2)];if(lp){lp.done=TODAY;lsv('sa',LIG)}}else{find(ai).actions.find(y=>y.id===xi).done=TODAY;save()}render();toast('Action marked complete.');return}
+ if(d.assign){const {ai,x}=findAct(d.assign);modal(`<h2>Reassign action</h2><p>${esc(x.action)}</p><p class="note">Currently with ${esc(x.owner)||'nobody'}</p><label for="ra">New owner</label><select id="ra">${PEOPLE.map(p=>`<option>${esc(p.n)}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button class="btn pri" id="ray">Reassign and email</button><button class="btn" data-close="1">Cancel</button></div>`);
+  document.getElementById('ray').onclick=()=>{const n=document.getElementById('ra').value;const real=find(ai).actions.find(y=>y.id===x.id);real.owner=n;real.email=P(n).e;real.comments=((real.comments?real.comments+' ':'')+`Reassigned to ${n} on ${fd(TODAY)}.`).trim();save();closeModal();render();toast(`Reassigned to ${n}. In the live version they are emailed now.`)};return}
+ if(d.mail){const {it,x}=findAct(d.mail);const m=mailText(it,x);
+  modal(`<h2>Email to ${esc(x.owner)}</h2><p class="note">To: ${esc(m.to)||'no email address on this action'}</p><p class="note">Subject: ${esc(m.subject)}</p><textarea id="mt" rows="10" readonly>${esc(m.body)}</textarea><div class="row" style="margin-top:12px"><a class="btn pri" href="mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">Open in Outlook</a><button class="btn" id="cpm">Copy text</button><button class="btn" data-close="1">Close</button></div><p class="note">In the live version this is sent automatically through the Trust's Outlook.</p>`);
   document.getElementById('cpm').onclick=()=>navigator.clipboard?.writeText(m.body).then(()=>toast('Copied.'),()=>toast('Select the text and copy it.'));return}
- if(d.print){try{window.print()}catch(err){}if(self!==top)toast('If nothing happens, open the tool in its own browser tab to print or save as PDF.');return}
  if(d.copysop){const t=document.getElementById('sopbox').innerText;navigator.clipboard?.writeText(t).then(()=>toast('SOP copied. Paste it into Word or an email.'),()=>toast('Select the text and copy it.'));return}
  if(d.sop){location.hash='sop-'+d.sop;return}
  if(!a)return;
- const keep=()=>{const y=scrollY;save();render();scrollTo(0,y)};
+ const keep=()=>{save();rerender()};
  if(d.addrow){a.rows.push({id:uid(),desc:'',hazard:'',who:'',controls:'',l:'',c:''});keep();return}
  if(d.delrow){a.rows=a.rows.filter(r=>r.id!==d.delrow);keep();return}
- if(d.addact){a.actions.push(A('','','','','',{}));keep();return}
+ if(d.addact){a.actions.push(A(a.rows.length?'S'+pad(a.rows.length):'','','','',{}));keep();return}
  if(d.delact){a.actions=a.actions.filter(r=>r.id!==d.delact);keep();return}
- if(d.addrev){a.reviews.push({id:uid(),date:TODAY,name:a.assessor,comments:'',next:addYear(TODAY)});a.nextReview=addYear(TODAY);keep();return}
+ if(d.micad){const x=a.actions.find(y=>y.id===d.micad);x.micad='WR-'+TODAY.slice(0,4)+'-'+String(Math.floor(19200+Math.random()*700));if(!x.owner){x.owner='Estates helpdesk';x.email=P('Estates helpdesk').e}keep();toast(`Sample works request ${x.micad} created. In the live version this goes straight into MiCAD.`);return}
+ if(d.addrev){a.reviews.push({id:uid(),date:TODAY,name:a.assessor,comments:'',next:addMonths(TODAY,a.freq)});a.nextReview=addMonths(TODAY,a.freq);keep();return}
  if(d.delrev){a.reviews=a.reviews.filter(r=>r.id!==d.delrev);keep();return}
  if(d.savetpl){db.templates.push({id:'u-'+uid(),mine:1,type:a.type,title:a.activity||'Untitled',by:a.service||'Saved template',desc:a.desc||'Saved from '+a.ref,rows:a.rows.map(r=>({...r,id:uid()})),coshh:JSON.parse(JSON.stringify(a.coshh)),l:a.l,c:a.c});save();toast('Saved to the template library.');return}
  if(d.del){confirmBox(`Delete ${a.ref}?`,'Delete',()=>{db.items=db.items.filter(x=>x.id!==a.id);save();location.hash='assessments'});return}
 });
 
-const start=data=>{if(data&&data.db&&Array.isArray(data.db.items))db=data.db;render()};
+const start=data=>{if(data&&data.db&&Array.isArray(data.db.items)){db=data.db;if(data.F)F=data.F;if(data.AF)AF=data.AF}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
