@@ -1,1098 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHSCT Ligature Risk Assessment Tool</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHSCT Health and Safety Assessments</title>
+<meta name="claude:search" content="A demo health and safety assessment tool for a health trust. Managers pick their area, pull down a gold standard template and complete a general risk assessment, a COSHH assessment, a ligature assessment or a workplace audit, with hazards rated on the corporate risk matrix. Actions go to named owners and a dashboard tracks completion against an 85% target. It works like a simple risk register and audit app.">
 <style>
-:root{--pu:#6B3FA0;--pu-d:#3D1A6B;--pu-l:#EDE7F6;--mg:#C0006A;--mg-l:#FCE4F0;--red:#B91C1C;--red-bg:#FEE2E2;--amb:#B45309;--amb-bg:#FEF3C7;--grn:#166534;--grn-bg:#DCFCE7;--bd:#E5E7EB;--bg:#F8F7FC;--tx:#111827;--txm:#6B7280;--sh:0 1px 3px rgba(0,0,0,.08);}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;}
-.hdr{background:linear-gradient(135deg,var(--pu-d) 0%,var(--pu) 60%,var(--mg) 100%);color:#fff;}
-.hdr-in{max-width:1160px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:13px;}
-.logo{width:44px;height:44px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.logo span{font-size:9px;font-weight:700;color:var(--pu);line-height:1.15;text-align:center;}
-.hdr h1{font-size:16px;font-weight:600;}.hdr p{font-size:11px;opacity:.8;margin-top:2px;}
-.hdr-act{margin-left:auto;display:flex;gap:7px;}
-.nav{background:#fff;border-bottom:1px solid var(--bd);}
-.nav-in{max-width:1160px;margin:0 auto;padding:0 22px;display:flex;overflow-x:auto;}
-.nb{padding:10px 14px;font-size:13px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--txm);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;}
-.nb.on{color:var(--pu);border-bottom-color:var(--pu);}.nb:hover:not(.on){color:var(--tx);background:#F3F4F6;}
-.main{max-width:1160px;margin:0 auto;padding:20px 22px;}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;}
-.btn-p{background:var(--pu);color:#fff;}.btn-p:hover{background:var(--pu-d);}
-.btn-o{background:#fff;color:var(--pu);border:1px solid var(--pu);}.btn-o:hover{background:var(--pu-l);}
-.btn-g{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);}
-.btn-s{padding:4px 10px;font-size:12px;}.btn-del{background:#FEE2E2;color:var(--red);border:none;}
-.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px;box-shadow:var(--sh);}
-.card+.card{margin-top:13px;}.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;}
-.ct{font-size:14px;font-weight:600;}.cs{font-size:11px;color:var(--txm);margin-top:2px;}
-label{display:block;font-size:11px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;}
-input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;font-size:13px;color:var(--tx);background:#fff;transition:border .15s;}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pu);box-shadow:0 0 0 3px rgba(107,63,160,.1);}
-textarea{resize:vertical;min-height:60px;}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
-.fg{margin-bottom:12px;}
-.rag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
-.rag-red{background:var(--red-bg);color:var(--red);}.rag-amb{background:var(--amb-bg);color:var(--amb);}.rag-grn{background:var(--grn-bg);color:var(--grn);}
-.rd{width:6px;height:6px;border-radius:50%;}.rag-red .rd{background:var(--red);}.rag-amb .rd{background:var(--amb);}.rag-grn .rd{background:var(--grn);}
-.rag-sel{display:flex;gap:8px;}.ro{flex:1;padding:8px;border:2px solid var(--bd);border-radius:6px;cursor:pointer;text-align:center;font-size:12px;font-weight:600;transition:all .15s;}
-.ro.s-red{border-color:var(--red);background:var(--red-bg);color:var(--red);}
-.ro.s-amb{border-color:var(--amb);background:var(--amb-bg);color:var(--amb);}
-.ro.s-grn{border-color:var(--grn);background:var(--grn-bg);color:var(--grn);}
-.lpt{width:100%;border-collapse:collapse;font-size:11px;}
-.lpt th{background:#F8F7FC;padding:6px 7px;text-align:left;font-size:10px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.35px;border-bottom:1px solid var(--bd);}
-.lpt td{padding:5px 6px;border-bottom:1px solid var(--bd);vertical-align:top;}
-.lpt tr:hover td{background:#F9F9FF;}.lpt input,.lpt select,.lpt textarea{font-size:11px;padding:3px 6px;}.lpt textarea{min-height:36px;}
-.si{width:40px!important;text-align:center;}
-.rrd{font-weight:700;width:32px;text-align:center;padding:3px 4px;border-radius:4px;font-size:12px;display:inline-block;}
-.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
-.sc{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:12px 14px;transition:all .15s;}.sc:hover{border-color:var(--pu);box-shadow:0 2px 8px rgba(107,63,160,.12);transform:translateY(-1px);}
-.sv{font-size:23px;font-weight:700;color:var(--pu);line-height:1;}.sl{font-size:10px;color:var(--txm);margin-top:3px;text-transform:uppercase;letter-spacing:.4px;}
-.ar{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);}
-.ar:last-child{border-bottom:none;}.ai{flex:1;}.an{font-size:13px;font-weight:600;}.am{font-size:11px;color:var(--txm);margin-top:2px;}
-.aa{display:flex;gap:5px;}.cw{position:relative;height:180px;}
-.empty{text-align:center;padding:36px 16px;color:var(--txm);}
-.empty h3{font-size:14px;color:var(--tx);margin-bottom:4px;}
-.toast{position:fixed;bottom:30px;right:30px;background:#1F2937;color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:500;z-index:99999;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;min-width:280px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.3);}
-.toast.show{opacity:1;transform:translateY(0);}
-.hs{height:3px;background:linear-gradient(90deg,var(--pu),var(--mg));border-radius:2px 2px 0 0;}
-.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;}
-.tag-red{background:var(--red-bg);color:var(--red);}.tag-amb{background:var(--amb-bg);color:var(--amb);}
-.tag-grn{background:var(--grn-bg);color:var(--grn);}.tag-pu{background:var(--pu-l);color:var(--pu);}
-.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999;}
-.md{background:#fff;border-radius:10px;padding:20px;width:93%;max-width:860px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
-.cb{display:flex;flex-wrap:wrap;gap:6px;}
-.ci{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;padding:4px 8px;border:1px solid var(--bd);border-radius:5px;background:#fff;}
-.ci:has(input:checked){border-color:var(--pu);background:var(--pu-l);color:var(--pu);}
-.sd{display:flex;align-items:center;gap:8px;margin:16px 0 10px;}
-.sdl{flex:1;height:1px;background:var(--bd);}
-.sdt{font-size:10px;font-weight:700;color:var(--txm);text-transform:uppercase;letter-spacing:.7px;white-space:nowrap;}
-.ibox{padding:8px 11px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;margin-bottom:9px;}
-.ibox p{font-size:12px;color:#1E40AF;}
-.nred{padding:8px 12px;background:#FEE2E2;border-radius:6px;border-left:3px solid var(--red);}
-.nred p{font-size:12px;color:var(--red);font-weight:600;}
-.nred span{font-size:11px;color:#7F1D1D;display:block;margin-top:2px;}
-.review-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
-.review-tbl th{background:#F8F7FC;padding:6px 8px;text-align:left;font-size:10px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.35px;border-bottom:1px solid var(--bd);}
-.review-tbl td{padding:5px 7px;border-bottom:1px solid var(--bd);vertical-align:top;}
-.review-tbl input,.review-tbl textarea,.review-tbl select{font-size:11px;padding:3px 6px;}
-@media(max-width:700px){.fr,.fr3{grid-template-columns:1fr;}.sg{grid-template-columns:1fr 1fr;}}
+:root{color-scheme:light dark;--bg:light-dark(#F8F7FC,#14101c);--card:light-dark(#fff,#1f1929);--ink:light-dark(#111827,#ece9f3);--mut:light-dark(#6B7280,#a39db0);--bd:light-dark(#E5E7EB,#352d43);--pu:light-dark(#6B3FA0,#b48ee6);--pud:#3D1A6B;--br:#6B3FA0;--pul:light-dark(#EDE7F6,#2c2140);--mg:#C0006A;
+--lo:light-dark(#DCFCE7,#163a24);--lot:light-dark(#166534,#8be0a8);--me:light-dark(#FEF9C3,#3d3714);--met:light-dark(#854D0E,#f1d36b);--hi:light-dark(#FFEDD5,#45260f);--hit:light-dark(#B45309,#f6ad6a);--ex:light-dark(#FEE2E2,#4a1717);--ext:light-dark(#B91C1C,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.r-Low{background:var(--lo);color:var(--lot)}.r-Medium{background:var(--me);color:var(--met)}.r-High{background:var(--hi);color:var(--hit)}.r-Extreme{background:var(--ex);color:var(--ext)}.r-none{background:var(--pul);color:var(--mut)}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="hdr"><div class="hdr-in">
-  <div class="logo"><span>HSC<br>SHSCT</span></div>
-  <div><h1>Ligature Risk Assessment Tool</h1><p>Southern Health &amp; Social Care Trust &mdash; Management of Self Harm through the use of Ligatures (June 2026 &mdash; SGN-125)</p></div>
-  <div class="hdr-act">
-    <button class="btn btn-g btn-s" onclick="showView('new')">+ New assessment</button>
-    <button class="btn btn-g btn-s" onclick="showView('settings')">&#9881; Settings</button>
+
+<style>
+header{background:var(--pud);color:#fff}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 16px 0}
+.top h1{font-size:clamp(22px,3.2vw,32px);font-weight:700}
+.top p{margin:2px 0 0;color:#d9cdf0;font-size:14px}
+.top .demo{margin-left:auto;background:var(--mg);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:14px 16px 0}
+nav a{flex:none;color:#e9e0f8;text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--pu)}
+</style>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Health and safety assessments</h1>
+      <p>Southern Health and Social Care Trust · risk assessment, COSHH, ligature and audit</p>
+    </div>
+    <span class="demo">Demo version</span>
   </div>
-</div></div>
-<div style="background:#FEF3C7;border-bottom:1px solid #FCD34D;padding:7px 22px;font-size:12px;text-align:center;color:#92400E;">&#9888; <strong>Demo mode</strong> &mdash; This is a test environment. Data is stored locally in your browser only. Do not enter real patient or staff information.</div>
-<div id="sp-status" style="display:none;background:#F8F7FC;border-bottom:1px solid #E5E7EB;padding:6px 22px;font-size:12px;text-align:center;"></div>
+  <nav class="wrap" id="nav" aria-label="Sections">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#assessments">Assessments</a>
+    <a href="#templates">Template library</a>
+    <a href="#actions">Actions</a>
+    <a href="ligature.html">Ligature tool</a>
+  </nav>
+</header>
 
-<div class="nav"><div class="nav-in">
-  <button class="nb on" id="nav-dashboard" onclick="showView('dashboard')">Dashboard</button>
-  <button class="nb" id="nav-new" onclick="showView('new')">New assessment</button>
-  <button class="nb" id="nav-weekly" onclick="showView('weekly')">Weekly inspection log</button>
-  <button class="nb" id="nav-history" onclick="showView('history')">All assessments</button>
-  <button class="nb" id="nav-trends" onclick="showView('trends')">Trend analysis</button>
-  <button class="nb" id="nav-settings" onclick="showView('settings')">Settings</button>
-</div></div>
+<style>
+main.wrap{padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:20px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn:hover{border-color:var(--pu)}
+.pri{background:var(--br);border-color:var(--br);color:#fff}
+.dan{color:var(--ext)}
+.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;background:var(--card);font-size:16px;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd)}
+td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--pul)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
 
-<div class="main">
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:40px;line-height:1.05;color:var(--pu)}
+.stat span{font-size:14px;color:var(--mut)}
+.stat.big{background:var(--br);border-color:var(--br);color:#fff}
+.stat.big b{color:#fff}.stat.big span{color:#efe6ff}
+.bar{height:12px;border-radius:99px;background:var(--pul);overflow:hidden;margin-top:10px;position:relative}
+.bar i{display:block;height:100%;background:var(--mg)}
+.stat.big .bar{background:rgba(255,255,255,.25)}.stat.big .bar i{background:#fff}
+.tgt{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.stat.big .tgt{background:#ffd1ea}
+.hbar{display:grid;grid-template-columns:7em 1fr 3em;gap:10px;align-items:center;margin:8px 0}
+.hbar .t{height:22px;border-radius:6px;background:var(--pul)}
+.hbar .t i{display:block;height:100%;border-radius:6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}
+.list li:last-child{border:0}
+.list a{color:var(--pu);font-weight:600}
+.list .chip{flex:none}
+a.btn{color:var(--ink);display:inline-flex;align-items:center}a.btn.pri{color:#fff}
+</style>
 
-<!-- DASHBOARD -->
-<div id="view-dashboard">
-  <div id="ds-stats" class="sg"></div>
-  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:13px;">
-    <div class="card"><div class="ch"><div><div class="ct">Recent assessments</div><div class="cs">Latest completed ward assessments</div></div><button class="btn btn-o btn-s" onclick="showView('history')">View all</button></div><div id="ds-recent"></div></div>
-    <div class="card"><div class="ch"><div class="ct">Risk distribution</div></div><div class="cw"><canvas id="cRag"></canvas></div></div>
-  </div>
-  <div class="card" style="margin-top:13px;"><div class="ch"><div class="ct">Most frequently identified ligature points</div><div class="cs">Across all assessments</div></div><div class="cw" style="height:145px;"><canvas id="cLP"></canvas></div></div>
-  <div class="card" style="margin-top:13px;"><div class="ch"><div class="ct">Actions requiring attention</div><div class="cs">Overdue or outstanding actions</div></div><div id="ds-actions"></div></div>
-</div>
+<style>
+.blk{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.blk .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.num{background:var(--br);color:#fff;border-radius:8px;padding:2px 9px;font-size:14px}
+.x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:22px;width:44px;height:44px;border-radius:8px}
+.x:hover{background:var(--ex);color:var(--ext)}
+.rate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+.rr{display:flex;align-items:center;min-height:44px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:99px;padding:6px 14px;margin:0;font-size:15px;color:var(--ink);font-weight:400;min-height:40px;cursor:pointer;background:var(--card)}
+.checks input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--pu)}
+.checks label:has(input:checked){border-color:var(--pu);background:var(--pul)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.steps span{font-size:13px;padding:4px 12px;border-radius:99px;background:var(--pul);color:var(--pu);font-weight:600}
+.alert{border-left:4px solid var(--ext);background:var(--ex);color:var(--ext);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-weight:600}
+.saved{font-size:13px;color:var(--lot)}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.tpl .card{display:flex;flex-direction:column;gap:8px;margin:0}
+.tpl .card h3{font-size:17px}
+.tpl .card .sp{flex:1}
+.tag{font-size:12px;font-weight:700;color:var(--mg);text-transform:none}
+.matrix{border-collapse:separate;border-spacing:3px;font-size:13px}
+.matrix td,.matrix th{border:0;text-align:center;padding:6px;border-radius:6px}
+</style>
 
-<!-- NEW ASSESSMENT -->
-<div id="view-new" style="display:none;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;">
-    <div><h2 style="font-size:16px;font-weight:600;">New ligature risk assessment</h2>
-    <p style="font-size:12px;color:var(--txm);margin-top:2px;">Complete all sections in order. Risk ratings auto-calculate from L x I. Reference: SHSCT Policy June 2026 / SGN-125.</p></div>
-  </div>
+<style>
+#modal{position:fixed;inset:0;background:rgba(20,10,35,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}
+#modal .box{background:var(--card);border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+#modal h2{font-size:20px;margin-bottom:12px}
+.pick{display:grid;gap:10px;margin:10px 0 16px}
+.pick button{text-align:left;border:2px solid var(--bd);background:var(--card);border-radius:12px;padding:12px 14px;min-height:44px}
+.pick button[aria-pressed=true]{border-color:var(--pu);background:var(--pul)}
+.pick small{display:block;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pud);color:#fff;padding:12px 18px;border-radius:10px;display:none;z-index:30;max-width:90vw}
+.sop{background:#fff;color:#111;max-width:800px;margin:0 auto;padding:32px;border-radius:12px;border:1px solid var(--bd)}
+.sop h2{font-size:24px;margin-bottom:4px}
+.sop ol{padding-left:22px}.sop li{margin-bottom:10px}
+.sop ul{margin:4px 0 0;padding-left:18px}
+@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card,.blk{border-color:#ccc;break-inside:avoid}main{padding:0}input,select,textarea{border:0;padding:0;min-height:0}}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="toast" role="status"></div>
 
-  <!-- S1 -->
-  <div class="card">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ct" style="margin-bottom:13px;">Section 1 &mdash; Ward / department details</div>
-    <div class="fr">
-      <div class="fg"><label>Directorate</label><select id="f-dir" onchange="filterDivs()"><option value="">Select directorate</option></select></div>
-      <div class="fg"><label>Hospital / site / division</label><select id="f-div"><option value="">Select hospital / site</option></select></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Ward / department / community facility</label><input type="text" id="f-ward" placeholder="e.g. Ward 3B, Bluestone Acute Unit"></div>
-      <div class="fg"><label>Date of assessment</label><input type="date" id="f-date"></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Name &amp; designation of assessor <span style="color:var(--red);">*</span></label><input type="text" id="f-assessor" placeholder="Full name and job title" style="border-color:#6B3FA0;"></div>
-      <div class="fg"><label>Reason for assessment</label>
-        <select id="f-reason"><option value="">Select reason</option><option>Initial</option><option>Annual review</option><option>Post incident</option><option>Change of location</option><option>Change of process / procedures</option><option>Change of work equipment</option></select></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Assessor email address <span style="color:var(--red);">*</span></label><input type="email" id="f-email" placeholder="name@southerntrust.hscni.net" style="border-color:#6B3FA0;"></div>
-      <div class="fg"><label>Submission date &amp; time</label><input type="text" id="f-submitted" readonly style="background:#F8F7FC;color:var(--txm);font-size:12px;"></div>
-    </div>
-    <div class="fg"><label>Service presentation &mdash; include: specialty &middot; staffing &middot; number of beds / layout &middot; room type (open ward / side room / private) &middot; supervision / observation level</label>
-      <textarea id="f-svc" placeholder="e.g. 20-bed acute mental health inpatient ward. Mixed sex. 24hr nursing cover. Side rooms with solid doors and vision panels. 1:1 observation available."></textarea></div>
-    <div class="fr">
-      <div class="fg"><label>Persons affected (tick all that apply)</label>
-        <div class="cb" id="f-persons">
-          <label class="ci"><input type="checkbox" value="Patient"> Patient</label>
-          <label class="ci"><input type="checkbox" value="Client"> Client</label>
-          <label class="ci"><input type="checkbox" value="Employee"> Employee</label>
-          <label class="ci"><input type="checkbox" value="Visitor"> Visitor</label>
-          <label class="ci"><input type="checkbox" value="Contractor"> Contractor</label>
-          <label class="ci"><input type="checkbox" value="Member of Public"> Member of Public</label>
-          <label class="ci"><input type="checkbox" value="Other"> Other</label>
-        </div></div>
-      <div class="fg"><label>Datix incidents in last 12 months? (keyword search: head, neck, throat, hang, hung, ligature &middot; CCS2 Patient Incidents, Behaviour, Self-Harm)</label>
-        <div style="display:flex;gap:8px;margin-top:5px;">
-          <label class="ci"><input type="radio" name="datix" value="Yes"> Yes</label>
-          <label class="ci"><input type="radio" name="datix" value="No" checked> No</label>
-        </div>
-        <textarea id="f-datix" placeholder="If yes &mdash; summarise incident(s), learning identified and actions taken..." style="margin-top:7px;min-height:44px;"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- S2 Environmental -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ct" style="margin-bottom:4px;">Section 2 &mdash; Environmental safety checklist</div>
-    <div class="cs" style="margin-bottom:12px;">Required per procedure Section 4.0 and Appendix 4, Step 4. Review all areas service users can access unsupervised. Note the floor plan (showing red/amber/green areas per Appendix 2) should accompany this assessment.</div>
-    <div class="fr">
-      <div>
-        <div class="sd"><div class="sdl"></div><div class="sdt">Room access &amp; observation</div><div class="sdl"></div></div>
-        <div class="fg"><label>Vision panels in doors to patient / client areas?</label><select id="e-vision"><option value="">Select</option><option>Yes &mdash; all patient areas</option><option>Yes &mdash; most patient areas</option><option>Partial &mdash; some areas only</option><option>No</option></select></div>
-        <div class="fg"><label>Solid doors without vision panels present?</label><select id="e-solid"><option value="">Select</option><option>No solid doors without vision panels</option><option>Yes &mdash; en-suites / toilets only</option><option>Yes &mdash; bedrooms</option><option>Yes &mdash; multiple area types</option></select></div>
-        <div class="fg"><label>Do rooms have thumb locks accessible from inside?</label><select id="e-thumb"><option value="">Select</option><option>No thumb locks fitted</option><option>Yes &mdash; bathrooms / toilets only</option><option>Yes &mdash; bedrooms</option><option>Yes &mdash; multiple areas</option></select></div>
-        <div class="fg"><label>Do staff hold override keys for all locked rooms?</label><select id="e-keys"><option value="">Select</option><option>Yes &mdash; all rooms</option><option>Yes &mdash; most rooms</option><option>Partial</option><option>No</option></select></div>
-        <div class="fg"><label>CCTV in place for communal / ward areas and external spaces?</label><select id="e-cctv"><option value="">Select</option><option>Yes &mdash; full coverage</option><option>Yes &mdash; partial coverage</option><option>No &mdash; not fitted</option><option>Not applicable</option></select></div>
-        <div class="fg"><label>Floor plan (RAG colour-coded by room) available and up to date?</label><select id="e-floorplan"><option value="">Select</option><option>Yes &mdash; current version on file</option><option>Yes &mdash; requires updating</option><option>No &mdash; to be created</option></select></div>
-      </div>
-      <div>
-        <div class="sd"><div class="sdl"></div><div class="sdt">Access control &amp; communication</div><div class="sdl"></div></div>
-        <div class="fg"><label>Access / egress controls to prevent unauthorised entry / exit?</label><select id="e-access"><option value="">Select</option><option>Yes &mdash; fully controlled</option><option>Yes &mdash; partial controls</option><option>No controls in place</option></select></div>
-        <div class="fg"><label>Staff have immediate access to alarm systems?</label><select id="e-alarm"><option value="">Select</option><option>Yes &mdash; personal alarms &amp; fixed points</option><option>Yes &mdash; personal alarms only</option><option>Yes &mdash; fixed points only</option><option>No</option></select></div>
-        <div class="fg"><label>Communication systems in place (radios / mobile phones)?</label><select id="e-comms"><option value="">Select</option><option>Yes &mdash; radios and mobile phones</option><option>Yes &mdash; mobile phones only</option><option>Yes &mdash; radios only</option><option>No</option></select></div>
-        <div class="fg"><label>Door management: anti-barricade solutions / vision panels in place?</label><select id="e-door"><option value="">Select</option><option>Yes</option><option>Partial</option><option>No</option><option>Not applicable</option></select></div>
-        <div class="fg"><label>Ligature rescue cutters available and subject to weekly check?</label><select id="e-cutters"><option value="">Select</option><option>Yes &mdash; on resuscitation trolley, weekly checked</option><option>Yes &mdash; secured central location, weekly checked</option><option>Yes but weekly check not yet confirmed</option><option>No &mdash; to be arranged</option></select></div>
-        <div class="fg"><label>Environmental checklist notes / gaps identified</label><textarea id="e-notes" placeholder="Note any gaps, deficiencies or remedial actions required from the above items..."></textarea></div>
-        <div class="fg">
-          <label>Additional checklist items (add your own prompts or questions)</label>
-          <div id="custom-env-items"></div>
-          <button class="btn btn-o btn-s" style="margin-top:6px;" onclick="addCustomItem('custom-env-items')">+ Add custom item</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- S3 Ligature Points -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ch">
-      <div><div class="ct">Section 3 &mdash; Ligature point assessment (room by room)</div>
-      <div class="cs">Procedure Section 5: work up-down / left-right from a defined point in each room. Classify / colour-code each room. L = Likelihood (1&ndash;5) &middot; I = Impact (1&ndash;5) &middot; RR = L &times; I. If weight-bearing status unsure, assume yes.</div></div>
-      </div>
-    <div class="ibox"><p>&#9432; <strong>Complete suspension is not required for a ligature to be fatal.</strong> Partial suspension (semi-seated, kneeling, lying) carries the same risk. Assess all potential anchor points regardless of height. Some points (e.g. grab rails) may need to remain &mdash; formally assess and record the justification.</p></div>
-    <div style="overflow-x:auto;">
-    <table class="lpt" id="lpt"><thead><tr>
-      <th style="width:62px;">RAG area</th>
-      <th style="width:135px;">Ligature point ref.</th>
-      <th style="width:72px;">Room / location</th>
-      <th style="width:55px;">Weight bearing?</th>
-      <th style="width:60px;">Observation level in this room</th>
-      <th style="width:145px;">Description of environment</th>
-      <th style="width:145px;">Existing control measures</th>
-      <th style="width:36px;">L</th><th style="width:36px;">I</th><th style="width:42px;">RR</th>
-      <th style="width:145px;">Further action required (incl. resource / cost implications)</th>
-      <th style="width:92px;">Actionee</th>
-      <th style="width:88px;">Target date</th>
-      <th style="width:80px;">Actual date completed</th>
-      <th style="width:82px;">Post-action RR (L x I)</th>
-      <th style="width:34px;"></th>
-    </tr></thead><tbody id="lpb"></tbody></table>
-    </div>
-    <button class="btn btn-o btn-s" style="margin-top:8px;" onclick="addLPRow()">+ Add ligature point row</button>
-  </div>
-
-  <!-- S4 Overall RAG -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ct" style="margin-bottom:11px;">Section 4 &mdash; Overall risk rating of this ward / care facility</div>
-    <p style="font-size:12px;color:var(--txm);margin-bottom:10px;">Determined after all ligature points and control measures considered. RED or AMBER requires ligature rescue cutters and staff training in that area.</p>
-    <div class="rag-sel" id="rag-sel">
-      <div class="ro" onclick="setRag('red',this)"><div style="font-size:13px;color:var(--red);margin-bottom:4px;">&#9632; RED &mdash; High risk</div><div style="font-size:10px;color:var(--txm);font-weight:400;">Care frequently delivered to patients with acute / severe mental illness, unpredictable behaviour. Most patients spend time in private without direct staff supervision.</div></div>
-      <div class="ro" onclick="setRag('amb',this)"><div style="font-size:13px;color:var(--amb);margin-bottom:4px;">&#9632; AMBER &mdash; Medium risk</div><div style="font-size:10px;color:var(--txm);font-weight:400;">Most patients spend long periods with minimum direct supervision, usually in peer company. A number of unlocked and accessible areas present.</div></div>
-      <div class="ro" onclick="setRag('grn',this)"><div style="font-size:13px;color:var(--grn);margin-bottom:4px;">&#9632; GREEN &mdash; Low risk</div><div style="font-size:10px;color:var(--txm);font-weight:400;">Areas with good movement of staff and patients through well-observed, high-traffic spaces.</div></div>
-    </div>
-    <div id="rag-notice" style="display:none;margin-top:10px;" class="nred">
-      <p>&#9888; Ligature rescue cutters required. Staff training must be arranged.</p>
-      <span>RED: <strong>all</strong> core staff must attend accredited half-day Ligature Rescue training (2-yearly refresher). Minimum 2 trained staff on duty at all times.<br>AMBER: <strong>designated</strong> staff attend half-day face-to-face training; remaining staff complete e-learning (3-yearly).<br>Submit training needs form to: <strong>safetyintervention.training@southerntrust.hscni.net</strong></span>
-    </div>
-  </div>
-
-  <!-- S5 Rescue equipment and post-incident -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ct" style="margin-bottom:11px;">Section 5 &mdash; Rescue equipment &amp; post-incident record</div>
-    <div class="fr">
-      <div class="fg"><label>Ligature rescue cutter type available</label><select id="f-ctype"><option value="">Select</option><option>3 x LC1 cutters</option><option>2 x LC1 + 1 x Wire cutter (higher risk areas)</option><option>Not applicable (GREEN area)</option><option>To be arranged</option></select></div>
-      <div class="fg"><label>Cutter storage location (must be communicated at induction)</label><input type="text" id="f-cloc" placeholder="e.g. Bottom compartment of resuscitation trolley, Ward 3B nurse station"></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Has a ligature incident occurred since the last assessment?</label><select id="f-incident"><option value="">Select</option><option>No</option><option>Yes &mdash; no injury</option><option>Yes &mdash; injury</option><option>Yes &mdash; fatality</option></select></div>
-      <div class="fg"><label>DATIX reference number (if applicable)</label><input type="text" id="f-datix-ref" placeholder="e.g. IR1-2026-XXXXX"></div>
-    </div>
-    <div class="fg"><label>Post-incident actions completed (tick all that apply &mdash; per Appendix 4 of the Rescue Equipment Procedure)</label>
-      <div class="cb" id="f-pi">
-        <label class="ci"><input type="checkbox" value="Scene secured / forensic evidence preserved"> Scene secured / forensic evidence preserved</label>
-        <label class="ci"><input type="checkbox" value="999 / crash team called"> 999 / crash team called</label>
-        <label class="ci"><input type="checkbox" value="Doctor informed"> Doctor informed</label>
-        <label class="ci"><input type="checkbox" value="Vital signs / physical observations taken"> Vital signs taken</label>
-        <label class="ci"><input type="checkbox" value="Site Manager / Senior Nurse informed"> Site Manager / Senior Nurse informed</label>
-        <label class="ci"><input type="checkbox" value="Family / next of kin informed"> Family / NOK informed</label>
-        <label class="ci"><input type="checkbox" value="Documented in patient notes"> Documented in patient notes</label>
-        <label class="ci"><input type="checkbox" value="Observation level reviewed and recorded in notes"> Observation level reviewed</label>
-        <label class="ci"><input type="checkbox" value="Level of risk assessed and recorded in notes"> Risk level re-assessed</label>
-        <label class="ci"><input type="checkbox" value="Care plan updated"> Care plan updated</label>
-        <label class="ci"><input type="checkbox" value="DATIX completed and reference recorded"> DATIX completed &amp; ref recorded</label>
-        <label class="ci"><input type="checkbox" value="Emotional support provided to patient / witnesses"> Emotional support &mdash; patient / witnesses</label>
-        <label class="ci"><input type="checkbox" value="Staff hot debrief provided"> Staff hot debrief provided</label>
-        <label class="ci"><input type="checkbox" value="Ligature cutter replaced immediately"> Cutter replaced immediately</label>
-        <label class="ci"><input type="checkbox" value="SAI submitted"> SAI submitted</label>
-      </div></div>
-    <div class="fg"><label>Post-incident notes (include type of ligature used and ligature anchor point &mdash; this narrative supports DATIX trend analysis)</label>
-      <textarea id="f-pi-notes" placeholder="e.g. Ligature used was a belt. Ligature / anchor point was a door handle. Detail response taken, investigation or learning identified..."></textarea></div>
-  </div>
-
-  <!-- S6 Ward Manager Follow-Up Review -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ch">
-      <div><div class="ct">Section 6 &mdash; Ward manager / facility manager follow-up &amp; review</div>
-      <div class="cs">Record progress on actions. This section corresponds to Page 4 of the official RA form.</div></div>
-      </div>
-    <div style="overflow-x:auto;">
-    <table class="review-tbl" id="rev-tbl"><thead><tr>
-      <th style="width:100px;">Actual review date</th>
-      <th style="width:80px;">LP ref.</th>
-      <th style="width:220px;">Action undertaken</th>
-      <th style="width:110px;">Actionee</th>
-      <th style="width:120px;">Designation</th>
-      <th style="width:200px;">Progress update</th>
-      <th style="width:34px;"></th>
-    </tr></thead><tbody id="rev-body"></tbody></table>
-    </div>
-    <button class="btn btn-o btn-s" style="margin-top:8px;" onclick="addReviewRow()">+ Add review row</button>
-  </div>
-
-  <!-- S7 Escalation and sign-off -->
-  <div class="card" style="margin-top:13px;">
-    <div class="hs" style="margin:-18px -18px 13px;border-radius:9px 9px 0 0;"></div>
-    <div class="ct" style="margin-bottom:11px;">Section 7 &mdash; Escalation &amp; sign-off</div>
-    <div class="fr">
-      <div class="fg"><label>Items referred to Line Manager / Assistant Director?</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="esc" value="Yes"> Yes</label><label class="ci"><input type="radio" name="esc" value="No" checked> No</label></div></div>
-      <div class="fg"><label>Date referred to Line Manager / AD</label><input type="date" id="f-escdate"></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Risk added to service risk register?</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="rr" value="Yes"> Yes</label><label class="ci"><input type="radio" name="rr" value="No" checked> No</label></div></div>
-      <div class="fg"><label>Risk register reference</label><input type="text" id="f-rref" placeholder="Reference number if added to risk register"></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Completed RA form sent to H&amp;S team? (ligature.safety@southerntrust.hscni.net)</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="sent" value="Yes"> Yes</label><label class="ci"><input type="radio" name="sent" value="No" checked> No</label></div></div>
-      <div class="fg"><label>Training needs form submitted? (safetyintervention.training@southerntrust.hscni.net)</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="tnf" value="Yes"> Yes</label><label class="ci"><input type="radio" name="tnf" value="No" checked> No</label></div></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Completed RA shared with existing staff and included in induction?</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="shared" value="Yes"> Yes</label><label class="ci"><input type="radio" name="shared" value="No" checked> No</label></div></div>
-      <div class="fg"><label>Cutter location communicated to all staff including bank / agency at induction?</label>
-        <div style="display:flex;gap:8px;margin-top:5px;"><label class="ci"><input type="radio" name="cutind" value="Yes"> Yes</label><label class="ci"><input type="radio" name="cutind" value="No" checked> No</label></div></div>
-    </div>
-    <div class="fr">
-      <div class="fg"><label>Ward manager / approver name &amp; designation</label><input type="text" id="f-approver" placeholder="Full name and job title"></div>
-      <div class="fg"><label>Date approved</label><input type="date" id="f-appdate"></div>
-    </div>
-    <div class="fg">
-      <label>Custom prompts / additional questions for this assessment</label>
-      <p style="font-size:11px;color:var(--txm);margin-bottom:6px;">Add any ward-specific or Trust-specific prompts you want to capture that aren't covered in the sections above.</p>
-      <div id="custom-general-items"></div>
-      <button class="btn btn-o btn-s" style="margin-top:6px;" onclick="addCustomItem('custom-general-items')">+ Add custom prompt</button>
-    </div>
-    <div class="fg"><label>Additional notes</label><textarea id="f-notes" placeholder="Any further observations, actions or comments not captured above..."></textarea></div>
-  </div>
-
-  <div style="display:flex;gap:8px;margin-top:13px;justify-content:flex-end;">
-    <button class="btn btn-o" onclick="showView('dashboard')">Cancel</button>
-    <button class="btn btn-p" onclick="saveA()">Save assessment</button>
-  </div>
-</div>
-<!-- WEEKLY LOG -->
-<div id="view-weekly" style="display:none;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;">
-    <div><h2 style="font-size:16px;font-weight:600;">Weekly inspection log</h2>
-    <p style="font-size:12px;color:var(--txm);">Policy Section 7.5 (Line Manager responsibilities): weekly inspections must check for new ligature risks, damage / tampering with fittings, or loss of safety controls. Any defects must be reported immediately to Estates Services on <strong>028 375 63300</strong> or via MICAD Assist. A record must be maintained.</p></div>
-    <button class="btn btn-p btn-s" onclick="openWM()">+ Log this week</button>
-  </div>
-  <div class="card"><div id="wk-list"></div></div>
-</div>
-
-<!-- HISTORY -->
-<div id="view-history" style="display:none;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;">
-    <div><h2 style="font-size:16px;font-weight:600;">All assessments</h2></div>
-    <button class="btn btn-p btn-s" onclick="showView('new')">+ New assessment</button>
-  </div>
-  <div class="card"><div id="hist-list"></div></div>
-</div>
-
-<!-- TRENDS -->
-<div id="view-trends" style="display:none;">
-  <h2 style="font-size:16px;font-weight:600;margin-bottom:13px;">Trend analysis</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
-    <div class="card"><div class="ct" style="margin-bottom:11px;">Risk level over time</div><div class="cw"><canvas id="cTrend"></canvas></div></div>
-    <div class="card"><div class="ct" style="margin-bottom:11px;">Top ligature point types identified</div><div class="cw"><canvas id="cTop"></canvas></div></div>
-  </div>
-  <div class="card" style="margin-top:13px;"><div class="ct" style="margin-bottom:11px;">Overdue / outstanding actions</div><div id="tr-od"></div></div>
-  <div class="card" style="margin-top:13px;"><div class="ct" style="margin-bottom:11px;">Ward risk summary</div><div id="tr-wards"></div></div>
-  <div class="card" style="margin-top:13px;"><div class="ct" style="margin-bottom:11px;">Environmental safety gaps across all assessments</div><div id="tr-env"></div></div>
-</div>
-
-<!-- SETTINGS -->
-<div id="view-settings" style="display:none;">
-  <h2 style="font-size:16px;font-weight:600;margin-bottom:13px;">Settings &mdash; manage lists</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
-    <div class="card"><div class="ct" style="margin-bottom:11px;">Directorates</div><div id="s-dirs"></div>
-      <div style="display:flex;gap:7px;margin-top:9px;"><input type="text" id="si-dir" placeholder="Add new directorate..." style="flex:1;"><button class="btn btn-p btn-s" onclick="addDir()">Add</button></div></div>
-    <div class="card"><div class="ct" style="margin-bottom:11px;">Hospitals / sites / divisions</div>
-      <div style="margin-bottom:8px;"><label>Link to directorate (optional)</label><select id="si-dd"><option value="">- All / unlinked -</option></select></div>
-      <div id="s-divs"></div>
-      <div style="display:flex;gap:7px;margin-top:9px;"><input type="text" id="si-div" placeholder="Add new hospital / site..." style="flex:1;"><button class="btn btn-p btn-s" onclick="addDiv()">Add</button></div></div>
-  </div>
-  <div class="card" style="margin-top:13px;"><div class="ct" style="margin-bottom:11px;">Estates building officers</div>
-    <p style="font-size:12px;color:var(--txm);margin-bottom:9px;">The Estates Building Officer for your locality is your first point of contact for ligature risk assessments and remedial works. General helpdesk: <strong>028 375 63300</strong></p>
-    <div id="s-ests"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:7px;margin-top:9px;align-items:end;">
-      <div><label>Name</label><input type="text" id="se-n" placeholder="Ryan Kerr"></div>
-      <div><label>Locality</label><input type="text" id="se-l" placeholder="Craigavon &amp; Banbridge"></div>
-      <div><label>Base</label><input type="text" id="se-b" placeholder="CAH"></div>
-      <div><label>Phone</label><input type="text" id="se-p" placeholder="07342 066171"></div>
-      <button class="btn btn-p btn-s" style="margin-bottom:1px;" onclick="addEst()">Add</button>
-    </div></div>
-  <div class="card" style="margin-top:13px;"><div class="ct" style="margin-bottom:7px;">Data management</div>
-    <p style="font-size:12px;color:var(--txm);margin-bottom:11px;">All data is stored in your browser's local storage. Export a JSON backup regularly, or clear all data below.</p>
-    <div style="display:flex;gap:7px;"><button class="btn btn-o btn-s" onclick="expJSON()">Export data backup (JSON)</button><button class="btn btn-del btn-s" onclick="clrAll()">Clear all data</button></div></div>
-</div>
-
-</div><!-- /main -->
-
-<!-- VIEW MODAL -->
-<div id="vmod" style="display:none;" class="mo">
-  <div class="md"><div id="vmod-c"></div>
-    <div style="margin-top:13px;display:flex;gap:7px;justify-content:flex-end;">
-      <button class="btn btn-o btn-s" onclick="doPDF()">Export PDF</button>
-      <button class="btn btn-p btn-s" onclick="closeM()">Close</button>
-    </div></div>
-</div>
-
-<!-- WEEKLY MODAL -->
-<div id="wmod" style="display:none;" class="mo">
-  <div class="md" style="max-width:540px;">
-    <h2 style="font-size:14px;font-weight:600;margin-bottom:13px;">Log weekly inspection check</h2>
-    <div class="fr">
-      <div class="fg"><label>Ward / area</label><select id="w-ward"><option value="">Select ward</option></select></div>
-      <div class="fg"><label>Date of check</label><input type="date" id="w-date"></div>
-    </div>
-    <div class="fg"><label>Checked by (name &amp; designation)</label><input type="text" id="w-by" placeholder="Name and job title"></div>
-    <div class="fg"><label>New ligature risks identified?</label><div style="display:flex;gap:8px;margin-top:4px;"><label class="ci"><input type="radio" name="wr" value="Yes"> Yes</label><label class="ci"><input type="radio" name="wr" value="No" checked> No</label></div></div>
-    <div class="fg"><label>Damage or tampering with fittings noted?</label><div style="display:flex;gap:8px;margin-top:4px;"><label class="ci"><input type="radio" name="wd" value="Yes"> Yes</label><label class="ci"><input type="radio" name="wd" value="No" checked> No</label></div></div>
-    <div class="fg"><label>Ligature cutters present and undamaged?</label><div style="display:flex;gap:8px;margin-top:4px;"><label class="ci"><input type="radio" name="wc" value="Yes" checked> Yes</label><label class="ci"><input type="radio" name="wc" value="No"> No</label><label class="ci"><input type="radio" name="wc" value="N/A"> N/A</label></div></div>
-    <div class="fg"><label>Loss of safety controls noted?</label><div style="display:flex;gap:8px;margin-top:4px;"><label class="ci"><input type="radio" name="wl" value="Yes"> Yes</label><label class="ci"><input type="radio" name="wl" value="No" checked> No</label></div></div>
-    <div class="fg"><label>Notes / defects to report to Estates (028 375 63300 or MICAD Assist)</label><textarea id="w-notes" placeholder="Describe any defects, risks, or actions taken. Any defects must be reported immediately."></textarea></div>
-    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:11px;">
-      <button class="btn btn-o btn-s" onclick="closeWM()">Cancel</button>
-      <button class="btn btn-p btn-s" onclick="saveWC()">Save check</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
 <script>
+{
+const LK=['Rare','Unlikely','Possible','Likely','Almost certain'];
+const CS=['Insignificant','Minor','Moderate','Major','Catastrophic'];
+const MX={'Almost certain':['Medium','Medium','High','Extreme','Extreme'],'Likely':['Low','Medium','Medium','High','Extreme'],'Possible':['Low','Low','Medium','High','Extreme'],'Unlikely':['Low','Low','Medium','High','High'],'Rare':['Low','Low','Medium','High','High']};
+const ORD=['Low','Medium','High','Extreme'];
+const rr=(l,c)=>(l&&c&&MX[l])?MX[l][CS.indexOf(c)]:'';
+const worst=a=>a.filter(Boolean).sort((x,y)=>ORD.indexOf(y)-ORD.indexOf(x))[0]||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=iso(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+const addYear=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return iso(new Date(y+1,m-1,d))};
+const fd=s=>{if(!s)return '';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const chip=r=>r?`<span class="chip r-${r}">${r}</span>`:'<span class="chip r-none">Not rated</span>';
+const uid=()=>Math.random().toString(36).slice(2,9);
 
-// ===== DEMO MODE - no authentication required =====
-async function saveToSP(data){return data;}
-async function loadFromSP(){return AS;}
-async function saveWeeklyToSP(data){return data;}
-async function loadWeeklyFromSP(){return WK;}
-async function deleteFromSP(spId){}
-async function loadAndRenderDash(){seedIfEmpty();renderDash();}
-function setSPStatus(msg,col){
-  const b=document.getElementById('sp-status');if(!b)return;
-  b.textContent=msg;b.style.color=col==='red'?'#B91C1C':col==='grn'?'#166534':'#6B7280';
-  b.style.display=msg?'block':'none';
+/* ---------- The engine: each assessment type is just configuration ---------- */
+const COSHH_CHECKS=[
+ {k:'state',l:'Physical state (SDS section 9)',o:['Liquid','Solid','Powder','Gas','Vapour','Mist','Dust','Fume']},
+ {k:'practice',l:'How it is used',o:['Spray','Wipe','Pour','Dilute or mix','Immerse','Brush or roll','Automated machine']},
+ {k:'persons',l:'Persons at risk',o:['Staff','Patients','Visitors','Contractors','New and expectant mothers','Young persons']},
+ {k:'loc',l:'Where it is used',o:['Ward','Clinical room','Sluice','Kitchen','Laboratory','Plant room','Outdoors','Office']},
+ {k:'class',l:'Hazard classification (SDS section 2)',o:['Explosive','Flammable','Oxidising','Gas under pressure','Corrosive','Acute toxicity','Health hazard','Serious health hazard','Hazardous to the environment']},
+ {k:'stmt',l:'Hazard statements (SDS section 2)',o:['Irritant','Harmful','Toxic','Skin sensitiser','Respiratory sensitiser','Carcinogenic','Mutagenic','Toxic for reproduction']},
+ {k:'routes',l:'Routes of entry (SDS section 11)',o:['Inhalation','Ingestion','Skin contact','Eye contact','Injection']},
+ {k:'ppe',l:'PPE required (SDS section 8)',o:['Gloves','Eye protection','Face shield','Respirator','Apron','Gown','Safety footwear']}
+];
+const TYPES={
+ ra:{name:'General risk assessment',form:'FM707',pre:'RA',blurb:'One work activity broken into steps, each with its hazard, existing controls and risk rating.',
+   rowName:'step',rowsTitle:'Step 2: Hazards and existing controls',
+   cols:[{k:'desc',l:'Step or task within the activity'},{k:'hazard',l:'Hazard'},{k:'who',l:'Who might be harmed and how'},{k:'controls',l:'What are you already doing? (existing controls)',ta:1}]},
+ coshh:{name:'COSHH assessment',form:'FM714',pre:'CO',blurb:'One substance and how it is used, taken from the safety data sheet, with controls, PPE and an overall rating.',coshh:1},
+ lig:{name:'Ligature risk assessment',form:'SGN-125',pre:'LR',ext:1,blurb:'Ligature points room by room, environment checks, cutters and post-incident actions. Opens the full ligature form.'},
+ audit:{name:'Workplace audit',form:'Audit',pre:'AU',blurb:'Same engine, audit questions in place of steps. Each finding is rated and any gaps become actions.',
+   rowName:'question',rowsTitle:'Audit questions and findings',outcome:1,
+   cols:[{k:'desc',l:'Audit question'},{k:'controls',l:'Evidence or finding',ta:1}]}
+};
+
+/* ---------- Sample data (demo only) ---------- */
+const AREAS=[
+ {area:'Health and Safety Office',site:"Hill Building, St Luke's Hospital",service:'Health and Safety Dept.',dir:'Finance, Procurement and Estates',hos:'Malcolm Sloane'},
+ {area:'4 North (Respiratory)',site:'Craigavon Area Hospital',service:'Respiratory Medicine',dir:'Acute Services',hos:'Head of Service'},
+ {area:'Emergency Department',site:'Craigavon Area Hospital',service:'Emergency Medicine',dir:'Acute Services',hos:'Head of Service'},
+ {area:'Endoscopy Unit',site:'Daisy Hill Hospital',service:'Surgery and Elective Care',dir:'Acute Services',hos:'Head of Service'}
+];
+const R=(desc,hazard,who,controls,l,c)=>({id:uid(),desc,hazard,who,controls,l,c});
+const A=(step,action,owner,email,target,o={})=>Object.assign({id:uid(),step,action,owner,email,target,comments:'',l:'',c:'',done:''},o);
+const base=(type,ref,i,o)=>Object.assign({id:uid(),type,ref,...AREAS[i],activity:'',desc:'',assessor:'',assisted:'',date:'',shared:'',sop:'',rows:[],actions:[],reviews:[],coshh:{checks:{}},l:'',c:''},o);
+
+const CONSTRUCTION_ROWS=()=>[
+ R('Use of private car','Car breakdown, road traffic incident, competent driver, theft','Staff member','See risk assessment #02 "Travelling to other sites from base"','Rare','Minor'),
+ R('Need to enter a construction site','Construction hazards (struck by object, slip, trip, fall)','Staff member','Undertake CSR training\nHold a valid CSR card','Rare','Minor'),
+ R('Entering a construction site','Construction hazards (struck by object, slip, trip, fall)','Staff member','Notify site foreman of your need to enter their site\nShow CSR card\nEnter when given permission\nSign in\nUndertake site induction if required','Rare','Minor'),
+ R('Walking through or inspecting a construction site','Construction hazards (struck by object, slip, trip, fall)','Trust staff and others','Wear PPE as instructed by site signs (safety boots, hi-vis, safety glasses, hard hat, gloves if required)\nKeep one hand free\nBe accompanied\nFollow site signs and instructions\nWalk in designated areas\nBe aware of construction traffic and cranage\nDo not use scaffold, ladders or go to height unless confident to do so','Rare','Minor'),
+ R('Attend meeting inside','Office hazards','Staff','See risk assessment #01 "Office based work activities"','Rare','Minor'),
+ R('Leaving construction site','Construction hazards (struck by object, slip, trip, fall)','Staff','Leave site by designated route\nSign out\nContact office (lone working arrangements)','Rare','Minor'),
+ R('Emergency situation','Fire, collapse, explosion','Staff','Follow all local instruction\nGo to assembly point\nIndicate your presence (from signing in)\nReport any incident to line manager','Rare','Minor')];
+
+function seed(){
+ const out=[
+  base('ra','RA03',0,{activity:'Attending construction site (inc. meetings, inspections, incidents)',desc:'Attending planned construction site meetings and/or inspections.',assessor:'Nigel McClelland',date:'2023-12-11',shared:'2023-12-18',rows:CONSTRUCTION_ROWS(),
+   reviews:[{id:uid(),date:'2025-05-13',name:'N. McClelland',comments:'None',next:'2026-05-13'},{id:uid(),date:'2026-05-05',name:'N. McClelland',comments:'S02 updated to include CSR training. S03 to show CSR card on entry. S07 consequence downgraded to minor and risk to low as hazards are well controlled with no history of serious incidents.',next:'2027-05-05'}]}),
+  base('ra','RA01',0,{activity:'Office based work activities',desc:'General office work including display screen equipment, filing and moving boxes.',assessor:'Nigel McClelland',date:'2026-01-14',shared:'2026-01-20',
+   rows:[R('Using a computer workstation','Display screen equipment (posture, eye strain)','Staff','DSE self-assessment completed\nAdjustable chair and monitor\nEye tests available','Possible','Minor'),R('Moving boxes of files','Manual handling','Staff','Trolley available\nManual handling training','Unlikely','Minor'),R('Trailing cables','Slips, trips and falls','Staff and visitors','Cable management in place\nGood housekeeping','Unlikely','Minor')],
+   actions:[A('S01','Complete DSE self-assessment for new starter','Office manager','office.manager@example.net','2026-11-30',{done:'2026-11-21',l:'Unlikely',c:'Minor'})],
+   reviews:[{id:uid(),date:'2026-01-14',name:'N. McClelland',comments:'Initial assessment',next:'2027-01-14'}]}),
+  base('ra','RA02',1,{activity:'Hot water in patient bathrooms (scald risk)',desc:'Walk-round of three patient bathrooms and the ward kitchen to check hot water outlets on a frailty ward.',assessor:'Ward Manager',assisted:'Estates officer',date:'2026-11-12',
+   rows:[R('Bathroom 1 wash hand basin','Separate hot and cold taps, unregulated water around 65°C (scalding)','Frail patients, burns from hot water','Staff supervise bathing\nWater temperature checked before use','Likely','Major'),
+         R('Bathroom 2 shower','Shower outlet','Patients','Thermostatic mixing valve fitted and tested','Rare','Moderate'),
+         R('Ward kitchen hot water boiler','Scalds from boiling water','Staff and patients','Kitchen is staff only\nKeypad on door','Unlikely','Moderate')],
+   actions:[A('S01','Estates to replace taps and fit a thermostatic mixing valve to bathroom 1 basin','Estates helpdesk','estates.helpdesk@example.net','2026-12-05',{comments:'Works request raised 12/11. Awaiting parts.',l:'Rare',c:'Major'}),
+            A('S01','Display "hot water" warning sign until the valve is fitted','Ward Manager','ward.manager@example.net','2026-11-14',{done:'2026-11-13',l:'Possible',c:'Major'})]}),
+  base('ra','RA04',2,{activity:'Violence and aggression (patient presenting with physical harm)',desc:'Managing patients and visitors who become aggressive in the ED waiting area and cubicles.',assessor:'ED Nurse Manager',date:'2026-06-02',shared:'2026-06-10',
+   rows:[R('Triage and waiting area','Verbal and physical aggression','Staff, other patients','Security on site 24/7\nPersonal alarms\nClear sight lines from reception','Possible','Moderate'),
+         R('Treating a patient in a cubicle','Assault','Staff','De-escalation training\nTwo staff for known aggressive patients\nCubicle exit kept clear','Possible','Major')],
+   actions:[A('S02','Refresh de-escalation training for all band 5 nurses','Clinical educator','ed.educator@example.net','2026-09-30',{done:'2026-09-24',l:'Unlikely',c:'Major'}),
+            A('S01','Repair faulty personal alarm receiver at reception','Estates helpdesk','estates.helpdesk@example.net','2026-10-31',{l:'Unlikely',c:'Moderate'})],
+   reviews:[{id:uid(),date:'2026-06-02',name:'ED Nurse Manager',comments:'Initial assessment',next:'2027-06-02'}]}),
+  base('ra','RA05',2,{activity:'Transporting bed linen to the linen store',desc:'Moving clean and used linen between cubicles and the linen store using cages.',assessor:'ED Nurse Manager',date:'2025-12-01',shared:'2025-12-08',
+   rows:[R('Loading the linen cage','Manual handling, bending and lifting','Staff','Cage not overfilled\nManual handling training','Possible','Minor'),R('Pushing the cage along the corridor','Collision, trapped fingers','Staff and visitors','Push not pull\nCage wheels checked','Unlikely','Minor')],
+   reviews:[{id:uid(),date:'2025-12-01',name:'ED Nurse Manager',comments:'Initial assessment',next:'2026-12-01'}]}),
+  base('coshh','CO01',3,{activity:'High-level disinfectant for endoscope decontamination',desc:'Used daily in the automated endoscope washer disinfector. Containers changed by trained staff about twice a week.',assessor:'Endoscopy decontamination lead',date:'2026-03-09',shared:'2026-03-16',l:'Unlikely',c:'Major',
+   coshh:{substance:'Peracetic acid based high-level disinfectant (sample)',catRef:'See SDS section 1',supplier:'Supplier named on SDS',sds:'2025-10-01',wel:'Check SDS section 8 for any workplace exposure limits',controls:'Automated washer disinfector with enclosed dosing\nLocal exhaust ventilation in the decontamination room\nContainer change procedure and training\nSpill kit in room',ppeNote:'Nitrile gloves, goggles or face shield, fluid-resistant apron when changing containers',disposal:'Empty containers returned to supplier. Follow SDS section 13 and waste management advice.',emergency:'Eye wash station in room. Spill kit. Follow SDS section 4 first aid and section 6 spill instructions. Report via Datix.',
+    checks:{state:['Liquid','Vapour'],practice:['Automated machine','Pour'],persons:['Staff'],loc:['Clinical room'],class:['Corrosive','Oxidising','Health hazard'],stmt:['Irritant','Harmful','Respiratory sensitiser'],routes:['Inhalation','Skin contact','Eye contact'],ppe:['Gloves','Eye protection','Face shield','Apron']}},
+   actions:[A('','Annual LEV test of the decontamination room extract','Estates helpdesk','estates.helpdesk@example.net','2026-12-31',{l:'Rare',c:'Major'})],
+   reviews:[{id:uid(),date:'2026-03-09',name:'Decontamination lead',comments:'Initial assessment',next:'2027-03-09'}]}),
+  base('audit','AU01',1,{activity:'Workplace health and safety audit',desc:'Annual walk-round audit of the ward with the ward manager.',assessor:'Health and Safety Officer',assisted:'Ward Manager',date:'2026-10-15',
+   rows:[Object.assign(R('Is the Trust health and safety policy available, and do staff know where it is kept?','','','Yes. Ward manager showed it on SharePoint and staff knew where to find it.','Rare','Minor'),{outcome:'Yes'}),
+         Object.assign(R('Is the health and safety law poster displayed?','','','Displayed in the staff room.','Rare','Insignificant'),{outcome:'Yes'}),
+         Object.assign(R('Are all ward risk assessments in date and shared with staff?','','','Hot water assessment still has an open action. Two older assessments not yet shared with new staff.','Possible','Moderate'),{outcome:'Partly'}),
+         Object.assign(R('Are fire exits and corridors kept clear?','','','Equipment stored in the corridor outside bay 3.','Likely','Moderate'),{outcome:'No'})],
+   actions:[A('Q4','Clear corridor outside bay 3 and agree a storage area for equipment','Ward Manager','ward.manager@example.net','2026-10-22',{l:'Unlikely',c:'Moderate'}),
+            A('Q3','Share all ward risk assessments with staff at the next safety huddle','Ward Manager','ward.manager@example.net','2026-11-30',{done:'2026-11-26',l:'Rare',c:'Minor'})]})
+ ];
+ out.forEach(a=>{a.nextReview=a.reviews.length?a.reviews[a.reviews.length-1].next:addYear(a.date)});
+ return out;
 }
-// ===== END DEMO MODE =====
 
-const LPR=[
-  {r:1,n:'Windows: catches / frames / blinds'},{r:2,n:'Doors: handles, hinges, door closers'},
-  {r:3,n:'Curtain rail systems (incl. suspended rails / shower curtains) / bedrails'},{r:4,n:'Light fittings'},
-  {r:5,n:'Radiators'},{r:6,n:'Exposed pipework'},{r:7,n:'Wardrobes: handles, locks, rails'},
-  {r:8,n:'Coat hooks'},{r:9,n:'Extractor fan'},{r:10,n:'Sinks: taps, wall-mounted soap / towel dispensers'},
-  {r:11,n:'Toilet roll holder'},{r:12,n:'Towel dispenser'},{r:13,n:'Suspended ceilings'},
-  {r:14,n:'Shower hose / control knob / shower cubicle door'},{r:15,n:'Grab rails, waste pipes, bath taps'},
-  {r:16,n:'Fire bells / extinguisher brackets'},{r:17,n:'Mobile phone / device charger'},
-  {r:18,n:'Beds (turned on end / height-adjustable when raised)'},{r:19,n:'Hoisting systems'},
-  {r:20,n:'Handrails (corridors / staircases)'},{r:21,n:'Cupboards: handles, rails'},
-  {r:22,n:'Toilet cistern handles'},{r:23,n:'Other (specify in description)'},
+/* ---------- Gold standard template library ---------- */
+const T=(id,type,title,by,desc,rows,o={})=>Object.assign({id,type,title,by,desc,rows},o);
+const TEMPLATES=[
+ T('t-con','ra','Attending construction site (meetings, inspections, incidents)','Health and Safety Dept.','For staff visiting live construction sites. Built from the Health and Safety Dept. FM707.',CONSTRUCTION_ROWS()),
+ T('t-off','ra','Office based work activities','Health and Safety Dept.','Display screen equipment, filing, moving boxes and housekeeping.',[R('Using a computer workstation','Display screen equipment (posture, eye strain)','Staff','DSE self-assessment completed\nAdjustable chair and monitor','Possible','Minor'),R('Moving boxes of files','Manual handling','Staff','Trolley available\nManual handling training','Unlikely','Minor'),R('Trailing cables','Slips, trips and falls','Staff and visitors','Cable management\nGood housekeeping','Unlikely','Minor')]),
+ T('t-va','ra','Violence and aggression','Health and Safety Dept.','Gold standard for inpatient and outpatient areas. Adapt the controls to your setting.',[R('Patient or visitor becomes verbally aggressive','Verbal abuse, distress','Staff','De-escalation training\nPersonal alarms\nSupport from nurse in charge','Possible','Minor'),R('Physical aggression towards staff','Assault','Staff','Security or police called\nTwo staff for known risk\nExit route kept clear\nIncident reported on Datix','Possible','Major')]),
+ T('t-hw','ra','Hot water and scalding','Health and Safety Dept.','Walk-round of bathrooms and kitchens. Involve Estates for outlet checks.',[R('Wash hand basin','Unregulated hot water (scalding)','Vulnerable patients','Thermostatic mixing valve fitted and tested','',''),R('Shower','Unregulated hot water (scalding)','Vulnerable patients','Thermostatic mixing valve fitted and tested','',''),R('Kitchen water boiler','Scalds from boiling water','Staff and patients','Staff only area','','')]),
+ T('t-lin','ra','Transporting bed linen','Health and Safety Dept.','Moving clean and used linen using cages.',[R('Loading the linen cage','Manual handling','Staff','Cage not overfilled\nManual handling training','Possible','Minor'),R('Pushing the cage','Collision, trapped fingers','Staff and visitors','Push not pull\nWheels checked','Unlikely','Minor')]),
+ T('t-cl','coshh','General cleaning product','Health and Safety Dept.','Starting point for a COSHH assessment of a chlorine-releasing cleaning product. Always check the product SDS.',[],{l:'Unlikely',c:'Minor',coshh:{substance:'',controls:'Dilute to manufacturer instructions\nUse in a ventilated area\nStore in locked COSHH cupboard',ppeNote:'Nitrile gloves, eye protection when diluting',disposal:'Follow SDS section 13',emergency:'Follow SDS section 4 first aid. Eye wash available.',checks:{state:['Liquid'],practice:['Dilute or mix','Wipe'],persons:['Staff'],class:['Corrosive'],stmt:['Irritant'],routes:['Skin contact','Eye contact'],ppe:['Gloves','Eye protection']}}}),
+ T('t-aud','audit','Workplace health and safety audit','Health and Safety Dept.','Annual walk-round audit questions. Add or remove questions to suit your area.',['Is the Trust health and safety policy available, and do staff know where it is kept?','Is the health and safety law poster displayed?','Are all risk assessments in date and shared with staff?','Is there an up-to-date COSHH register for this area?','Are fire exits and corridors kept clear?','Are first aid arrangements displayed?'].map(q=>R(q,'','','','','')))
 ];
 
-function def(k,v){if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify(v));}
-def('sa','[]');def('sw','[]');
-def('sd',JSON.stringify(['Medicine & Unscheduled Care','Surgery & Clinical Services',"Children's, Young Persons & Women's Services",'Mental Health & Disability','Adult Community Services']));
-def('sdv',JSON.stringify([
-  {n:'Craigavon Area Hospital (CAH)',d:''},{n:'Daisy Hill Hospital (DHH)',d:''},{n:'South Tyrone Hospital (STH)',d:''},{n:'Lurgan Hospital',d:''},
-  {n:'Bluestone Unit (CAH)',d:'Mental Health & Disability'},{n:'Dorsy Treatment & Assessment Unit (CAH)',d:'Mental Health & Disability'},
-  {n:"Bocombra Children's Residential Home",d:"Children's, Young Persons & Women's Services"},
-  {n:"Cedar Grove Children's Residential Home",d:"Children's, Young Persons & Women's Services"},
-  {n:"Cherrygrove Children's Residential Home",d:"Children's, Young Persons & Women's Services"},
-  {n:"Oaktree Children's Residential Home",d:"Children's, Young Persons & Women's Services"},
-  {n:"Woodside Children's Residential Home",d:"Children's, Young Persons & Women's Services"},
-  {n:"Bluebell Children's Home (CWD)",d:"Children's, Young Persons & Women's Services"},
-  {n:'Oaklands Short Breaks Home (CWD)',d:"Children's, Young Persons & Women's Services"},
-  {n:'Crozier House (ACS)',d:'Adult Community Services'},{n:'Cloughreagh House (ACS)',d:'Adult Community Services'},
-  {n:'Slieve Roe (ACS)',d:'Adult Community Services'},{n:'Roxborough House (ACS)',d:'Adult Community Services'},
-]));
-def('se',JSON.stringify([
-  {n:'Ryan Kerr',l:'Craigavon & Banbridge',b:'CAH',p:'07342 066171'},
-  {n:'Chris Horisk',l:'Craigavon & Banbridge',b:'CAH',p:'07920 875597'},
-  {n:'Marc Branagan',l:'Newry & Mourne',b:'DHH',p:'07776 517025'},
-  {n:'Mark Williamson',l:'Dungannon',b:'STH',p:'07585 981259'},
-  {n:'Justine Crilly',l:'Armagh',b:'St Lukes',p:'07918 677855'},
-]));
-function ld(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-let AS=ld('sa'),WK=ld('sw'),ragV='',viewId=null,CH={};
-if(!Array.isArray(AS))AS=[];
-if(!Array.isArray(WK))WK=[];
-
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
-
-function showView(v){
-  ['dashboard','new','weekly','history','trends','settings'].forEach(id=>{
-    document.getElementById('view-'+id).style.display='none';
-    const n=document.getElementById('nav-'+id);if(n)n.classList.remove('on');
-  });
-  document.getElementById('view-'+v).style.display='';
-  const n=document.getElementById('nav-'+v);if(n)n.classList.add('on');
-  if(v==='dashboard')renderDash();
-  if(v==='history')renderHist();
-  if(v==='trends')renderTrends();
-  if(v==='settings')renderSettings();
-  if(v==='weekly')renderWeekly();
-  if(v==='new')initForm();
-}
-
-function initForm(){
-  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
-  const now=new Date();
-  document.getElementById('f-submitted').value=now.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' at '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  ragV='';
-  document.querySelectorAll('#rag-sel .ro').forEach(r=>r.className='ro');
-  document.getElementById('rag-notice').style.display='none';
-  document.getElementById('lpb').innerHTML='';
-  document.getElementById('rev-body').innerHTML='';
-  popDirs();addLPRow();addLPRow();addReviewRow();
-}
-
-function popDirs(){
-  const dirs=ld('sd');
-  const sel=document.getElementById('f-dir');
-  sel.innerHTML='<option value="">Select directorate</option>'+dirs.map(d=>`<option>${d}</option>`).join('');
-  filterDivs();
-}
-function filterDivs(){
-  const d=document.getElementById('f-dir').value;
-  const divs=ld('sdv').filter(x=>!d||!x.d||x.d===d);
-  document.getElementById('f-div').innerHTML='<option value="">Select hospital / site</option>'+divs.map(x=>`<option>${x.n}</option>`).join('');
-}
-
-function setRag(v,el){
-  ragV=v;
-  document.querySelectorAll('#rag-sel .ro').forEach(r=>r.className='ro');
-  el.className='ro s-'+v;
-  document.getElementById('rag-notice').style.display=(v==='red'||v==='amb')?'':'none';
-}
-
-function rrc(rr){
-  if(rr>=15)return{bg:'#FEE2E2',c:'#B91C1C'};
-  if(rr>=8)return{bg:'#FEF3C7',c:'#B45309'};
-  if(rr>=4)return{bg:'#FEF9C3',c:'#713F12'};
-  return{bg:'#DCFCE7',c:'#166534'};
-}
-
-let lpIdx=0;
-function addLPRow(d){
-  const tb=document.getElementById('lpb');
-  const idx=lpIdx++;d=d||{};
-  const ro=LPR.map(r=>`<option value="${r.r}" ${d.lpR==r.r?'selected':''}>${r.r}. ${r.n}</option>`).join('');
-  const tr=document.createElement('tr');tr.dataset.idx=idx;
-  tr.innerHTML=`
-    <td><select onchange="ragSel(this)" style="width:60px;font-size:11px;"><option value="">-</option><option value="red" ${d.rag==='red'?'selected':''} style="color:#B91C1C;">Red</option><option value="amb" ${d.rag==='amb'?'selected':''} style="color:#B45309;">Amber</option><option value="grn" ${d.rag==='grn'?'selected':''} style="color:#166534;">Green</option></select></td>
-    <td><select style="width:133px;font-size:11px;"><option value="">Select...</option>${ro}</select></td>
-    <td><input type="text" placeholder="e.g. Bedroom 3 / En-suite" value="${d.room||''}" style="width:70px;font-size:11px;"></td>
-    <td><select style="width:53px;font-size:11px;"><option ${d.wb==='Yes'?'selected':''}>Yes</option><option ${d.wb==='No'?'selected':''}>No</option><option ${d.wb==='Unsure'?'selected':''}>Unsure</option></select></td>
-    <td><select style="width:58px;font-size:11px;"><option value="" ${!d.obs?'selected':''}>-</option><option ${d.obs==='Direct'?'selected':''}>Direct</option><option ${d.obs==='Vision panel'?'selected':''}>Vision panel</option><option ${d.obs==='Intermittent'?'selected':''}>Intermittent</option><option ${d.obs==='Unsupervised'?'selected':''}>Unsupervised</option></select></td>
-    <td><textarea placeholder="Specific location and nature of ligature point..." style="width:143px;">${d.desc||''}</textarea></td>
-    <td><textarea placeholder="Controls already in place..." style="width:143px;">${d.ctrl||''}</textarea></td>
-    <td><input type="number" class="si lik" min="1" max="5" value="${d.l||''}" oninput="calcRR(this)" placeholder="1-5"></td>
-    <td><input type="number" class="si imp" min="1" max="5" value="${d.i||''}" oninput="calcRR(this)" placeholder="1-5"></td>
-    <td><div class="rrd" id="rrd-${idx}">${d.rr||'-'}</div></td>
-    <td><textarea placeholder="Action required (incl. resource / cost implications and reporting)..." style="width:143px;">${d.act||''}</textarea></td>
-    <td><input type="text" placeholder="Name / role" value="${d.ace||''}" style="width:90px;font-size:11px;"></td>
-    <td><input type="date" value="${d.tgt||''}" style="width:86px;"></td>
-    <td><input type="date" value="${d.done||''}" style="width:78px;" title="Actual date completed"></td>
-    <td><div style="display:flex;gap:2px;align-items:center;"><input type="number" class="si pal" min="1" max="5" placeholder="L" value="${d.pal||''}" oninput="calcPA(this)" style="width:30px;"><span style="font-size:9px;color:var(--txm);">x</span><input type="number" class="si pai" min="1" max="5" placeholder="I" value="${d.pai||''}" oninput="calcPA(this)" style="width:30px;"><div class="rrd" id="par-${idx}" style="width:26px;">${d.par||'-'}</div></div></td>
-    <td><button class="btn btn-s btn-del" onclick="this.closest('tr').remove()">x</button></td>
-  `;
-  tb.appendChild(tr);
-  if(d.rr)setRRd(idx,d.rr);
-  if(d.par)setPAd(idx,d.par);
-}
-function ragSel(s){const m={red:'#B91C1C',amb:'#B45309',grn:'#166534'};s.style.color=m[s.value]||'inherit';}
-function calcRR(inp){
-  const tr=inp.closest('tr');
-  const l=parseFloat(tr.querySelector('.lik').value)||0,i=parseFloat(tr.querySelector('.imp').value)||0;
-  setRRd(tr.dataset.idx,l&&i?l*i:null);
-}
-function setRRd(idx,rr){
-  const el=document.getElementById('rrd-'+idx);if(!el)return;
-  if(rr){const c=rrc(rr);el.textContent=rr;el.style.background=c.bg;el.style.color=c.c;}
-  else{el.textContent='-';el.style.background='transparent';el.style.color='var(--txm)';}
-}
-function calcPA(inp){
-  const tr=inp.closest('tr');
-  const l=parseFloat(tr.querySelector('.pal').value)||0,i=parseFloat(tr.querySelector('.pai').value)||0;
-  setPAd(tr.dataset.idx,l&&i?l*i:null);
-}
-function setPAd(idx,r){
-  const el=document.getElementById('par-'+idx);if(!el)return;
-  if(r){const c=rrc(r);el.textContent=r;el.style.background=c.bg;el.style.color=c.c;}
-  else{el.textContent='-';el.style.background='transparent';el.style.color='var(--txm)';}
-}
-
-function addReviewRow(d){
-  const tb=document.getElementById('rev-body');d=d||{};
-  const tr=document.createElement('tr');
-  tr.innerHTML=`
-    <td><input type="date" value="${d.rdate||''}" style="width:98px;"></td>
-    <td><input type="text" placeholder="e.g. 2" value="${d.lpref||''}" style="width:78px;font-size:11px;"></td>
-    <td><textarea placeholder="Action undertaken..." style="width:218px;min-height:36px;">${d.action||''}</textarea></td>
-    <td><input type="text" placeholder="Name" value="${d.actionee||''}" style="width:108px;font-size:11px;"></td>
-    <td><input type="text" placeholder="Job title / designation" value="${d.desig||''}" style="width:118px;font-size:11px;"></td>
-    <td><textarea placeholder="Progress update..." style="width:198px;min-height:36px;">${d.progress||''}</textarea></td>
-    <td><button class="btn btn-s btn-del" onclick="this.closest('tr').remove()">x</button></td>
-  `;
-  tb.appendChild(tr);
-}
-
-function collectForm(){
-  const rows=[];
-  document.querySelectorAll('#lpb tr').forEach(tr=>{
-    const tds=tr.querySelectorAll('td');
-    const l=parseFloat(tds[7].querySelector('input').value)||null,i=parseFloat(tds[8].querySelector('input').value)||null;
-    const pal=parseFloat(tds[14].querySelector('.pal').value)||null,pai=parseFloat(tds[14].querySelector('.pai').value)||null;
-    const ls=tds[1].querySelector('select');
-    rows.push({rag:tds[0].querySelector('select').value,lpR:ls.value,lpN:ls.options[ls.selectedIndex]?.text||'',room:tds[2].querySelector('input').value,wb:tds[3].querySelector('select').value,obs:tds[4].querySelector('select').value,desc:tds[5].querySelector('textarea').value,ctrl:tds[6].querySelector('textarea').value,l,i,rr:l&&i?l*i:null,act:tds[10].querySelector('textarea').value,ace:tds[11].querySelector('input').value,tgt:tds[12].querySelector('input').value,done:tds[13].querySelector('input').value,pal,pai,par:pal&&pai?pal*pai:null});
-  });
-  const revRows=[];
-  document.querySelectorAll('#rev-body tr').forEach(tr=>{
-    const tds=tr.querySelectorAll('td');
-    revRows.push({rdate:tds[0].querySelector('input').value,lpref:tds[1].querySelector('input').value,action:tds[2].querySelector('textarea').value,actionee:tds[3].querySelector('input').value,desig:tds[4].querySelector('input').value,progress:tds[5].querySelector('textarea').value});
-  });
-  const ps=[],pi=[];
-  document.querySelectorAll('#f-persons input:checked').forEach(c=>ps.push(c.value));
-  document.querySelectorAll('#f-pi input:checked').forEach(c=>pi.push(c.value));
-  return{
-    id:Date.now(),date:document.getElementById('f-date').value,
-    dir:document.getElementById('f-dir').value,div:document.getElementById('f-div').value,
-    ward:document.getElementById('f-ward').value,assessor:document.getElementById('f-assessor').value,email:document.getElementById('f-email').value,submitted:document.getElementById('f-submitted').value,
-    reason:document.getElementById('f-reason').value,svc:document.getElementById('f-svc').value,
-    persons:ps,datix:document.querySelector('input[name="datix"]:checked')?.value||'No',
-    datixDetail:document.getElementById('f-datix').value,
-    env:{vision:document.getElementById('e-vision').value,solid:document.getElementById('e-solid').value,thumb:document.getElementById('e-thumb').value,keys:document.getElementById('e-keys').value,cctv:document.getElementById('e-cctv').value,floorplan:document.getElementById('e-floorplan').value,access:document.getElementById('e-access').value,alarm:document.getElementById('e-alarm').value,comms:document.getElementById('e-comms').value,door:document.getElementById('e-door').value,cutters:document.getElementById('e-cutters').value,notes:document.getElementById('e-notes').value},
-    lps:rows,overallRag:ragV,
-    ctype:document.getElementById('f-ctype').value,cloc:document.getElementById('f-cloc').value,
-    incident:document.getElementById('f-incident').value,datixRef:document.getElementById('f-datix-ref').value,
-    piActions:pi,piNotes:document.getElementById('f-pi-notes').value,
-    reviews:revRows,
-    esc:document.querySelector('input[name="esc"]:checked')?.value||'No',escDate:document.getElementById('f-escdate').value,
-    riskReg:document.querySelector('input[name="rr"]:checked')?.value||'No',rRef:document.getElementById('f-rref').value,
-    sentHS:document.querySelector('input[name="sent"]:checked')?.value||'No',
-    tnf:document.querySelector('input[name="tnf"]:checked')?.value||'No',
-    shared:document.querySelector('input[name="shared"]:checked')?.value||'No',
-    cutInd:document.querySelector('input[name="cutind"]:checked')?.value||'No',
-    approver:document.getElementById('f-approver').value,appDate:document.getElementById('f-appdate').value,
-    notes:document.getElementById('f-notes').value,
-    customEnv:collectCustomItems('custom-env-items'),
-    customGeneral:collectCustomItems('custom-general-items'),
-  };
-}
-
-function addCustomItem(containerId){
-  const div=document.createElement('div');
-  div.style.cssText='display:grid;grid-template-columns:2fr 1fr auto;gap:7px;margin-bottom:7px;align-items:start;';
-  div.innerHTML=`
-    <textarea placeholder="Enter your question or prompt..." style="font-size:12px;padding:6px 9px;border:1px solid var(--bd);border-radius:6px;min-height:40px;resize:vertical;"></textarea>
-    <input type="text" placeholder="Response / answer" style="font-size:12px;padding:6px 9px;border:1px solid var(--bd);border-radius:6px;">
-    <button onclick="this.closest('div').remove()" class="btn btn-s btn-del" style="margin-top:2px;">x</button>
-  `;
-  document.getElementById(containerId).appendChild(div);
-}
-
-function collectCustomItems(containerId){
-  const items=[];
-  const container=document.getElementById(containerId);
-  if(!container)return items;
-  container.querySelectorAll('div').forEach(row=>{
-    const q=row.querySelector('textarea')?.value?.trim();
-    const a=row.querySelector('input')?.value?.trim();
-    if(q)items.push({q,a:a||''});
-  });
-  return items;
-}
-
-function renderCustomItems(containerId, items){
-  const container=document.getElementById(containerId);
-  if(!container||!items?.length)return;
-  items.forEach(item=>{ 
-    const div=document.createElement('div');
-    div.style.cssText='display:grid;grid-template-columns:2fr 1fr auto;gap:7px;margin-bottom:7px;align-items:start;';
-    div.innerHTML=`
-      <textarea placeholder="Enter your question or prompt..." style="font-size:12px;padding:6px 9px;border:1px solid var(--bd);border-radius:6px;min-height:40px;resize:vertical;">${item.q||''}</textarea>
-      <input type="text" placeholder="Response / answer" value="${item.a||''}" style="font-size:12px;padding:6px 9px;border:1px solid var(--bd);border-radius:6px;">
-      <button onclick="this.closest('div').remove()" class="btn btn-s btn-del" style="margin-top:2px;">x</button>
-    `;
-    container.appendChild(div);
-  });
-}
-
-function saveA(){
-  try{
-    const d=collectForm();
-    if(!d.ward){
-      document.getElementById('f-ward').style.border='2px solid #B91C1C';
-      document.getElementById('f-ward').focus();
-      toast('Please enter a ward / department name.');return;
-    }
-    if(!d.date){toast('Please enter a date.');return;}
-    if(!d.assessor){
-      document.getElementById('f-assessor').style.border='2px solid #B91C1C';
-      document.getElementById('f-assessor').focus();
-      toast('Please enter the assessor name.');return;
-    }
-    if(!d.email){
-      document.getElementById('f-email').style.border='2px solid #B91C1C';
-      document.getElementById('f-email').focus();
-      toast('Please enter the assessor email address.');return;
-    }
-    document.getElementById('f-assessor').style.border='';
-    document.getElementById('f-email').style.border='';
-    if(!d.overallRag){
-      document.getElementById('rag-sel').scrollIntoView({behavior:'smooth',block:'center'});
-      toast('Please select an overall RAG rating in Section 4.');return;
-    }
-    document.getElementById('f-ward').style.border='';
-    AS.unshift(d);
-    try{sv('sa',AS);}catch(e){}
-    toast('Assessment saved successfully.');
-    showView('dashboard');
-  }catch(err){
-    console.error('Save error:',err);
-    toast('Could not save: '+err.message);
-  }
-}
-
-async function loadAndRenderDash(){
-  await loadFromSP();
-  await loadWeeklyFromSP();
-  renderDash();
-}
-let histFilter = null;
-let histWardFilter = null;
-
-function filterByWard(ward){
-  histFilter = null;
-  histWardFilter = ward;
-  showView('history');
-}
-
-function filterAndShow(rag){
-  histFilter = rag;
-  showView('history');
-}
-
-function showOverdue(){
-  histFilter = 'overdue';
-  showView('history');
-}
-
-function renderDash(){
-  const total=AS.length,red=AS.filter(a=>a.overallRag==='red').length,amb=AS.filter(a=>a.overallRag==='amb').length,grn=AS.filter(a=>a.overallRag==='grn').length;
-  let od=0;AS.forEach(a=>(a.lps||[]).forEach(lp=>{if(lp.act&&lp.tgt&&!lp.done&&new Date(lp.tgt)<new Date())od++;}));
-  document.getElementById('ds-stats').innerHTML=`
-  <div class="sc" onclick="showView('history')" style="cursor:pointer;" title="View all assessments">
-    <div class="sv">${total}</div><div class="sl">Total assessments</div>
-    <div style="font-size:10px;color:var(--pu);margin-top:4px;">View all &rarr;</div>
-  </div>
-  <div class="sc" onclick="filterAndShow('red')" style="cursor:pointer;border-top:3px solid var(--red);" title="View all Red assessments">
-    <div class="sv" style="color:var(--red);">${red}</div><div class="sl">Red (high risk)</div>
-    <div style="font-size:10px;color:var(--red);margin-top:4px;">View &rarr;</div>
-  </div>
-  <div class="sc" onclick="filterAndShow('amb')" style="cursor:pointer;border-top:3px solid var(--amb);" title="View all Amber assessments">
-    <div class="sv" style="color:var(--amb);">${amb}</div><div class="sl">Amber (medium risk)</div>
-    <div style="font-size:10px;color:var(--amb);margin-top:4px;">View &rarr;</div>
-  </div>
-  <div class="sc" onclick="showOverdue()" style="cursor:pointer;border-top:3px solid var(--red);" title="View overdue actions">
-    <div class="sv" style="color:var(--red);">${od}</div><div class="sl">Overdue actions</div>
-    <div style="font-size:10px;color:var(--red);margin-top:4px;">View &rarr;</div>
-  </div>
-`;
-  const rec=document.getElementById('ds-recent');
-  rec.innerHTML=AS.length?AS.slice(0,6).map(a=>`<div class="ar"><div class="ai"><div class="an">${a.ward||'Unnamed'}</div><div class="am">${a.div||a.dir||''} &middot; ${a.date} &middot; ${a.assessor||'-'}</div></div><span class="rag rag-${a.overallRag}"><span class="rd"></span>${(a.overallRag||'').toUpperCase()}</span><div class="aa"><button class="btn btn-o btn-s" onclick="viewA(${a.id})">View</button><button class="btn btn-o btn-s" onclick="doPDFid(${a.id})">PDF</button></div></div>`).join(''):'<div class="empty"><h3>No assessments yet</h3><p>Click New assessment to begin.</p></div>';
-  const acts=[];AS.forEach(a=>(a.lps||[]).forEach(lp=>{if(lp.act&&lp.tgt&&!lp.done&&new Date(lp.tgt)<new Date())acts.push({id:a.id,ward:a.ward,lp:lp.lpN||'LP'+lp.lpR,act:lp.act,ace:lp.ace,tgt:lp.tgt,rr:lp.rr});}));
-  document.getElementById('ds-actions').innerHTML=acts.length?`<div style="margin-bottom:8px;font-size:11px;color:var(--txm);">Click any item to view the full assessment</div>`+acts.slice(0,8).map(o=>`
-  <div onclick="viewA(${o.id})" style="padding:8px;border-bottom:1px solid var(--bd);font-size:12px;cursor:pointer;border-radius:5px;transition:background .15s;" onmouseover="this.style.background='#F8F7FC'" onmouseout="this.style.background='transparent'">
-    <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
-      <strong>${o.ward}</strong><span class="tag tag-red">Overdue</span>
-      ${o.rr?`<span class="tag" style="background:#F3F4F6;color:var(--tx);">RR: ${o.rr}</span>`:''}
-      <span style="margin-left:auto;font-size:10px;color:var(--pu);">View report &rarr;</span>
-    </div>
-    <div>${o.lp} &mdash; ${o.act}</div>
-    <div style="color:var(--red);margin-top:2px;">Actionee: ${o.ace||'-'} &middot; Target: ${o.tgt}</div>
-  </div>`).join(''):'<p style="font-size:13px;color:var(--txm);">No overdue actions.</p>';
-  const c1=document.getElementById('cRag').getContext('2d');if(CH.rag)CH.rag.destroy();
-  CH.rag=new Chart(c1,{type:'doughnut',data:{labels:['Red','Amber','Green'],datasets:[{data:[red,amb,grn],backgroundColor:['#B91C1C','#B45309','#166534'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:10}}}},cutout:'62%',responsive:true,maintainAspectRatio:false}});
-  const cnt={};AS.forEach(a=>(a.lps||[]).forEach(lp=>{if(lp.lpR)cnt[lp.lpR]=(cnt[lp.lpR]||0)+1;}));
-  const srt=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const c2=document.getElementById('cLP').getContext('2d');if(CH.lp)CH.lp.destroy();
-  CH.lp=new Chart(c2,{type:'bar',data:{labels:srt.map(([r])=>{const f=LPR.find(x=>String(x.r)===String(r));return f?f.n.substring(0,34)+'...':'Ref '+r;}),datasets:[{data:srt.map(([,c])=>c),backgroundColor:'#6B3FA0',borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1}},y:{ticks:{font:{size:9}}}},responsive:true,maintainAspectRatio:false}});
-}
-
-async function loadAndRenderWeekly(){
-  await loadWeeklyFromSP();
-  renderWeekly();
-}
-function renderWeekly(){
-  const el=document.getElementById('wk-list');
-  if(!WK.length){el.innerHTML='<div class="empty"><h3>No weekly checks logged yet</h3><p>Click "Log this week" to record an inspection check.</p></div>';return;}
-  el.innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:#F8F7FC;"><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;">Date</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;">Ward</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;">Checked by</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:center;">New risks?</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:center;">Damage?</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:center;">Cutters OK?</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);text-align:center;">Controls lost?</th><th style="padding:7px 8px;border-bottom:1px solid var(--bd);">Notes</th></tr></thead><tbody>${WK.map(w=>`<tr><td style="padding:6px 8px;border-bottom:1px solid var(--bd);">${w.date}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);">${w.ward}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);">${w.by}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">${w.risks==='Yes'?'<span class="tag tag-red">Yes</span>':'<span class="tag tag-grn">No</span>'}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">${w.damage==='Yes'?'<span class="tag tag-red">Yes</span>':'<span class="tag tag-grn">No</span>'}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">${w.cutters==='Yes'?'<span class="tag tag-grn">Yes</span>':w.cutters==='N/A'?'N/A':'<span class="tag tag-red">No</span>'}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">${w.clost==='Yes'?'<span class="tag tag-red">Yes</span>':'<span class="tag tag-grn">No</span>'}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);">${w.notes||'-'}</td></tr>`).join('')}</tbody></table>`;
-}
-function openWM(){
-  document.getElementById('w-date').value=new Date().toISOString().slice(0,10);
-  const ws=[...new Set(AS.map(a=>a.ward).filter(Boolean))];
-  document.getElementById('w-ward').innerHTML='<option value="">Select ward</option>'+ws.map(w=>`<option>${w}</option>`).join('');
-  document.getElementById('wmod').style.display='flex';
-}
-function closeWM(){document.getElementById('wmod').style.display='none';}
-function saveWC(){
-  const w={id:Date.now(),date:document.getElementById('w-date').value,ward:document.getElementById('w-ward').value,by:document.getElementById('w-by').value,risks:document.querySelector('input[name="wr"]:checked')?.value||'No',damage:document.querySelector('input[name="wd"]:checked')?.value||'No',cutters:document.querySelector('input[name="wc"]:checked')?.value||'Yes',clost:document.querySelector('input[name="wl"]:checked')?.value||'No',notes:document.getElementById('w-notes').value};
-  if(!w.ward||!w.date){toast('Please select ward and date.');return;}
-  WK.unshift(w);
-  try{sv('sw',WK);}catch(e){}
-  closeWM();renderWeekly();toast('Weekly check saved.');
-}
-
-async function loadAndRenderHist(){
-  await loadFromSP();
-  renderHist();
-}
-function renderHist(){
-  const el=document.getElementById('hist-list');
-  let filtered=AS;
-  let filterLabel='';
-  if(histWardFilter){filtered=AS.filter(a=>a.ward===histWardFilter);filterLabel='Showing: '+histWardFilter;}
-  else if(histFilter==='red'){filtered=AS.filter(a=>a.overallRag==='red');filterLabel='Showing: Red (high risk) assessments';}
-  else if(histFilter==='amb'){filtered=AS.filter(a=>a.overallRag==='amb');filterLabel='Showing: Amber (medium risk) assessments';}
-  else if(histFilter==='overdue'){
-    filtered=AS.filter(a=>(a.lps||[]).some(lp=>lp.act&&lp.tgt&&!lp.done&&new Date(lp.tgt)<new Date()));
-    filterLabel='Showing: Assessments with overdue actions';
-  }
-  const filterBar = filterLabel ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--pu-l);border-radius:6px;margin-bottom:10px;font-size:12px;color:var(--pu);font-weight:600;">
-    <span>&#9670; ${filterLabel}</span>
-    <button onclick="histFilter=null;histWardFilter=null;renderHist();" class="btn btn-s btn-o" style="font-size:11px;padding:3px 9px;">Clear filter &times;</button>
-  </div>` : '';
-  if(!filtered.length){el.innerHTML=filterBar+'<div class="empty"><h3>No assessments match this filter</h3><p>Try clearing the filter to see all assessments.</p></div>';return;}
-  el.innerHTML=filterBar+filtered.map(a=>`<div class="ar"><div class="ai"><div class="an">${a.ward||'Unnamed'} <span class="tag tag-pu" style="margin-left:4px;">${a.reason||'Assessment'}</span></div><div class="am">${a.dir||''} &middot; ${a.div||''} &middot; ${a.date} &middot; Assessor: ${a.assessor||'-'} &middot; Approver: ${a.approver||'-'}</div><div style="margin-top:2px;font-size:11px;">${(a.lps||[]).length} ligature points &middot; ${(a.lps||[]).filter(l=>l.rag==='red').length} red &middot; ${(a.lps||[]).filter(l=>l.act).length} actions</div></div><span class="rag rag-${a.overallRag}"><span class="rd"></span>${(a.overallRag||'').toUpperCase()}</span><div class="aa"><button class="btn btn-o btn-s" onclick="viewA(${a.id})">View</button><button class="btn btn-o btn-s" onclick="doPDFid(${a.id})">PDF</button><button class="btn btn-s btn-del" onclick="delA(${a.id})">Delete</button></div></div>`).join('');
-}
-function delA(id){
-  if(!confirm('Delete this assessment?'))return;
-  AS=AS.filter(x=>x.id!==id);
-  try{sv('sa',AS);}catch(e){}
-  renderHist();toast('Deleted.');
-}
-
-function renderTrends(){
-  const srt=[...AS].sort((a,b)=>new Date(a.date)-new Date(b.date));
-  const c1=document.getElementById('cTrend').getContext('2d');if(CH.tr)CH.tr.destroy();
-  CH.tr=new Chart(c1,{type:'line',data:{labels:srt.map(a=>a.date),datasets:[{label:'Risk',data:srt.map(a=>({red:3,amb:2,grn:1})[a.overallRag]||0),borderColor:'#6B3FA0',backgroundColor:'rgba(107,63,160,.1)',fill:true,tension:.3,pointRadius:5}]},options:{scales:{y:{min:0,max:3,ticks:{callback:v=>['','Low','Med','High'][v]||''}},x:{ticks:{font:{size:9}}}},plugins:{legend:{display:false}},responsive:true,maintainAspectRatio:false}});
-  const cnt={};AS.forEach(a=>(a.lps||[]).forEach(lp=>{if(lp.lpR){const f=LPR.find(x=>String(x.r)===String(lp.lpR));cnt[f?.n||'Ref '+lp.lpR]=(cnt[f?.n||'Ref '+lp.lpR]||0)+1;}}));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,7);
-  const c2=document.getElementById('cTop').getContext('2d');if(CH.tp)CH.tp.destroy();
-  CH.tp=new Chart(c2,{type:'bar',data:{labels:top.map(([n])=>n.substring(0,24)+'...'),datasets:[{data:top.map(([,c])=>c),backgroundColor:'#C0006A',borderRadius:3}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{beginAtZero:true,ticks:{stepSize:1}}},responsive:true,maintainAspectRatio:false}});
-  const od=[];AS.forEach(a=>(a.lps||[]).forEach(lp=>{if(lp.act&&lp.tgt&&!lp.done&&new Date(lp.tgt)<new Date())od.push({id:a.id,ward:a.ward,lp:lp.lpN,act:lp.act,ace:lp.ace,tgt:lp.tgt});}));
-  document.getElementById('tr-od').innerHTML=od.length?`<div style="margin-bottom:8px;font-size:11px;color:var(--txm);">Click any item to view the full assessment</div>`+od.map(o=>`
-  <div onclick="viewA(${o.id})" style="padding:8px;border-bottom:1px solid var(--bd);font-size:12px;cursor:pointer;border-radius:5px;transition:background .15s;" onmouseover="this.style.background='#F8F7FC'" onmouseout="this.style.background='transparent'">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
-      <div><strong>${o.ward}</strong> &middot; ${o.lp||'-'}</div>
-      <span style="font-size:10px;color:var(--pu);">View report &rarr;</span>
-    </div>
-    <div>${o.act}</div>
-    <div style="color:var(--red);margin-top:2px;">Actionee: ${o.ace||'-'} &middot; Target: ${o.tgt}</div>
-  </div>`).join(''):'<p style="font-size:13px;color:var(--txm);">No overdue actions.</p>';
-  const bw={};AS.forEach(a=>{if(!bw[a.ward])bw[a.ward]={red:0,amb:0,grn:0,last:null};bw[a.ward][a.overallRag]=(bw[a.ward][a.overallRag]||0)+1;if(!bw[a.ward].last)bw[a.ward].last=a.overallRag;});
-  document.getElementById('tr-wards').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:#F8F7FC;"><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;">Ward</th><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">Total</th><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">Current RAG</th><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">Red</th><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">Amber</th><th style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">Green</th></tr></thead><tbody>${Object.entries(bw).map(([w,v])=>`<tr onclick="filterByWard('${w}')" style="cursor:pointer;" onmouseover="this.style.background='#F8F7FC'" onmouseout="this.style.background='transparent'" title="Click to view all assessments for ${w}"><td style="padding:6px 8px;border-bottom:1px solid var(--bd);color:var(--pu);font-weight:500;">${w} <span style="font-size:10px;font-weight:400;">&rarr;</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;">${(v.red||0)+(v.amb||0)+(v.grn||0)}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;"><span class="rag rag-${v.last}">${(v.last||'').toUpperCase()}</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;color:var(--red);font-weight:600;">${v.red||0}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;color:var(--amb);font-weight:600;">${v.amb||0}</td><td style="padding:6px 8px;border-bottom:1px solid var(--bd);text-align:center;color:var(--grn);font-weight:600;">${v.grn||0}</td></tr>`).join('')}</tbody></table>`;
-  const gps={vision:0,solid:0,keys:0,cctv:0,alarm:0,cutters:0,floorplan:0};
-  const gn={vision:'Missing or partial vision panels in patient area doors',solid:'Solid doors without vision panels (beyond en-suites)',keys:'Staff override keys not confirmed for all rooms',cctv:'CCTV absent or partial in ward / communal areas',alarm:'Staff alarm systems absent or incomplete',cutters:'Ligature cutters not confirmed or weekly check outstanding',floorplan:'Floor plan (RAG colour-coded) absent or not current'};
-  AS.forEach(a=>{
-    if(!a.env)return;
-    if((a.env.vision||'').includes('No')||(a.env.vision||'').includes('Partial'))gps.vision++;
-    if((a.env.solid||'').includes('bedrooms')||(a.env.solid||'').includes('multiple'))gps.solid++;
-    if((a.env.keys||'').includes('Partial')||(a.env.keys||'').includes('No'))gps.keys++;
-    if((a.env.cctv||'').includes('No ')||(a.env.cctv||'').includes('partial'))gps.cctv++;
-    if((a.env.alarm||'').includes('No'))gps.alarm++;
-    if((a.env.cutters||'').includes('No')||(a.env.cutters||'').includes('not yet'))gps.cutters++;
-    if((a.env.floorplan||'').includes('No')||(a.env.floorplan||'').includes('requires'))gps.floorplan++;
-  });
-  document.getElementById('tr-env').innerHTML=Object.entries(gps).filter(([,v])=>v>0).map(([k,v])=>`<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px;"><span class="tag tag-amb" style="white-space:nowrap;">${v} ward${v>1?'s':''}</span><span>${gn[k]||k}</span></div>`).join('')||'<p style="font-size:13px;color:var(--txm);">No environmental gaps flagged across current assessments.</p>';
-}
-
-function renderSettings(){
-  const dirs=ld('sd');
-  document.getElementById('s-dirs').innerHTML=dirs.map((d,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px;">${d}<button class="btn btn-s btn-del" onclick="rmDir(${i})">Remove</button></div>`).join('');
-  const divs=ld('sdv');
-  document.getElementById('s-divs').innerHTML=divs.map((d,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px;">${d.n}${d.d?`<span style="font-size:10px;color:var(--txm);margin-left:6px;">(${d.d})</span>`:''}<button class="btn btn-s btn-del" onclick="rmDiv(${i})">Remove</button></div>`).join('');
-  const dd=document.getElementById('si-dd');dd.innerHTML='<option value="">- All / unlinked -</option>'+dirs.map(d=>`<option>${d}</option>`).join('');
-  const ests=ld('se');
-  document.getElementById('s-ests').innerHTML=ests.map((e,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px;"><span><strong>${e.n}</strong> &middot; ${e.l} &middot; ${e.b} &middot; ${e.p}</span><button class="btn btn-s btn-del" onclick="rmEst(${i})">Remove</button></div>`).join('');
-}
-function addDir(){const v=document.getElementById('si-dir').value.trim();if(!v)return;const d=ld('sd');d.push(v);sv('sd',d);document.getElementById('si-dir').value='';renderSettings();toast('Directorate added.');}
-function rmDir(i){const d=ld('sd');d.splice(i,1);sv('sd',d);renderSettings();}
-function addDiv(){const v=document.getElementById('si-div').value.trim();if(!v)return;const d=ld('sdv');d.push({n:v,d:document.getElementById('si-dd').value});sv('sdv',d);document.getElementById('si-div').value='';renderSettings();toast('Hospital / site added.');}
-function rmDiv(i){const d=ld('sdv');d.splice(i,1);sv('sdv',d);renderSettings();}
-function addEst(){const n=document.getElementById('se-n').value.trim();if(!n)return;const e=ld('se');e.push({n,l:document.getElementById('se-l').value,b:document.getElementById('se-b').value,p:document.getElementById('se-p').value});sv('se',e);['se-n','se-l','se-b','se-p'].forEach(id=>document.getElementById(id).value='');renderSettings();toast('Estates officer added.');}
-function rmEst(i){const e=ld('se');e.splice(i,1);sv('se',e);renderSettings();}
-function expJSON(){const b=new Blob([JSON.stringify({assessments:AS,weekly:WK},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SHSCT_ligature_data_'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Data exported.');}
-function clrAll(){if(!confirm('Clear ALL data? Cannot be undone.'))return;AS=[];WK=[];sv('sa',[]);sv('sw',[]);toast('All data cleared.');renderSettings();}
-
-function viewA(id){
-  const a=AS.find(x=>x.id===id);if(!a)return;viewId=id;
-  const RL={red:'RED - High risk',amb:'AMBER - Medium risk',grn:'GREEN - Low risk'};
-  const eRows=a.env?[['Vision panels in doors',a.env.vision,'Access / egress controls',a.env.access],['Solid doors without panels',a.env.solid,'Alarm systems',a.env.alarm],['Thumb locks',a.env.thumb,'Communication systems',a.env.comms],['Staff override keys',a.env.keys,'Anti-barricade door management',a.env.door],['CCTV coverage',a.env.cctv,'Ligature cutters confirmed',a.env.cutters],['Floor plan (RAG colour-coded)',a.env.floorplan,'Environmental notes',a.env.notes||'-']].map(([k1,v1,k2,v2])=>`<tr><td style="padding:4px 7px;border:1px solid #E5E7EB;font-weight:500;font-size:11px;">${k1}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:11px;">${v1||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-weight:500;font-size:11px;">${k2}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:11px;">${v2||'-'}</td></tr>`).join(''):'';
-  const lpR=(a.lps||[]).map(lp=>`<tr><td style="padding:4px 5px;border:1px solid #E5E7EB;"><span class="rag rag-${lp.rag}" style="font-size:9px;">${(lp.rag||'').toUpperCase()}</span></td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">${lp.lpN||lp.lpR||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.room||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.wb||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.obs||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.desc||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.ctrl||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;text-align:center;font-weight:700;">${lp.rr||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.act||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.ace||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.tgt||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;font-size:10px;">${lp.done||'-'}</td><td style="padding:4px 5px;border:1px solid #E5E7EB;text-align:center;">${lp.par||'-'}</td></tr>`).join('');
-  const revR=(a.reviews||[]).map(r=>`<tr><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.rdate||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.lpref||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.action||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.actionee||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.desig||'-'}</td><td style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">${r.progress||'-'}</td></tr>`).join('');
-  document.getElementById('vmod-c').innerHTML=`
-    <div style="background:linear-gradient(135deg,#3D1A6B,#6B3FA0,#C0006A);color:#fff;padding:12px 14px;border-radius:7px;margin-bottom:13px;"><h2 style="font-size:14px;font-weight:600;margin:0;">${a.ward||'Assessment'}</h2><p style="font-size:11px;opacity:.85;margin-top:2px;">${a.dir||''} &middot; ${a.div||''} &middot; ${a.date}</p></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;font-size:12px;">
-      <div><strong>Assessor:</strong> ${a.assessor||'-'}</div><div><strong>Reason:</strong> ${a.reason||'-'}</div>
-      <div><strong>Approver:</strong> ${a.approver||'-'}</div><div><strong>Approved:</strong> ${a.appDate||'-'}</div>
-      <div><strong>Persons affected:</strong> ${(a.persons||[]).join(', ')||'-'}</div>
-      <div><strong>Datix incidents (12m):</strong> ${a.datix||'-'}${a.datixDetail?' - '+a.datixDetail:''}</div>
-      <div><strong>RA sent to H&S team:</strong> ${a.sentHS||'-'}</div><div><strong>Training needs form:</strong> ${a.tnf||'-'}</div>
-      <div><strong>Risk register:</strong> ${a.riskReg||'-'}${a.rRef?' ('+a.rRef+')':''}</div>
-      <div><strong>Escalated to AD:</strong> ${a.esc||'-'}${a.escDate?' ('+a.escDate+')':''}</div>
-      <div><strong>RA shared with staff / induction:</strong> ${a.shared||'-'}</div>
-      <div><strong>Cutter location at induction:</strong> ${a.cutInd||'-'}</div>
-    </div>
-    <div style="margin-bottom:9px;font-size:12px;"><strong>Service presentation:</strong> ${a.svc||'-'}</div>
-    <div style="margin-bottom:11px;padding:8px;border-radius:6px;background:${a.overallRag==='red'?'#FEE2E2':a.overallRag==='amb'?'#FEF3C7':'#DCFCE7'};font-size:13px;font-weight:600;">Overall RAG: ${RL[a.overallRag]||a.overallRag||'-'}</div>
-    <strong style="font-size:12px;display:block;margin-bottom:5px;">Environmental safety checklist</strong>
-    <div style="overflow-x:auto;margin-bottom:11px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#F8F7FC;"><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">Item</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">Response</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">Item</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:10px;">Response</th></tr></thead><tbody>${eRows}</tbody></table></div>
-    <strong style="font-size:12px;display:block;margin-bottom:5px;">Ligature point assessment</strong>
-    <div style="overflow-x:auto;margin-bottom:11px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#F8F7FC;"><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">RAG</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">LP ref</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Room</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Wt bearing</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Observation</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Description</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Controls</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">RR</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Further action</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Actionee</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Target</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Completed</th><th style="padding:4px 5px;border:1px solid #E5E7EB;font-size:9px;">Post-action RR</th></tr></thead><tbody>${lpR||'<tr><td colspan="13" style="padding:9px;text-align:center;color:#6B7280;font-size:11px;">No ligature points recorded.</td></tr>'}</tbody></table></div>
-    ${(a.reviews||[]).length?`<strong style="font-size:12px;display:block;margin-bottom:5px;">Ward manager follow-up & review</strong><div style="overflow-x:auto;margin-bottom:11px;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#F8F7FC;"><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">Review date</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">LP ref</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">Action undertaken</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">Actionee</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">Designation</th><th style="padding:4px 7px;border:1px solid #E5E7EB;font-size:9px;">Progress update</th></tr></thead><tbody>${revR}</tbody></table></div>`:''}
-    ${a.ctype?`<div style="font-size:12px;margin-bottom:5px;"><strong>Rescue cutters:</strong> ${a.ctype}${a.cloc?' - '+a.cloc:''}</div>`:''}
-    ${a.incident&&a.incident!=='No'?`<div style="font-size:12px;margin-bottom:5px;"><strong>Incident since last RA:</strong> ${a.incident}${a.datixRef?' - DATIX: '+a.datixRef:''}</div>`:''}
-    ${(a.piActions||[]).length?`<div style="font-size:12px;margin-bottom:5px;"><strong>Post-incident actions:</strong> ${a.piActions.join(' | ')}</div>`:''}
-    ${a.piNotes?`<div style="font-size:12px;margin-bottom:5px;"><strong>Post-incident notes:</strong> ${a.piNotes}</div>`:''}
-    ${a.notes?`<div style="font-size:12px;"><strong>Additional notes:</strong> ${a.notes}</div>`:''}
-  `;
-  document.getElementById('vmod').style.display='flex';
-}
-function closeM(){document.getElementById('vmod').style.display='none';}
-function doPDF(){doPDFid(viewId);}
-function doPDFid(id){
-  const a=AS.find(x=>x.id===id);if(!a){toast('Assessment not found.');return;}
-  const {jsPDF}=window.jspdf;
-  if(!jsPDF){toast('PDF library not loaded.');return;}
-  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-  const PW=277,LM=10;
-
-  // Header
-  doc.setFillColor(61,26,107);doc.rect(0,0,297,22,'F');
-  doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont(undefined,'bold');
-  doc.text('SHSCT Ligature Risk Assessment',LM,9);
-  doc.setFontSize(8);doc.setFont(undefined,'normal');
-  doc.text('Southern Health & Social Care Trust - Management of Self Harm through the use of Ligatures (June 2026 - SGN-125)',LM,15);
-  doc.text('Generated: '+new Date().toLocaleDateString('en-GB'),PW,15,{align:'right'});
-
-  let y=27;
-  doc.setTextColor(20,20,20);doc.setFontSize(13);doc.setFont(undefined,'bold');
-  doc.text((a.ward||'Assessment')+' - Ligature Risk Assessment',LM,y);y+=5;
-  doc.setFontSize(8);doc.setFont(undefined,'normal');doc.setTextColor(80,80,80);
-  doc.text(`${a.dir||''} - ${a.div||''} - Date: ${a.date} - Assessor: ${a.assessor||'-'}${a.email?' ('+a.email+')':''} - Approver: ${a.approver||'-'} (${a.appDate||'-'})`,LM,y);y+=4;
-  if(a.submitted){doc.setFontSize(7);doc.text('Submitted: '+a.submitted,LM,y);y+=4;}
-  doc.setFontSize(8);
-  doc.setTextColor(20,20,20);
-
-  // Section 1 details table
-  doc.autoTable({startY:y,margin:{left:LM,right:10},
-    head:[['Field','Response','Field','Response']],
-    body:[
-      ['Reason for assessment',a.reason||'-','Persons affected',(a.persons||[]).join(', ')||'-'],
-      ['Datix incidents (12m)',a.datix||'-','Datix detail / learning',a.datixDetail||'-'],
-      ['Escalated to Line Manager / AD',(a.esc||'-')+(a.escDate?' ('+a.escDate+')':''),'Risk register',(a.riskReg||'-')+(a.rRef?' ('+a.rRef+')':'')],
-      ['RA sent to H&S team',a.sentHS||'-','Training needs form submitted',a.tnf||'-'],
-      ['RA shared with staff / induction',a.shared||'-','Cutter location at induction',a.cutInd||'-'],
-      ['Rescue cutter type',a.ctype||'-','Cutter storage location',a.cloc||'-'],
-      ['Incident since last RA',a.incident||'-','DATIX ref',a.datixRef||'-'],
-    ],
-    styles:{fontSize:7.5,cellPadding:2,overflow:'linebreak',valign:'top'},
-    headStyles:{fillColor:[107,63,160],textColor:255,fontStyle:'bold',fontSize:7.5},
-    columnStyles:{0:{fontStyle:'bold',cellWidth:36},1:{cellWidth:74},2:{fontStyle:'bold',cellWidth:36},3:{cellWidth:74}},
-    theme:'grid'
-  });
-  y=doc.lastAutoTable.finalY+3;
-
-  if(a.svc){
-    if(y>170){doc.addPage();y=15;}
-    doc.setFontSize(8);doc.setFont(undefined,'bold');doc.text('Service presentation:',LM,y);y+=4;
-    doc.setFont(undefined,'normal');const sl=doc.splitTextToSize(a.svc,PW-20);doc.text(sl,LM,y);y+=sl.length*3.5+3;
-  }
-
-  // Post-incident actions
-  if((a.piActions||[]).length||(a.piNotes&&a.piNotes.trim())){
-    if(y>165){doc.addPage();y=15;}
-    const piText='Post-incident actions: '+(a.piActions||[]).join(' | ')+(a.piNotes?'\nNotes: '+a.piNotes:'');
-    const psl=doc.splitTextToSize(piText,PW-20);
-    doc.setFontSize(8);doc.setFont(undefined,'normal');doc.text(psl,LM,y);y+=psl.length*3.5+3;
-  }
-
-  // Overall RAG band
-  if(y>165){doc.addPage();y=15;}
-  const rc={red:[185,28,28],amb:[180,83,9],grn:[22,101,52]}[a.overallRag]||[100,100,100];
-  doc.setFillColor(...rc);doc.rect(LM,y,PW-20,8,'F');
-  doc.setTextColor(255,255,255);doc.setFontSize(9);doc.setFont(undefined,'bold');
-  doc.text('Overall risk rating: '+({red:'RED - High risk',amb:'AMBER - Medium risk',grn:'GREEN - Low risk'}[a.overallRag]||'-'),LM+3,y+5.5);
-  y+=11;doc.setTextColor(20,20,20);
-
-  // Environmental checklist table
-  if(a.env){
-    if(y>160){doc.addPage();y=15;}
-    doc.setFontSize(9);doc.setFont(undefined,'bold');doc.text('Environmental safety checklist',LM,y);y+=2;
-    doc.autoTable({startY:y,margin:{left:LM,right:10},
-      head:[['Item','Response','Item','Response']],
-      body:[
-        ['Vision panels in doors',a.env.vision||'-','Access / egress controls',a.env.access||'-'],
-        ['Solid doors without panels',a.env.solid||'-','Staff alarm systems',a.env.alarm||'-'],
-        ['Thumb locks in rooms',a.env.thumb||'-','Communication systems',a.env.comms||'-'],
-        ['Staff override keys',a.env.keys||'-','Anti-barricade door management',a.env.door||'-'],
-        ['CCTV coverage',a.env.cctv||'-','Ligature cutters (weekly checked)',a.env.cutters||'-'],
-        ['Floor plan (RAG colour-coded)',a.env.floorplan||'-','Environmental notes',a.env.notes||'-'],
-      ],
-      styles:{fontSize:7.5,cellPadding:2,overflow:'linebreak',valign:'top'},
-      headStyles:{fillColor:[61,26,107],textColor:255,fontStyle:'bold',fontSize:7.5},
-      columnStyles:{0:{fontStyle:'bold',cellWidth:44},1:{cellWidth:66},2:{fontStyle:'bold',cellWidth:44},3:{cellWidth:66}},
-      theme:'grid'
-    });
-    y=doc.lastAutoTable.finalY+3;
-  }
-
-  // Ligature points table
-  if(y>150){doc.addPage();y=15;}
-  doc.setFontSize(9);doc.setFont(undefined,'bold');doc.text('Ligature point assessment (room by room)',LM,y);y+=2;
-  const lpBd=(a.lps||[]).map(lp=>[
-    (lp.rag||'-').toUpperCase(),
-    lp.lpN?lp.lpN.substring(0,40):('Ref '+(lp.lpR||'-')),
-    lp.room||'-',lp.wb||'-',lp.obs||'-',
-    lp.desc||'-',lp.ctrl||'-',
-    String(lp.l||'-'),String(lp.i||'-'),String(lp.rr||'-'),
-    lp.act||'-',lp.ace||'-',lp.tgt||'-',lp.done||'-',String(lp.par||'-'),
-  ]);
-  doc.autoTable({startY:y,margin:{left:LM,right:10},
-    head:[['RAG area','Ligature point','Room','Wt bearing','Obs. level','Description','Existing controls','L','I','RR','Further action','Actionee','Target date','Actual completed','Post-action RR']],
-    body:lpBd.length?lpBd:[['No ligature points recorded','','','','','','','','','','','','','','']],
-    styles:{fontSize:6.5,cellPadding:1.6,overflow:'linebreak',valign:'top'},
-    headStyles:{fillColor:[107,63,160],textColor:255,fontStyle:'bold',fontSize:6.5},
-    columnStyles:{
-      0:{cellWidth:12},1:{cellWidth:38},2:{cellWidth:14},3:{cellWidth:13},4:{cellWidth:14},
-      5:{cellWidth:30},6:{cellWidth:30},7:{cellWidth:7},8:{cellWidth:7},9:{cellWidth:9},
-      10:{cellWidth:32},11:{cellWidth:20},12:{cellWidth:16},13:{cellWidth:16},14:{cellWidth:13},
-    },
-    theme:'grid',
-    didParseCell:(d)=>{
-      if(d.section==='body'){
-        if(d.column.index===0){const v=(d.cell.raw||'').toUpperCase();if(v==='RED')d.cell.styles.fillColor=[254,226,226];else if(v==='AMB'||v==='AMBER')d.cell.styles.fillColor=[254,243,199];else if(v==='GRN'||v==='GREEN')d.cell.styles.fillColor=[220,252,231];}
-        if(d.column.index===9){const r=parseInt(d.cell.raw);if(r>=15)d.cell.styles.fillColor=[254,226,226];else if(r>=8)d.cell.styles.fillColor=[254,243,199];else if(r>=4)d.cell.styles.fillColor=[254,249,195];else if(r>0)d.cell.styles.fillColor=[220,252,231];}
-        if(d.column.index===14){const r=parseInt(d.cell.raw);if(r>=15)d.cell.styles.fillColor=[254,226,226];else if(r>=8)d.cell.styles.fillColor=[254,243,199];else if(r>=4)d.cell.styles.fillColor=[254,249,195];else if(r>0)d.cell.styles.fillColor=[220,252,231];}
-      }
-    }
-  });
-  y=doc.lastAutoTable.finalY+3;
-
-  // Ward manager review table (if any)
-  if((a.reviews||[]).filter(r=>r.action||r.rdate).length){
-    if(y>165){doc.addPage();y=15;}
-    doc.setFontSize(9);doc.setFont(undefined,'bold');doc.text('Ward manager / facility manager follow-up and review',LM,y);y+=2;
-    doc.autoTable({startY:y,margin:{left:LM,right:10},
-      head:[['Review date','LP ref','Action undertaken','Actionee','Designation','Progress update']],
-      body:a.reviews.filter(r=>r.action||r.rdate).map(r=>[r.rdate||'-',r.lpref||'-',r.action||'-',r.actionee||'-',r.desig||'-',r.progress||'-']),
-      styles:{fontSize:7.5,cellPadding:2,overflow:'linebreak',valign:'top'},
-      headStyles:{fillColor:[61,26,107],textColor:255,fontStyle:'bold',fontSize:7.5},
-      columnStyles:{0:{cellWidth:22},1:{cellWidth:16},2:{cellWidth:70},3:{cellWidth:30},4:{cellWidth:36},5:{cellWidth:66}},
-      theme:'grid'
-    });
-    y=doc.lastAutoTable.finalY+3;
-  }
-
-  if(a.notes&&a.notes.trim()){
-    if(y>185){doc.addPage();y=15;}
-    doc.setFontSize(8);doc.setFont(undefined,'bold');doc.text('Additional notes:',LM,y);y+=4;
-    doc.setFont(undefined,'normal');const nl=doc.splitTextToSize(a.notes,PW-20);doc.text(nl,LM,y);
-  }
-
-  // Footer on every page
-  const pages=doc.getNumberOfPages();
-  for(let i=1;i<=pages;i++){
-    doc.setPage(i);doc.setFontSize(6.5);doc.setTextColor(140,140,140);
-    doc.text('Return completed form to: ligature.safety@southerntrust.hscni.net  |  Training needs: safetyintervention.training@southerntrust.hscni.net  |  SHSCT Policy - Management of Self Harm through the use of Ligatures (June 2026 - SGN-125)  |  Page '+i+' of '+pages,LM,202);
-  }
-
-  doc.save('SHSCT_LigatureRA_'+(a.ward||'Assessment').replace(/[^a-zA-Z0-9_]/g,'_')+'_'+a.date+'.pdf');
-  toast('PDF exported successfully.');
-}
-
-// Seed demo data if nothing in storage
-function seedIfEmpty(){if(AS.length)return;
-  AS=[
+/* ---------- Ligature module (shares storage with ligature.html) ---------- */
+const LIG_SEED=()=>[
     {id:1700000001,date:'2026-05-12',dir:'Mental Health & Disability',div:'Bluestone Unit (CAH)',ward:'Bluestone Acute Ward',assessor:"J. O'Hare, Ward Manager",email:'j.ohare@southerntrust.hscni.net',submitted:'Monday, 12 May 2026 at 09:34',reason:'Annual review',svc:'20-bed acute mental health inpatient ward. Mixed sex. 24hr nursing cover. Side rooms with solid doors and vision panels. 1:1 observation capacity available.',persons:['Patient','Employee'],datix:'Yes',datixDetail:'1 ligature attempt using belt over door handle. No injury. Learning: anti-ligature handles required.',env:{vision:'Yes - most patient areas',solid:'Yes - en-suites / toilets only',thumb:'Yes - bathrooms / toilets only',keys:'Yes - all rooms',cctv:'Yes - partial coverage',floorplan:'Yes - current version on file',access:'Yes - fully controlled',alarm:'Yes - personal alarms & fixed points',comms:'Yes - radios and mobile phones',door:'Yes',cutters:'Yes - on resuscitation trolley, weekly checked',notes:'En-suite thumb locks remain a concern. Doors without vision panels in en-suites need ongoing risk management.'},lps:[
       {rag:'red',lpR:2,lpN:'Doors: handles, hinges, door closers',room:'En-suite',wb:'Yes',obs:'Unsupervised',desc:'En-suite bathroom door handle - solid door, no vision panel. Standard lever type, weight bearing.',ctrl:'Door handle reviewed - standard, not anti-ligature.',l:4,i:5,rr:20,act:'Replace with anti-ligature lever handle. Estates work order raised.',ace:'R. Kerr, Estates',tgt:'2026-07-01',done:'',pal:2,pai:5,par:10},
       {rag:'red',lpR:14,lpN:'Shower hose / control knob / shower cubicle door',room:'En-suite',wb:'Yes',obs:'Unsupervised',desc:'Shower hose in en-suite - weight bearing when fixed to rail.',ctrl:'Standard hose - not anti-ligature type.',l:4,i:5,rr:20,act:'Replace shower hoses with breakaway anti-ligature type.',ace:'R. Kerr, Estates',tgt:'2026-07-01',done:'',pal:2,pai:5,par:10},
@@ -1109,15 +276,247 @@ function seedIfEmpty(){if(AS.length)return;
       {rag:'grn',lpR:16,lpN:'Fire bells / extinguisher brackets',room:'Entrances',wb:'No',obs:'Direct',desc:'Wall-mounted fire extinguisher brackets at clinical entrances. At height.',ctrl:'Brackets at height - not easily accessible from floor level.',l:1,i:2,rr:2,act:'None required.',ace:'',tgt:'',done:'',pal:null,pai:null,par:null}
     ],overallRag:'grn',ctype:'Not applicable (GREEN area)',cloc:'',incident:'No',datixRef:'',piActions:[],piNotes:'',reviews:[],esc:'No',escDate:'',riskReg:'No',rRef:'',sentHS:'Yes',tnf:'No',shared:'Yes',cutInd:'No',approver:'C. Harron, Operational Manager',appDate:'2026-03-22',notes:'Low risk area - high staff presence at all times. Review in 12 months or following any incident. Cutters not applicable.'},
   ];
-  try{sv('sa',AS);}catch(e){}
+const lst=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(v)?v:null}catch(e){return null}};
+const lsv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let LIG=lst('sa');
+if(!LIG||!LIG.length){LIG=LIG_SEED();lsv('sa',LIG)}
+const RAGR={red:'High',amb:'Medium',grn:'Low'};
+const parR=n=>n==null||n===''?'':(n>=15?'High':n>=8?'Medium':'Low');
+const realAct=lp=>lp.act&&!/^none required/i.test(lp.act.trim());
+function ligNorm(){
+ const sorted=[...LIG].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ return LIG.map(a=>{const n=sorted.indexOf(a)+1;const rows=(a.lps||[]);
+  return {id:'lig-'+a.id,lid:a.id,type:'lig',ref:'LR'+pad(n),area:a.ward||'Unnamed ward',site:a.div||'',activity:'Ligature risk assessment'+(a.reason?' ('+String(a.reason).toLowerCase()+')':''),
+   date:a.date,shared:a.shared==='Yes'?a.date:'',nextReview:a.date?addYear(a.date):'',overall:RAGR[a.overallRag]||'',
+   ligRows:rows.map(lp=>RAGR[lp.rag]||parR(lp.rr)),
+   actions:rows.map((lp,i)=>({lp,i})).filter(o=>realAct(o.lp)).map(({lp,i})=>({id:'lp'+i,lig:1,action:lp.act,owner:lp.ace||'',email:'',target:lp.tgt||'',done:lp.done||'',rating:parR(lp.par)||RAGR[lp.rag]||'',step:'LP'+pad(i+1)}))}});
+}
+/* ---------- State ---------- */
+const KEY='shsct_hs_demo_v1';
+let db=null;
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!db||!Array.isArray(db.items))db={items:seed(),templates:[]};
+if(!Array.isArray(db.templates))db.templates=[];
+let filterArea='', actFilter='open', saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}const s=document.getElementById('saved');if(s){s.textContent='Saved';setTimeout(()=>{if(s)s.textContent=''},1500)}},300)}
+window.claude?.hot?.snapshot?.(()=>({db}));
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
+const $app=document.getElementById('app');
+const find=id=>db.items.find(a=>a.id===id);
+const allTemplates=()=>[...TEMPLATES,...db.templates];
+const ALL=()=>[...db.items,...ligNorm()];
+
+/* ---------- Calculations ---------- */
+const rowRatings=a=>a.type==='lig'?a.ligRows:TYPES[a.type].coshh?[rr(a.l,a.c)]:a.rows.map(r=>rr(r.l,r.c));
+const current=a=>a.type==='lig'?(a.overall||worst(a.ligRows)):worst(rowRatings(a));
+const openActs=a=>a.actions.filter(x=>!x.done);
+const areas=()=>[...new Set(ALL().map(a=>a.area))];
+const inArea=a=>!filterArea||a.area===filterArea;
+const nextRef=type=>{const p=TYPES[type].pre;const n=db.items.filter(a=>a.ref.startsWith(p)).map(a=>parseInt(a.ref.slice(2))||0);return p+pad((n.length?Math.max(...n):0)+1)};
+
+/* ---------- Views ---------- */
+const href=a=>a.type==='lig'?'ligature.html#view-'+a.lid:'#edit-'+a.id;
+function areaSelect(){return `<div style="min-width:220px"><label for="areaF">Area</label><select id="areaF"><option value="">All areas</option>${areas().map(x=>`<option ${x===filterArea?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`}
+
+function vDashboard(){
+ const items=ALL().filter(inArea);
+ const acts=items.flatMap(a=>a.actions.map(x=>({...x,a})));
+ const done=acts.filter(x=>x.done).length, open=acts.length-done;
+ const overdue=acts.filter(x=>!x.done&&x.target&&x.target<TODAY);
+ const pct=acts.length?Math.round(done/acts.length*100):100;
+ const hz=items.flatMap(rowRatings).filter(Boolean);
+ const cnt=ORD.map(r=>hz.filter(x=>x===r).length), mx=Math.max(1,...cnt);
+ const col={Low:'var(--lot)',Medium:'var(--met)',High:'var(--hit)',Extreme:'var(--ext)'};
+ const notify=items.filter(a=>['High','Extreme'].includes(current(a)));
+ const reviews=items.filter(a=>a.nextReview&&a.nextReview<=addDays(TODAY,60)).sort((x,y)=>x.nextReview.localeCompare(y.nextReview));
+ const byArea=areas().map(ar=>{const it=ALL().filter(a=>a.area===ar);const ac=it.flatMap(a=>a.actions);const d=ac.filter(x=>x.done).length;return {ar,n:it.length,t:ac.length,d,p:ac.length?Math.round(d/ac.length*100):100}});
+ return `
+ <div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">${pct>=85?'Action completion is on target':'Action completion is below the 85% target'}</h2><p class="mut" style="margin:6px 0 0">${filterArea?esc(filterArea):'All areas'} · ${items.length} assessments · as at ${fd(TODAY)}</p></div><span class="sp"></span>${areaSelect()}</div>
+ <p class="note" style="margin-top:-6px">Sample data for the demo.</p>
+ <div class="stats">
+  <div class="stat big"><b>${pct}%</b><span>of actions complete (target 85%)</span><div class="bar"><i style="width:${pct}%"></i><span class="tgt" style="left:85%"></span></div></div>
+  <div class="stat"><b>${items.length}</b><span>assessments</span></div>
+  <div class="stat"><b>${open}</b><span>open actions</span></div>
+  <div class="stat"><b style="color:${overdue.length?'var(--ext)':'var(--lot)'}">${overdue.length}</b><span>overdue actions</span></div>
+ </div>
+ <div class="g2">
+  <div class="card"><h2>Hazards by risk rating</h2>${ORD.map((r,i)=>`<div class="hbar"><span>${r}</span><div class="t"><i style="width:${cnt[i]/mx*100}%;background:${col[r]}"></i></div><b>${cnt[i]}</b></div>`).join('')}<p class="note">Current rating with existing controls, across every step, substance and ligature point.</p></div>
+  <div class="card"><h2>Needs attention</h2><ul class="list">
+   ${notify.map(a=>`<li>${chip(current(a))}<div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · high or extreme risks must be reported to the Health and Safety Dept.</span></div></li>`).join('')}
+   ${overdue.map(x=>`<li><span class="chip r-Extreme">Overdue</span><div><a href="${href(x.a)}">${esc(x.action)}</a><br><span class="note">${esc(x.owner)} · due ${fd(x.target)} · ${esc(x.a.ref)}</span></div></li>`).join('')}
+   ${reviews.map(a=>`<li><span class="chip ${a.nextReview<TODAY?'r-Extreme':'r-Medium'}">${a.nextReview<TODAY?'Review overdue':'Review due'}</span><div><a href="${href(a)}">${esc(a.ref)} ${esc(a.activity)}</a><br><span class="note">${esc(a.area)} · ${fd(a.nextReview)}</span></div></li>`).join('')}
+   ${!notify.length&&!overdue.length&&!reviews.length?'<li>Nothing needs attention.</li>':''}
+  </ul></div>
+ </div>
+ <div class="card"><h2>Monthly action report by area</h2><div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Assessments</th><th>Actions done</th><th>Completion</th><th>Status</th></tr></thead><tbody>
+  ${byArea.map(r=>`<tr class="click" data-area="${esc(r.ar)}"><td>${esc(r.ar)}</td><td>${r.n}</td><td>${r.d} of ${r.t}</td><td>${r.p}%</td><td>${r.p>=85?'<span class="chip r-Low">Compliant</span>':'<span class="chip r-High">Below target</span>'}</td></tr>`).join('')}
+ </tbody></table></div><p class="note">A department with 85% or more of its actions complete counts as compliant. Click an area to filter.</p></div>`;
 }
 
-document.addEventListener('DOMContentLoaded', ()=>{
-  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
-  popDirs();
-  seedIfEmpty();
-  renderDash();
+function vAssessments(){
+ const items=ALL().filter(inArea);
+ const groups=[...new Set(items.map(a=>a.area))];
+ return `
+ <div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">Activity list</h2><p class="mut" style="margin:6px 0 0">Step 1: every work activity in the area, each with its own assessment.</p></div><span class="sp"></span>${areaSelect()}<button class="btn pri" data-new="1">New assessment</button></div>
+ ${groups.map(g=>{const it=items.filter(a=>a.area===g).sort((x,y)=>x.ref.localeCompare(y.ref));return `<div class="card"><h2>${esc(g)} <span class="note" style="font-weight:400">${esc(it[0].site)}</span></h2><div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Work activity</th><th>Type</th><th>Risk now</th><th>Open actions</th><th>Shared with staff</th><th>Next review</th></tr></thead><tbody>
+  ${it.map(a=>`<tr class="click" data-open="${esc(href(a))}"><td><b>${esc(a.ref)}</b></td><td>${esc(a.activity)||'<span class="mut">Untitled</span>'}</td><td>${TYPES[a.type].name}</td><td>${chip(current(a))}</td><td>${a.actions.filter(x=>!x.done).length}</td><td>${a.shared?fd(a.shared):'<span class="mut">Not yet</span>'}</td><td>${a.nextReview?`<span style="color:${a.nextReview<TODAY?'var(--ext)':'inherit'}">${fd(a.nextReview)}</span>`:''}</td></tr>`).join('')}
+ </tbody></table></div></div>`}).join('')||'<div class="card">No assessments yet. Start one from the template library.</div>'}`;
+}
+
+function vTemplates(){
+ const list=allTemplates();
+ return `<div class="row" style="margin-bottom:6px"><div><h2 style="font-size:clamp(24px,3vw,34px)">Gold standard templates</h2><p class="mut" style="margin:6px 0 16px">Pull one down, fill in your own area details and adapt the steps to how your team actually works.</p></div></div>
+ ${Object.keys(TYPES).map(k=>{const t=list.filter(x=>x.type===k);return `<h3 style="margin:18px 0 10px">${TYPES[k].name} <span class="note">(${TYPES[k].form})</span></h3><div class="tpl">${TYPES[k].ext?`<div class="card"><span class="tag">Health and Safety Dept.</span><h3>Ligature risk assessment form</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb} Built from the Trust's SGN-125 guidance.</p><span class="sp"></span><div class="row"><a class="btn pri sm" style="text-decoration:none" href="ligature.html#new">Open the ligature form</a><a class="btn sm" style="text-decoration:none" href="ligature.html">Ligature dashboard</a></div></div>`:''}${t.map(x=>`<div class="card"><span class="tag">${esc(x.by)}</span><h3>${esc(x.title)}</h3><p class="mut" style="margin:0;font-size:15px">${esc(x.desc)}</p><span class="sp"></span><span class="note">${TYPES[k].coshh?'Substance template':x.rows.length+' '+TYPES[k].rowName+'s'}</span><div class="row"><button class="btn pri sm" data-use="${x.id}">Use this template</button>${x.mine?`<button class="btn sm dan" data-deltpl="${x.id}">Remove</button>`:''}</div></div>`).join('')}${TYPES[k].ext?'':`<div class="card" style="border-style:dashed"><h3>Blank ${TYPES[k].name.toLowerCase()}</h3><p class="mut" style="margin:0;font-size:15px">${TYPES[k].blurb}</p><span class="sp"></span><div class="row"><button class="btn sm" data-blank="${k}">Start blank</button></div></div>`}</div>`}).join('')}`;
+}
+
+function vActions(){
+ const all=ALL().filter(inArea).flatMap(a=>a.actions.map(x=>({x,a})));
+ const f={open:v=>!v.x.done,overdue:v=>!v.x.done&&v.x.target&&v.x.target<TODAY,done:v=>!!v.x.done,all:()=>true}[actFilter];
+ const list=all.filter(f).sort((p,q)=>(p.x.target||'9').localeCompare(q.x.target||'9'));
+ const tabs=[['open','Open'],['overdue','Overdue'],['done','Complete'],['all','All']];
+ return `<div class="row" style="margin-bottom:16px;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,34px)">Action log</h2><p class="mut" style="margin:6px 0 0">Every action from every assessment, with its owner.</p></div><span class="sp"></span>${areaSelect()}</div>
+ <div class="row" style="margin-bottom:14px">${tabs.map(([k,l])=>`<button class="btn sm ${actFilter===k?'pri':''}" data-af="${k}">${l} (${all.filter({open:v=>!v.x.done,overdue:v=>!v.x.done&&v.x.target&&v.x.target<TODAY,done:v=>!!v.x.done,all:()=>true}[k]).length})</button>`).join('')}</div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Assessment</th><th>Owner</th><th>Target</th><th>Residual risk</th><th>Status</th><th></th></tr></thead><tbody>
+ ${list.map(({x,a})=>`<tr><td>${esc(x.action)}</td><td><a href="${href(a)}" style="color:var(--pu)">${esc(a.ref)}</a> <span class="note">${esc(a.area)}</span></td><td>${esc(x.owner)}</td><td style="color:${!x.done&&x.target<TODAY?'var(--ext)':'inherit'}">${fd(x.target)}</td><td>${chip(x.rating??rr(x.l,x.c))}</td><td>${x.done?`<span class="chip r-Low">Done ${fd(x.done)}</span>`:`<button class="btn sm" data-done="${a.id}|${x.id}">Mark complete</button>`}</td><td>${x.done?'':`<button class="btn sm" data-mail="${a.id}|${x.id}">Email owner</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No actions here.</td></tr>'}
+ </tbody></table></div><p class="note">In the live version an email goes to the owner automatically when an action is assigned, with a reminder before the target date.</p></div>`;
+}
+
+const inp=(path,val,o={})=>{const id='f-'+path.replace(/\./g,'-');return `<div class="${o.wide?'wide':''}"><label for="${id}">${o.l}</label>${o.ta?`<textarea id="${id}" data-p="${path}" rows="${o.rows||3}">${esc(val)}</textarea>`:`<input id="${id}" data-p="${path}" type="${o.t||'text'}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>`}</div>`};
+const sel=(path,val,opts,l,blank='Choose')=>{const id='f-'+path.replace(/\./g,'-');return `<div><label for="${id}">${l}</label><select id="${id}" data-p="${path}"><option value="">${blank}</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></div>`};
+
+function vEdit(a){
+ const ty=TYPES[a.type];
+ const cur=current(a);
+ const head=`
+ <div class="row noprint" style="margin-bottom:14px"><a href="#assessments" class="btn sm" style="text-decoration:none">Back to activity list</a><span class="sp"></span><span id="saved" class="saved"></span>${ty.coshh?'':`<button class="btn sm" data-sop="${a.id}">Create SOP</button>`}<button class="btn sm" data-savetpl="${a.id}">Save as template</button><button class="btn sm" data-print="1">Print or PDF</button><button class="btn sm dan" data-del="${a.id}">Delete</button></div>
+ <div class="row" style="align-items:flex-start;margin-bottom:6px"><div><span class="tag">${ty.name} · ${ty.form}</span><h2 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(a.ref)} ${esc(a.activity)||'New assessment'}</h2></div><span class="sp"></span><div style="text-align:right"><div class="note">Risk now</div>${chip(cur)}</div></div>
+ <div class="steps">${(ty.coshh?['Details','Substance and SDS','Controls','Action plan','Review']:['1 Identify','2 Assess','3 Control','4 Record','5 Review']).map(s=>`<span>${s}</span>`).join('')}</div>
+ ${['High','Extreme'].includes(cur)?`<div class="alert">This assessment has a ${cur.toLowerCase()} risk. The Health and Safety Dept. must be notified, and it should go on the local risk register.</div>`:''}`;
+ const top=`<div class="card"><h2>Top sheet</h2><div class="grid">
+  ${inp('activity',a.activity,{l:ty.coshh?'Substance or activity title':'Workplace activity',wide:1})}
+  ${inp('area',a.area,{l:'Ward, location or team'})}${inp('site',a.site,{l:'Site'})}${inp('service',a.service,{l:'Service or department'})}${inp('dir',a.dir,{l:'Directorate'})}
+  ${inp('assessor',a.assessor,{l:'Line manager carrying out the assessment'})}${inp('assisted',a.assisted,{l:'Assisted by'})}${inp('hos',a.hos,{l:'Head of Service'})}
+  ${inp('date',a.date,{l:'Date of assessment',t:'date'})}${inp('shared',a.shared,{l:'Date shared with staff',t:'date'})}${inp('nextReview',a.nextReview,{l:'Next review due',t:'date'})}
+  ${inp('desc',a.desc,{l:ty.coshh?'Brief description of the process (equipment, quantity, how long, how often)':'Describe the work activity being assessed',ta:1,wide:1,rows:2})}
+ </div></div>`;
+ let body='';
+ if(ty.coshh){
+  const c=a.coshh;
+  body=`<div class="card"><h2>Substance and safety data sheet</h2><div class="grid">
+   ${inp('coshh.substance',c.substance,{l:'Substance used (SDS section 1)',wide:1})}${inp('coshh.catRef',c.catRef,{l:'Catalogue order ref'})}${inp('coshh.supplier',c.supplier,{l:'Supplier name and address'})}${inp('coshh.sds',c.sds,{l:'SDS date',t:'date'})}
+  </div></div>
+  <div class="card"><h2>Hazards and exposure</h2>${COSHH_CHECKS.map(g=>`<fieldset style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:700;margin-bottom:8px">${g.l}</legend><div class="checks">${g.o.map(o=>`<label><input type="checkbox" data-chk="${g.k}" value="${esc(o)}" ${(c.checks?.[g.k]||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}
+   <div class="grid">${inp('coshh.wel',c.wel,{l:'Workplace exposure limits (SDS section 8)',wide:1})}${inp('coshh.ppeNote',c.ppeNote,{l:'PPE specifics (e.g. nitrile gloves, FFP3)',wide:1})}</div></div>
+  <div class="card"><h2>Controls, disposal and emergency</h2><div class="grid">
+   ${inp('coshh.controls',c.controls,{l:'Control measures in place',ta:1,wide:1,rows:4})}${inp('coshh.disposal',c.disposal,{l:'Disposal (SDS section 13)',ta:1,rows:2})}${inp('coshh.emergency',c.emergency,{l:'Emergency arrangements',ta:1,rows:2})}
+  </div><h3 style="margin:16px 0 8px">Overall risk with these controls</h3><div class="rate">${sel('l',a.l,LK,'Likelihood')}${sel('c',a.c,CS,'Consequence')}<div class="rr"><span data-rrchip="main">${chip(rr(a.l,a.c))}</span></div></div></div>`;
+ } else {
+  body=`<div class="card"><h2>${ty.rowsTitle}</h2>${a.rows.map((r,i)=>`<div class="blk"><div class="hd"><span class="num">${ty.outcome?'Q':'S'}${pad(i+1)}</span><span class="note">${ty.outcome?'Question':'Step'} ${i+1}</span><button class="x noprint" data-delrow="${r.id}" aria-label="Remove">×</button></div>
+   <div class="grid">${ty.cols.map(c=>inp(`rows.${i}.${c.k}`,r[c.k],{l:c.l,ta:c.ta,wide:c.ta||ty.outcome})).join('')}</div>
+   <div class="rate" style="margin-top:10px">${ty.outcome?sel(`rows.${i}.outcome`,r.outcome,['Yes','Partly','No'],'Outcome'):''}${sel(`rows.${i}.l`,r.l,LK,'Likelihood')}${sel(`rows.${i}.c`,r.c,CS,'Consequence')}<div class="rr"><span data-rrchip="r${i}">${chip(rr(r.l,r.c))}</span></div></div></div>`).join('')}
+   <button class="btn noprint" data-addrow="1">Add ${ty.rowName}</button><p class="note">Low risks need no further action. Anything else gets an action below.</p></div>`;
+ }
+ const acts=`<div class="card"><h2>${ty.coshh?'Action plan':'Step 3: Action log'}</h2><p class="note" style="margin-top:-6px">Additional controls needed to reduce the risk further. The owner is emailed when an action is added.</p>
+  ${a.actions.map((x,i)=>`<div class="blk"><div class="hd"><span class="num">A${i+1}</span>${x.done?`<span class="chip r-Low">Complete ${fd(x.done)}</span>`:(x.target&&x.target<TODAY?'<span class="chip r-Extreme">Overdue</span>':'<span class="chip r-none">Open</span>')}<button class="x noprint" data-delact="${x.id}" aria-label="Remove">×</button></div>
+   <div class="grid">${ty.coshh?'':inp(`actions.${i}.step`,x.step,{l:'Step no.',ph:'e.g. S01'})}${inp(`actions.${i}.action`,x.action,{l:'Required action',wide:1})}${inp(`actions.${i}.owner`,x.owner,{l:'Action owner'})}${inp(`actions.${i}.email`,x.email,{l:'Owner email',t:'email'})}${inp(`actions.${i}.target`,x.target,{l:'Target date',t:'date'})}${inp(`actions.${i}.done`,x.done,{l:'Completion date',t:'date'})}${inp(`actions.${i}.comments`,x.comments,{l:'Comments and updates',wide:1})}</div>
+   <div class="rate" style="margin-top:10px">${sel(`actions.${i}.l`,x.l,LK,'Residual likelihood')}${sel(`actions.${i}.c`,x.c,CS,'Residual consequence')}<div class="rr"><span data-rrchip="a${i}">${chip(rr(x.l,x.c))}</span></div></div></div>`).join('')}
+  <button class="btn noprint" data-addact="1">Add action</button></div>`;
+ const rev=`<div class="card"><h2>${ty.coshh?'Review record':'Step 4: Assessment review record'}</h2><p class="note" style="margin-top:-6px">Review at least once a year, after any incident or near miss, or when staff, process or equipment change.</p>
+  ${a.reviews.map((v,i)=>`<div class="blk"><div class="hd"><span class="num">R${i+1}</span><button class="x noprint" data-delrev="${v.id}" aria-label="Remove">×</button></div><div class="grid">${inp(`reviews.${i}.date`,v.date,{l:'Date of review',t:'date'})}${inp(`reviews.${i}.name`,v.name,{l:'Reviewer'})}${inp(`reviews.${i}.next`,v.next,{l:'Next review due',t:'date'})}${inp(`reviews.${i}.comments`,v.comments,{l:'Comments',wide:1})}</div></div>`).join('')}
+  <button class="btn noprint" data-addrev="1">Record a review</button></div>`;
+ const matrix=`<details class="card"><summary style="font-weight:700;cursor:pointer;min-height:32px">Corporate risk matrix</summary><div class="scroll" style="margin-top:12px"><table class="matrix"><tr><th></th>${CS.map(c=>`<th>${c}</th>`).join('')}</tr>${[...LK].reverse().map(l=>`<tr><th style="text-align:right">${l}</th>${CS.map(c=>`<td class="r-${MX[l][CS.indexOf(c)]}">${MX[l][CS.indexOf(c)]}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">Likelihood × consequence = risk rating. High and extreme risks are reported to the Health and Safety Dept.</p></details>`;
+ return head+top+body+acts+rev+matrix;
+}
+
+function vSop(a){
+ const ctrl=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ return `<div class="row noprint" style="margin-bottom:14px"><a href="#edit-${a.id}" class="btn sm" style="text-decoration:none">Back to assessment</a><span class="sp"></span><button class="btn sm" data-copysop="${a.id}">Copy text</button><button class="btn sm pri" data-print="1">Print or PDF</button></div>
+ <div class="sop" id="sopbox"><p style="margin:0;color:#6B3FA0;font-weight:700;font-size:13px">Safe operating procedure · generated from ${esc(a.ref)}</p><h2>${esc(a.activity)}</h2><p style="color:#555;margin:0 0 18px">${esc(a.area)}, ${esc(a.site)} · issued ${fd(TODAY)} · owner ${esc(a.assessor)}</p>
+ <p>${esc(a.desc)}</p><ol>${a.rows.map(r=>`<li><b>${esc(r.desc)}</b>${ctrl(r.controls).length?`<ul>${ctrl(r.controls).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol>
+ <p style="font-size:13px;color:#555;border-top:1px solid #ddd;padding-top:10px">Built from the controls in risk assessment ${esc(a.ref)}. If you change the assessment, create the SOP again. Report any incident or near miss to your line manager and on Datix.</p></div>`;
+}
+
+/* ---------- Router ---------- */
+function render(){
+ const h=(location.hash||'#dashboard').slice(1);
+ let v=h, html='';
+ if(h.startsWith('edit-')){const a=find(h.slice(5));html=a?vEdit(a):vAssessments();v='assessments'}
+ else if(h.startsWith('sop-')){const a=find(h.slice(4));html=a?vSop(a):vAssessments();v='assessments'}
+ else html=({dashboard:vDashboard,assessments:vAssessments,templates:vTemplates,actions:vActions}[h]||vDashboard)();
+ $app.innerHTML=html+`<p class="note noprint" style="margin-top:24px">Demo version. Data is saved in this browser only. In the live version it is stored in the Trust's own Microsoft 365 environment. <button class="btn sm" data-reset="1" style="margin-left:6px">Reset demo data</button></p>`;
+ document.querySelectorAll('#nav a').forEach(x=>{if(x.getAttribute('href')==='#'+v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------- Editing ---------- */
+const curItem=()=>{const h=location.hash.slice(1);return h.startsWith('edit-')?find(h.slice(5)):null};
+function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v}
+function onField(e){
+ const el=e.target, a=curItem(); if(!a)return;
+ if(el.dataset.p){setPath(a,el.dataset.p,el.value);
+  if(el.tagName==='SELECT'||el.type==='date'){const y=scrollY;render();scrollTo(0,y);const n=document.getElementById(el.id);if(n)n.focus({preventScroll:true})}
+  save()}
+ if(el.dataset.chk){const g=el.dataset.chk;a.coshh.checks=a.coshh.checks||{};const s=new Set(a.coshh.checks[g]||[]);el.checked?s.add(el.value):s.delete(el.value);a.coshh.checks[g]=[...s];save()}
+}
+$app.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='date'&&e.target.type!=='checkbox')onField(e)});
+$app.addEventListener('change',e=>{if(e.target.id==='areaF'){filterArea=e.target.value;render();return}if(e.target.tagName==='SELECT'||e.target.type==='date'||e.target.type==='checkbox')onField(e)});
+
+function modal(html){const m=document.getElementById('modal');document.getElementById('mbox').innerHTML=html;m.classList.add('on');const f=m.querySelector('button,input');if(f)f.focus()}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function create(type,tpl){
+ const ar=filterArea?AREAS.find(x=>x.area===filterArea)||{area:filterArea}:{};
+ const a={id:uid(),type,ref:nextRef(type),area:ar.area||'',site:ar.site||'',service:ar.service||'',dir:ar.dir||'',hos:ar.hos||'',activity:tpl?tpl.title:'',desc:'',assessor:'',assisted:'',date:TODAY,shared:'',nextReview:addYear(TODAY),
+  rows:tpl?tpl.rows.map(r=>({...r,id:uid()})):(TYPES[type].coshh?[]:[{id:uid(),desc:'',hazard:'',who:'',controls:'',l:'',c:''}]),actions:[],reviews:[],
+  coshh:tpl&&tpl.coshh?JSON.parse(JSON.stringify(tpl.coshh)):{checks:{}},l:tpl?.l||'',c:tpl?.c||''};
+ db.items.push(a);save();location.hash='edit-'+a.id;
+ toast(tpl?'Template copied. Fill in your area details and adapt the steps.':'New assessment started.');
+}
+function newDialog(){
+ let t='ra';
+ const draw=()=>modal(`<h2>New assessment</h2><p class="mut" style="margin-top:-4px">What are you assessing?</p><div class="pick">${Object.entries(TYPES).map(([k,v])=>`<button data-pt="${k}" aria-pressed="${k===t}"><b>${v.name}</b><small>${v.blurb}</small></button>`).join('')}</div>
+  <label>Start from</label><div class="pick"><button data-go="">Blank form</button>${allTemplates().filter(x=>x.type===t).map(x=>`<button data-go="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.by)}</small></button>`).join('')}</div><button class="btn" data-close="1">Cancel</button>`);
+ draw();
+ document.getElementById('mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pt){t=b.dataset.pt;if(TYPES[t].ext){closeModal();location.href='ligature.html#new';return}draw()}else if('go' in b.dataset){closeModal();create(t,allTemplates().find(x=>x.id===b.dataset.go))}};
+}
+function confirmBox(msg,yes,ok){modal(`<h2>${esc(msg)}</h2><div class="row" style="margin-top:16px"><button class="btn pri" id="cy">${esc(yes)}</button><button class="btn" data-close="1">Cancel</button></div>`);document.getElementById('cy').onclick=()=>{closeModal();ok()}}
+
+function mailText(a,x){return {to:x.email,subject:`Health and safety action: ${a.ref} ${a.activity}`,body:`Good morning ${String(x.owner).split(' ')[0]},\n\nYou have been assigned an action from health and safety assessment ${a.ref} (${a.activity}) for ${a.area}, ${a.site}.\n\nAction: ${x.action}\nTarget date: ${fd(x.target)}\n\nPlease update the action log when it is complete.\n\n${a.assessor||'Health and Safety Dept.'}`}}
+
+$app.addEventListener('click',e=>{
+ const b=e.target.closest('button,tr.click'); if(!b)return; const d=b.dataset, a=curItem();
+ if(d.open){if(d.open.startsWith('#'))location.hash=d.open.slice(1);else location.href=d.open;return}
+ if(d.area!==undefined){filterArea=d.area;render();return}
+ if(d.new){newDialog();return}
+ if(d.use){const t=allTemplates().find(x=>x.id===d.use);create(t.type,t);return}
+ if(d.blank){create(d.blank,null);return}
+ if(d.af){actFilter=d.af;render();return}
+ if(d.reset){confirmBox('Reset all demo data, including ligature assessments, back to the samples?','Reset',()=>{db={items:seed(),templates:[]};save();LIG=LIG_SEED();lsv('sa',LIG);lsv('sw',[]);filterArea='';render();toast('Demo data reset.')});return}
+ if(d.deltpl){db.templates=db.templates.filter(x=>x.id!==d.deltpl);save();render();return}
+ if(d.done){const [ai,xi]=d.done.split('|');if(ai.startsWith('lig-')){const la=LIG.find(z=>'lig-'+z.id===ai);const lp=la&&la.lps[+xi.slice(2)];if(lp){lp.done=TODAY;lsv('sa',LIG)}}else{const x=find(ai).actions.find(y=>y.id===xi);x.done=TODAY;save()}render();toast('Action marked complete.');return}
+ if(d.mail){const [ai,xi]=d.mail.split('|');const it=ALL().find(z=>z.id===ai),x=it.actions.find(y=>y.id===xi),m=mailText(it,x);
+  modal(`<h2>Email to ${esc(x.owner)}</h2><p class="note">To: ${esc(m.to)||'no email address entered'}</p><p class="note">Subject: ${esc(m.subject)}</p><textarea id="mt" rows="10" readonly>${esc(m.body)}</textarea><div class="row" style="margin-top:12px"><a class="btn pri" style="text-decoration:none" href="mailto:${encodeURIComponent(m.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">Open in Outlook</a><button class="btn" id="cpm">Copy text</button><button class="btn" data-close="1">Close</button></div><p class="note">In the live version this is sent automatically through the Trust's Outlook.</p>`);
+  document.getElementById('cpm').onclick=()=>navigator.clipboard?.writeText(m.body).then(()=>toast('Copied.'),()=>toast('Select the text and copy it.'));return}
+ if(d.print){try{window.print()}catch(err){}if(self!==top)toast('If nothing happens, open the tool in its own browser tab to print or save as PDF.');return}
+ if(d.copysop){const t=document.getElementById('sopbox').innerText;navigator.clipboard?.writeText(t).then(()=>toast('SOP copied. Paste it into Word or an email.'),()=>toast('Select the text and copy it.'));return}
+ if(d.sop){location.hash='sop-'+d.sop;return}
+ if(!a)return;
+ const keep=()=>{const y=scrollY;save();render();scrollTo(0,y)};
+ if(d.addrow){a.rows.push({id:uid(),desc:'',hazard:'',who:'',controls:'',l:'',c:''});keep();return}
+ if(d.delrow){a.rows=a.rows.filter(r=>r.id!==d.delrow);keep();return}
+ if(d.addact){a.actions.push(A('','','','','',{}));keep();return}
+ if(d.delact){a.actions=a.actions.filter(r=>r.id!==d.delact);keep();return}
+ if(d.addrev){a.reviews.push({id:uid(),date:TODAY,name:a.assessor,comments:'',next:addYear(TODAY)});a.nextReview=addYear(TODAY);keep();return}
+ if(d.delrev){a.reviews=a.reviews.filter(r=>r.id!==d.delrev);keep();return}
+ if(d.savetpl){db.templates.push({id:'u-'+uid(),mine:1,type:a.type,title:a.activity||'Untitled',by:a.service||'Saved template',desc:a.desc||'Saved from '+a.ref,rows:a.rows.map(r=>({...r,id:uid()})),coshh:JSON.parse(JSON.stringify(a.coshh)),l:a.l,c:a.c});save();toast('Saved to the template library.');return}
+ if(d.del){confirmBox(`Delete ${a.ref}?`,'Delete',()=>{db.items=db.items.filter(x=>x.id!==a.id);save();location.hash='assessments'});return}
 });
+
+const start=data=>{if(data&&data.db&&Array.isArray(data.db.items))db=data.db;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
 </script>
 </body>
 </html>
